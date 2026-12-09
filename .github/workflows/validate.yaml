@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       homeassistant-version:
-        description: Also test this Home Assistant version (e.g. 2026.8.0)
+        description: Also test this Home Assistant version (e.g. 2026.12.0)
         required: false
         type: string
 

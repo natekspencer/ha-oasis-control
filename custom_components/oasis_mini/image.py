@@ -10,7 +10,7 @@ from homeassistant.components.image import Image, ImageEntity, ImageEntityDescri
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import ExtraStoredData, RestoreEntity
-from homeassistant.helpers.typing import UNDEFINED
+from homeassistant.helpers.typing import Undefined
 from homeassistant.util import dt as dt_util
 
 from . import OasisDeviceConfigEntry, setup_platform_from_coordinator
@@ -197,7 +197,7 @@ class OasisDeviceImageEntity(OasisDeviceEntity, ImageEntity, RestoreEntity):
         self._cached_image = None
 
         if track and track.get("svg_content"):
-            self._attr_image_url = UNDEFINED
+            self._attr_image_url = Undefined
         else:
             self._attr_image_url = get_image_url_from_track(track, progress)
 
