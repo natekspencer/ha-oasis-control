@@ -1,5 +1,5 @@
 # Home Assistant
-homeassistant>=2026.11.3
+homeassistant>=2026.12.0
 
 # Integration
 aiohttp # should already be installed with Home Assistant
