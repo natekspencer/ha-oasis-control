@@ -1,4 +1,216 @@
 {
+  "15989": {
+    "id": 15989,
+    "created_at": "2026-09-21T23:37:04.000000Z",
+    "name": "005 Desert Caravan",
+    "code": "005-desert-caravan",
+    "description": "",
+    "image": "2026/09/0fa1613f27bfd135ee7809c22e40dc5a.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-07T18:47:44.000000Z",
+    "downloads_count": 55,
+    "likes_count": 11,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/1ec3f4506ccd5d5179ca8c7cb9d458b5.png",
+    "path_draw": "15001-16000/15989",
+    "file_lines": 20922,
+    "file_lines_rectangular": 996,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 61,
+        "name": "camel"
+      },
+      {
+        "id": 351,
+        "name": "desert"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 301,
+        "name": "mountain"
+      },
+      {
+        "id": 1115,
+        "name": "dune"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
+  "15998": {
+    "id": 15998,
+    "created_at": "2026-09-21T23:44:26.000000Z",
+    "name": "014 Whale",
+    "code": "014-whale",
+    "description": "",
+    "image": "2026/09/80d92f87a3df415920ff28603928ceb5.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-11-18T14:29:46.000000Z",
+    "downloads_count": 699,
+    "likes_count": 111,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/bd4bc163eaa7364580c620e22b4fe44a.png",
+    "path_draw": "15001-16000/15998",
+    "file_lines": 21729,
+    "file_lines_rectangular": 736,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 355,
+        "name": "whale"
+      },
+      {
+        "id": 127,
+        "name": "ocean"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 77,
+        "name": "wave"
+      },
+      {
+        "id": 301,
+        "name": "mountain"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
+  "16002": {
+    "id": 16002,
+    "created_at": "2026-09-21T23:46:15.000000Z",
+    "name": "018 Fox in the Hollow",
+    "code": "018-fox-in-the-hollow",
+    "description": "",
+    "image": "2026/09/af1af8e48895b34b80f82163b938dab0.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-03T18:52:28.000000Z",
+    "downloads_count": 256,
+    "likes_count": 62,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/cffb266768639b90dd1e378200a2e8c3.png",
+    "path_draw": "16001-17000/16002",
+    "file_lines": 25372,
+    "file_lines_rectangular": 1314,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 617,
+        "name": "fox"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
+  "16018": {
+    "id": 16018,
+    "created_at": "2026-09-22T02:26:39.000000Z",
+    "name": "026 Glacier Lake",
+    "code": "glacier-lake",
+    "description": "",
+    "image": "2026/09/8b308457c50b4764011c32dda727616b.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-07T17:22:45.000000Z",
+    "downloads_count": 138,
+    "likes_count": 28,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/1d3c3a31fef0cbae8c5d7ca0e9ab6ec1.png",
+    "path_draw": "16001-17000/16018",
+    "file_lines": 22660,
+    "file_lines_rectangular": 1105,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 301,
+        "name": "mountain"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 1113,
+        "name": "glacier"
+      },
+      {
+        "id": 321,
+        "name": "lake"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 335,
+        "name": "rock"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "16019": {
     "id": 16019,
     "created_at": "2026-09-21T21:27:09.000000Z",
@@ -2721,6 +2933,46 @@
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 36840
   },
+  "26076": {
+    "id": 26076,
+    "created_at": "2026-11-18T03:06:47.000000Z",
+    "name": "BabyJesus1a",
+    "code": "babyjesus1a",
+    "description": "",
+    "image": "2026/11/9677599291a9ad33a9dc45a1eeced400.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 120555,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-11-25T20:55:19.000000Z",
+    "downloads_count": 1233,
+    "likes_count": 206,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/83a542c136ff708e32c0bef9bb8266e0.png",
+    "path_draw": "26001-27000/26076",
+    "file_lines": 7203,
+    "file_lines_rectangular": 1449,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Bryan Maple",
+    "tags": [
+      {
+        "id": 53,
+        "name": "christmas"
+      },
+      {
+        "id": 55,
+        "name": "nativity"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "14869": {
     "id": 14869,
     "created_at": "2026-08-18T23:05:09.000000Z",
@@ -3942,6 +4194,114 @@
     "author": "Oasis Device",
     "reduced_svg_content_new": 18521
   },
+  "15981": {
+    "id": 15981,
+    "created_at": "2026-09-21T23:32:34.000000Z",
+    "name": "Butterfly",
+    "code": "butterfly-2",
+    "description": "",
+    "image": "2026/09/f4eb0041c4ba008778cd62b25b1b97f7.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-11-17T19:57:00.000000Z",
+    "downloads_count": 512,
+    "likes_count": 87,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/5cf9be0b5ffd297c4fd5e2150e0b8578.png",
+    "path_draw": "15001-16000/15981",
+    "file_lines": 14746,
+    "file_lines_rectangular": 840,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 357,
+        "name": "butterfly"
+      },
+      {
+        "id": 45,
+        "name": "insect"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 183,
+        "name": "grass"
+      },
+      {
+        "id": 359,
+        "name": "sunrise"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
+  "15781": {
+    "id": 15781,
+    "created_at": "2026-09-18T15:42:26.000000Z",
+    "name": "Butterfly",
+    "code": "butterfly-1",
+    "description": "",
+    "image": "2026/09/e07974a244effcd1a5acdad307a65bee.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-02T19:01:50.000000Z",
+    "downloads_count": 247,
+    "likes_count": 74,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/c7a4e95672e89071ab163e17a9308e1a.png",
+    "path_draw": "15001-16000/15781",
+    "file_lines": 15905,
+    "file_lines_rectangular": 1500,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 357,
+        "name": "butterfly"
+      },
+      {
+        "id": 45,
+        "name": "insect"
+      },
+      {
+        "id": 93,
+        "name": "floral"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "731": {
     "id": 731,
     "name": "Butterfly1",
@@ -3964,6 +4324,70 @@
     "draw_complete": 1,
     "author": "Philip",
     "reduced_svg_content_new": 14800
+  },
+  "15971": {
+    "id": 15971,
+    "created_at": "2026-09-21T23:28:40.000000Z",
+    "name": "Cabin",
+    "code": "cabin",
+    "description": "",
+    "image": "2026/09/720d1ac99dddf3fafa7d4cb471cf9580.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-03T22:01:20.000000Z",
+    "downloads_count": 554,
+    "likes_count": 78,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/01c62e1618293170c9e6b24dc19e7c06.png",
+    "path_draw": "15001-16000/15971",
+    "file_lines": 15882,
+    "file_lines_rectangular": 1287,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 1111,
+        "name": "cabin"
+      },
+      {
+        "id": 217,
+        "name": "house"
+      },
+      {
+        "id": 301,
+        "name": "mountain"
+      },
+      {
+        "id": 149,
+        "name": "tree"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 259,
+        "name": "winter"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 817,
+        "name": "snow"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "2187": {
     "id": 2187,
@@ -4594,6 +5018,58 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 54896
+  },
+  "32376": {
+    "id": 32376,
+    "created_at": "2026-12-03T16:57:58.000000Z",
+    "name": "Christmas Angel",
+    "code": "christmas-angel-1",
+    "description": "",
+    "image": "2026/12/ecd51d7020d83e28dd01ea53ad879a8a.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 173451,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-08T19:13:27.000000Z",
+    "downloads_count": 64,
+    "likes_count": 17,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/12/dab77b3b080ece008bb150d171a25ae1.png",
+    "path_draw": "32001-33000/32376",
+    "file_lines": 10641,
+    "file_lines_rectangular": 464,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jennifer Weld",
+    "tags": [
+      {
+        "id": 927,
+        "name": "angel"
+      },
+      {
+        "id": 53,
+        "name": "christmas"
+      },
+      {
+        "id": 747,
+        "name": "wings"
+      },
+      {
+        "id": 911,
+        "name": "religion"
+      },
+      {
+        "id": 779,
+        "name": "woman"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "16894": {
     "id": 16894,
@@ -5828,6 +6304,62 @@
     "author": "lizzy1021",
     "reduced_svg_content_new": null
   },
+  "32374": {
+    "id": 32374,
+    "created_at": "2026-12-03T16:56:03.000000Z",
+    "name": "Container",
+    "code": "container",
+    "description": "",
+    "image": "2026/12/ffedaf9691363c8a1f21a5d16589016f.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 173451,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-08T19:13:27.000000Z",
+    "downloads_count": 11,
+    "likes_count": 3,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/ebba16d99d5ed098fe72f348862e7e66.png",
+    "path_draw": "32001-33000/32374",
+    "file_lines": 4617,
+    "file_lines_rectangular": 408,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jennifer Weld",
+    "tags": [
+      {
+        "id": 1121,
+        "name": "container"
+      },
+      {
+        "id": 231,
+        "name": "truck"
+      },
+      {
+        "id": 201,
+        "name": "architecture"
+      },
+      {
+        "id": 489,
+        "name": "3d"
+      },
+      {
+        "id": 85,
+        "name": "lines"
+      },
+      {
+        "id": 451,
+        "name": "minimalist"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "4209": {
     "id": 4209,
     "name": "Contour Drift IO",
@@ -6621,6 +7153,66 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 60571
+  },
+  "27200": {
+    "id": 27200,
+    "created_at": "2026-11-21T21:57:37.000000Z",
+    "name": "Dirty Heads Pirate",
+    "code": "dirty-heads-pirate",
+    "description": "",
+    "image": "2026/11/923669eb74d6e453198762f45d3531b1.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 126826,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-08T19:36:31.000000Z",
+    "downloads_count": 37,
+    "likes_count": 7,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/05c87e803e0cc94502a36791143f6971.png",
+    "path_draw": "27001-28000/27200",
+    "file_lines": 27308,
+    "file_lines_rectangular": 3297,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "dmaxdesigns",
+    "tags": [
+      {
+        "id": 641,
+        "name": "pirate"
+      },
+      {
+        "id": 651,
+        "name": "skull"
+      },
+      {
+        "id": 71,
+        "name": "lettering"
+      },
+      {
+        "id": 1123,
+        "name": "dirty"
+      },
+      {
+        "id": 1125,
+        "name": "heads"
+      },
+      {
+        "id": 415,
+        "name": "hat"
+      },
+      {
+        "id": 311,
+        "name": "music"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "5233": {
     "id": 5233,
@@ -11352,6 +11944,62 @@
     "author": "Camila Veiga",
     "reduced_svg_content_new": 16844
   },
+  "28387": {
+    "id": 28387,
+    "created_at": "2026-11-25T00:34:46.000000Z",
+    "name": "Help Santa",
+    "code": "help-santa",
+    "description": "",
+    "image": "2026/11/392fb2031a855b7c7618a2141193e211.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 166296,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-07T21:42:27.000000Z",
+    "downloads_count": 160,
+    "likes_count": 18,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/56aa283fcc4952060a45d5c325d8008a.png",
+    "path_draw": "28001-29000/28387",
+    "file_lines": 1902,
+    "file_lines_rectangular": 217,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Carrie's Zen Table",
+    "tags": [
+      {
+        "id": 1117,
+        "name": "helicopter"
+      },
+      {
+        "id": 133,
+        "name": "santa"
+      },
+      {
+        "id": 53,
+        "name": "christmas"
+      },
+      {
+        "id": 715,
+        "name": "man"
+      },
+      {
+        "id": 371,
+        "name": "rope"
+      },
+      {
+        "id": 859,
+        "name": "cartoon"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "14297": {
     "id": 14297,
     "created_at": "2026-07-10T10:18:12.000000Z",
@@ -11990,6 +12638,66 @@
     "author": "Camila Veiga",
     "reduced_svg_content_new": 7608
   },
+  "15962": {
+    "id": 15962,
+    "created_at": "2026-09-21T23:24:28.000000Z",
+    "name": "HummingBird",
+    "code": "hummingbird-2",
+    "description": "",
+    "image": "2026/09/d731c1481c9fbd45d5878fa1c8b46ec4.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-11-16T14:37:32.000000Z",
+    "downloads_count": 765,
+    "likes_count": 162,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/b91dcf444c7474e71e33dcb328f4de69.png",
+    "path_draw": "15001-16000/15962",
+    "file_lines": 15857,
+    "file_lines_rectangular": 1243,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 375,
+        "name": "hummingbird"
+      },
+      {
+        "id": 111,
+        "name": "bird"
+      },
+      {
+        "id": 41,
+        "name": "flower"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 93,
+        "name": "floral"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 377,
+        "name": "hibiscus"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "11789": {
     "id": 11789,
     "created_at": "2026-03-03T13:52:18.000000Z",
@@ -12223,6 +12931,58 @@
     "draw_complete": 1,
     "author": "D. Villella",
     "reduced_svg_content_new": 11413
+  },
+  "15976": {
+    "id": 15976,
+    "created_at": "2026-09-21T23:30:50.000000Z",
+    "name": "Interlaced Rosette",
+    "code": "interlaced-rosette",
+    "description": "",
+    "image": "2026/09/1e271dd66e7e3e9b1bdb23917a85f280.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-11-17T14:58:30.000000Z",
+    "downloads_count": 903,
+    "likes_count": 143,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/abf15fbed0d9cf677847f69ea2d5aa87.png",
+    "path_draw": "15001-16000/15976",
+    "file_lines": 15905,
+    "file_lines_rectangular": 1502,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 91,
+        "name": "mandala"
+      },
+      {
+        "id": 81,
+        "name": "geometric"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      },
+      {
+        "id": 263,
+        "name": "circles"
+      },
+      {
+        "id": 79,
+        "name": "abstract"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "139": {
     "id": 139,
@@ -12487,6 +13247,58 @@
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 56814
   },
+  "28561": {
+    "id": 28561,
+    "created_at": "2026-11-25T13:46:14.000000Z",
+    "name": "JD5 R1",
+    "code": "jd5-r1",
+    "description": "",
+    "image": "2026/11/822c467f35bdc3f86af7cbd754981bab.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 167825,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-08T19:13:27.000000Z",
+    "downloads_count": 21,
+    "likes_count": 8,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/7f3cd7c4f2d2615643c9047010386ab7.png",
+    "path_draw": "28001-29000/28561",
+    "file_lines": 14563,
+    "file_lines_rectangular": 683,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jack Dyess",
+    "tags": [
+      {
+        "id": 759,
+        "name": "football"
+      },
+      {
+        "id": 715,
+        "name": "man"
+      },
+      {
+        "id": 1119,
+        "name": "helmet"
+      },
+      {
+        "id": 195,
+        "name": "portrait"
+      },
+      {
+        "id": 859,
+        "name": "cartoon"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "6077": {
     "id": 6077,
     "name": "jellyfesh",
@@ -12624,6 +13436,58 @@
     "draw_complete": 1,
     "author": "Garrett Dorfman",
     "reduced_svg_content_new": 13080
+  },
+  "28749": {
+    "id": 28749,
+    "created_at": "2026-11-25T22:33:04.000000Z",
+    "name": "Joplin Auras",
+    "code": "joplin-auras",
+    "description": "",
+    "image": "2026/11/3fb069bd8af24d2dae7829f28281e275.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 167737,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-08T19:53:32.000000Z",
+    "downloads_count": 30,
+    "likes_count": 7,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/f771e0050db1336e5da12c9cb4e45e3c.png",
+    "path_draw": "28001-29000/28749",
+    "file_lines": 11250,
+    "file_lines_rectangular": 1553,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Vanessa Wirzberg",
+    "tags": [
+      {
+        "id": 507,
+        "name": "eye"
+      },
+      {
+        "id": 79,
+        "name": "abstract"
+      },
+      {
+        "id": 85,
+        "name": "lines"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      },
+      {
+        "id": 87,
+        "name": "spiral"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "3704": {
     "id": 3704,
@@ -13742,6 +14606,50 @@
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 58410
   },
+  "32378": {
+    "id": 32378,
+    "created_at": "2026-12-03T16:59:22.000000Z",
+    "name": "Logistics Truck",
+    "code": "logistics-truck",
+    "description": "",
+    "image": "2026/12/a33ae86372b80137495c33dc875500b6.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 173451,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-08T22:29:30.000000Z",
+    "downloads_count": 24,
+    "likes_count": 10,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/12/22c004fe54fdec133d9bdc7861526f6a.png",
+    "path_draw": "32001-33000/32378",
+    "file_lines": 3604,
+    "file_lines_rectangular": 465,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jennifer Weld",
+    "tags": [
+      {
+        "id": 231,
+        "name": "truck"
+      },
+      {
+        "id": 1121,
+        "name": "container"
+      },
+      {
+        "id": 535,
+        "name": "road"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "5191": {
     "id": 5191,
     "name": "London bus",
@@ -14260,6 +15168,66 @@
     "author": "Luany Camila",
     "reduced_svg_content_new": 20746
   },
+  "26078": {
+    "id": 26078,
+    "created_at": "2026-11-18T03:11:51.000000Z",
+    "name": "Manger1a",
+    "code": "manger1a",
+    "description": "",
+    "image": "2026/11/9d894808af46834ee9b4c5d8638ece83.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 120555,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-07T18:13:10.000000Z",
+    "downloads_count": 249,
+    "likes_count": 47,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/49666ceb4a361248c0014d300905d6f0.png",
+    "path_draw": "26001-27000/26078",
+    "file_lines": 7372,
+    "file_lines_rectangular": 1508,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Bryan Maple",
+    "tags": [
+      {
+        "id": 55,
+        "name": "nativity"
+      },
+      {
+        "id": 53,
+        "name": "christmas"
+      },
+      {
+        "id": 911,
+        "name": "religion"
+      },
+      {
+        "id": 63,
+        "name": "star"
+      },
+      {
+        "id": 67,
+        "name": "mary"
+      },
+      {
+        "id": 931,
+        "name": "jesus"
+      },
+      {
+        "id": 217,
+        "name": "house"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "15022": {
     "id": 15022,
     "created_at": "2026-08-28T16:05:49.000000Z",
@@ -14359,6 +15327,62 @@
     "author": "Jeff Cotten",
     "reduced_svg_content_new": 10867
   },
+  "15964": {
+    "id": 15964,
+    "created_at": "2026-09-21T23:25:49.000000Z",
+    "name": "Maple Leaf",
+    "code": "maple-leaf",
+    "description": "",
+    "image": "2026/09/599bcf201e384993532625997c8d190f.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-11-17T17:50:27.000000Z",
+    "downloads_count": 538,
+    "likes_count": 82,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/1d46bbe0eaffc9ad8e5b5bfc82602afc.png",
+    "path_draw": "15001-16000/15964",
+    "file_lines": 8903,
+    "file_lines_rectangular": 604,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 31,
+        "name": "leaves"
+      },
+      {
+        "id": 143,
+        "name": "autumn"
+      },
+      {
+        "id": 233,
+        "name": "fall"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 181,
+        "name": "plant"
+      },
+      {
+        "id": 373,
+        "name": "maple"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "339": {
     "id": 339,
     "name": "Marmoset Monkey",
@@ -14382,6 +15406,62 @@
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 30998
   },
+  "26064": {
+    "id": 26064,
+    "created_at": "2026-11-18T02:56:36.000000Z",
+    "name": "MaryJoseph1a",
+    "code": "maryjoseph1a",
+    "description": "",
+    "image": "2026/11/1b08ee0364be96ed1fa3ac09e43156de.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 120555,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-11-24T20:18:34.000000Z",
+    "downloads_count": 953,
+    "likes_count": 184,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/16d9945bf60cd080898576a00c6fa4b1.png",
+    "path_draw": "26001-27000/26064",
+    "file_lines": 6923,
+    "file_lines_rectangular": 1479,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Bryan Maple",
+    "tags": [
+      {
+        "id": 55,
+        "name": "nativity"
+      },
+      {
+        "id": 53,
+        "name": "christmas"
+      },
+      {
+        "id": 65,
+        "name": "donkey"
+      },
+      {
+        "id": 57,
+        "name": "shepherd"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 67,
+        "name": "mary"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "2654": {
     "id": 2654,
     "name": "Masking",
@@ -14404,6 +15484,62 @@
     "draw_complete": 1,
     "author": "kb",
     "reduced_svg_content_new": 5418
+  },
+  "27892": {
+    "id": 27892,
+    "created_at": "2026-11-23T19:44:01.000000Z",
+    "name": "Matt Rose",
+    "code": "matt-rose",
+    "description": "",
+    "image": "2026/11/8466576713745024977f091e7235af56.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 116042,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-08T22:29:30.000000Z",
+    "downloads_count": 93,
+    "likes_count": 20,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/11/23a810a887ed98a5beb8af91c3c24e94.png",
+    "path_draw": "27001-28000/27892",
+    "file_lines": 36361,
+    "file_lines_rectangular": 1459,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Matt",
+    "tags": [
+      {
+        "id": 81,
+        "name": "geometric"
+      },
+      {
+        "id": 91,
+        "name": "mandala"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      },
+      {
+        "id": 263,
+        "name": "circles"
+      },
+      {
+        "id": 79,
+        "name": "abstract"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "4204": {
     "id": 4204,
@@ -14542,6 +15678,70 @@
     "draw_complete": 1,
     "author": "Elijah Sinofsky",
     "reduced_svg_content_new": 12076
+  },
+  "32345": {
+    "id": 32345,
+    "created_at": "2026-12-03T15:37:46.000000Z",
+    "name": "Mele Kalikimaka 1",
+    "code": "mele-kalikimaka-1",
+    "description": "",
+    "image": "2026/12/ae1cc3dd107de49ba121329095e5bc21.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 172430,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-07T18:18:43.000000Z",
+    "downloads_count": 125,
+    "likes_count": 25,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/18ce01e10506f2753997e9ec1c8c7477.png",
+    "path_draw": "32001-33000/32345",
+    "file_lines": 5421,
+    "file_lines_rectangular": 254,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Mendy Dew",
+    "tags": [
+      {
+        "id": 71,
+        "name": "lettering"
+      },
+      {
+        "id": 53,
+        "name": "christmas"
+      },
+      {
+        "id": 69,
+        "name": "palmtree"
+      },
+      {
+        "id": 63,
+        "name": "star"
+      },
+      {
+        "id": 77,
+        "name": "wave"
+      },
+      {
+        "id": 21,
+        "name": "tropical"
+      },
+      {
+        "id": 1029,
+        "name": "beach"
+      },
+      {
+        "id": 127,
+        "name": "ocean"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "8293": {
     "id": 8293,
@@ -14909,6 +16109,62 @@
     "author": "Ratata",
     "reduced_svg_content_new": 4902
   },
+  "27162": {
+    "id": 27162,
+    "created_at": "2026-11-21T19:28:54.000000Z",
+    "name": "Monarch Butterfly",
+    "code": "monarch-butterfly",
+    "description": "",
+    "image": "2026/11/13892bfe9900a29e8cfd7e855caa2e5e.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 161223,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-07T21:40:26.000000Z",
+    "downloads_count": 110,
+    "likes_count": 36,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/11/938aede0b906da6081a654b3f088cec3.png",
+    "path_draw": "27001-28000/27162",
+    "file_lines": 8566,
+    "file_lines_rectangular": 787,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jared",
+    "tags": [
+      {
+        "id": 357,
+        "name": "butterfly"
+      },
+      {
+        "id": 45,
+        "name": "insect"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 747,
+        "name": "wings"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "179": {
     "id": 179,
     "name": "Monkey",
@@ -15274,6 +16530,58 @@
     "draw_complete": 1,
     "author": "Camila Veiga",
     "reduced_svg_content_new": 19567
+  },
+  "15965": {
+    "id": 15965,
+    "created_at": "2026-09-21T23:26:13.000000Z",
+    "name": "Mushrooms",
+    "code": "mushrooms",
+    "description": "",
+    "image": "2026/09/b2de43c1452246cb2fc7d655aeacbd5d.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-04T18:08:04.000000Z",
+    "downloads_count": 292,
+    "likes_count": 73,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/84f65f589736dbc4dc3e1e87c65ce93b.png",
+    "path_draw": "15001-16000/15965",
+    "file_lines": 15870,
+    "file_lines_rectangular": 1430,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 141,
+        "name": "mushroom"
+      },
+      {
+        "id": 181,
+        "name": "plant"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 183,
+        "name": "grass"
+      },
+      {
+        "id": 31,
+        "name": "leaves"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "16115": {
     "id": 16115,
@@ -16027,6 +17335,66 @@
     "draw_complete": 1,
     "author": "Camila Veiga",
     "reduced_svg_content_new": 17055
+  },
+  "15775": {
+    "id": 15775,
+    "created_at": "2026-09-18T15:40:03.000000Z",
+    "name": "Owl",
+    "code": "owl-2",
+    "description": "",
+    "image": "2026/09/f140c5c543156fde0cae3f33e96b66e6.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-02T14:36:16.000000Z",
+    "downloads_count": 273,
+    "likes_count": 63,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/74fcafadbdb41c57bda783ea07aaff3d.png",
+    "path_draw": "15001-16000/15775",
+    "file_lines": 15871,
+    "file_lines_rectangular": 1907,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 129,
+        "name": "owl"
+      },
+      {
+        "id": 111,
+        "name": "bird"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 219,
+        "name": "moon"
+      },
+      {
+        "id": 149,
+        "name": "tree"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 31,
+        "name": "leaves"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "8198": {
     "id": 8198,
@@ -18916,25 +20284,51 @@
   },
   "12821": {
     "id": 12821,
-    "created_at": "2026-04-20T16:21:48.000000Z",
+    "created_at": "2026-04-20T21:21:48.000000Z",
     "name": "Savage Eyes",
     "code": "savage-eyes",
     "description": "",
-    "image": "2026/04/5a284c5a4b5f2c737fd8939ddd52af87.svg",
+    "image": "2026/12/2438830479a3925dd1b3f25a3a36b657.svg",
     "category_id": null,
-    "tags": "",
     "public": 1,
     "author_id": 1206,
+    "drawn_pattern_id": null,
     "release": 1,
+    "featured": 0,
+    "approval_date": "2026-04-22T20:51:08.000000Z",
+    "downloads_count": 10996,
+    "likes_count": 487,
     "is_cleaner": 0,
     "pattern_id": null,
     "clean_type": "clean_out",
-    "png_image": "2026/04/5a284c5a4b5f2c737fd8939ddd52af87.png",
+    "png_image": "2026/12/a34b16d2e2f747f3f4206a0b3cbb70d7.png",
     "path_draw": "12001-13000/12821",
     "file_lines": 83371,
+    "file_lines_rectangular": 10968,
     "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": true,
+    "liked": false,
     "author": "Otávio Bitencourt",
-    "reduced_svg_content_new": 83372
+    "tags": [
+      {
+        "id": 447,
+        "name": "tiger"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 101,
+        "name": "cat"
+      },
+      {
+        "id": 449,
+        "name": "wildlife"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "604": {
     "id": 604,
@@ -19249,6 +20643,62 @@
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 21238
   },
+  "15782": {
+    "id": 15782,
+    "created_at": "2026-09-18T15:42:47.000000Z",
+    "name": "Sea Turtle",
+    "code": "sea-turtle",
+    "description": "",
+    "image": "2026/09/a4ffdd20a4363cd122bcec9b163064ee.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-04T14:48:57.000000Z",
+    "downloads_count": 426,
+    "likes_count": 99,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/a5d851b19c32cad72b47973b90d1e0cd.png",
+    "path_draw": "15001-16000/15782",
+    "file_lines": 15872,
+    "file_lines_rectangular": 1593,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 965,
+        "name": "turtle"
+      },
+      {
+        "id": 127,
+        "name": "ocean"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 13,
+        "name": "reptile"
+      },
+      {
+        "id": 181,
+        "name": "plant"
+      },
+      {
+        "id": 449,
+        "name": "wildlife"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "4380": {
     "id": 4380,
     "name": "Sea Turtle 2",
@@ -19531,6 +20981,58 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 46251
+  },
+  "26072": {
+    "id": 26072,
+    "created_at": "2026-11-18T02:59:57.000000Z",
+    "name": "shepherd1a",
+    "code": "shepherd1a",
+    "description": "",
+    "image": "2026/11/d66d8134d70f3c00f8bc2e43f18c38c0.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 120555,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-11-25T20:55:19.000000Z",
+    "downloads_count": 635,
+    "likes_count": 133,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/79bb9677a05e3406123e802fbbfcd361.png",
+    "path_draw": "26001-27000/26072",
+    "file_lines": 14832,
+    "file_lines_rectangular": 4915,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Bryan Maple",
+    "tags": [
+      {
+        "id": 57,
+        "name": "shepherd"
+      },
+      {
+        "id": 55,
+        "name": "nativity"
+      },
+      {
+        "id": 53,
+        "name": "christmas"
+      },
+      {
+        "id": 59,
+        "name": "lamb"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "136": {
     "id": 136,
@@ -20376,6 +21878,62 @@
     "draw_complete": 1,
     "author": "Lemon Goose",
     "reduced_svg_content_new": 4789
+  },
+  "15969": {
+    "id": 15969,
+    "created_at": "2026-09-21T23:27:55.000000Z",
+    "name": "Snow Globe",
+    "code": "snow-globe",
+    "description": "",
+    "image": "2026/09/7af01290e54d077b9244c502cf5a6eea.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-11-16T17:03:34.000000Z",
+    "downloads_count": 3666,
+    "likes_count": 396,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/6d9ea2cd652993031b2fdb0237fab21a.png",
+    "path_draw": "15001-16000/15969",
+    "file_lines": 15034,
+    "file_lines_rectangular": 1065,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 365,
+        "name": "snowglobe"
+      },
+      {
+        "id": 217,
+        "name": "house"
+      },
+      {
+        "id": 149,
+        "name": "tree"
+      },
+      {
+        "id": 259,
+        "name": "winter"
+      },
+      {
+        "id": 53,
+        "name": "christmas"
+      },
+      {
+        "id": 135,
+        "name": "christmastree"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "551": {
     "id": 551,
@@ -23698,6 +25256,58 @@
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 30749
   },
+  "28871": {
+    "id": 28871,
+    "created_at": "2026-11-26T03:52:50.000000Z",
+    "name": "Tarpon",
+    "code": "tarpon",
+    "description": "",
+    "image": "2026/11/c6b49b9e0f84e3a298544b9e9110c091.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 167255,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-08T22:29:30.000000Z",
+    "downloads_count": 21,
+    "likes_count": 9,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/1a25dbcf61c90f239a73eb15f2113758.png",
+    "path_draw": "28001-29000/28871",
+    "file_lines": 15314,
+    "file_lines_rectangular": 3544,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Andy Glade",
+    "tags": [
+      {
+        "id": 401,
+        "name": "fish"
+      },
+      {
+        "id": 1127,
+        "name": "tarpon"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 127,
+        "name": "ocean"
+      },
+      {
+        "id": 449,
+        "name": "wildlife"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "2756": {
     "id": 2756,
     "name": "TechMaster-Spironifica",
@@ -24205,26 +25815,48 @@
     "description": "",
     "image": "2026/11/5d4298c9fe3445babf3f6f548f8f804d.svg",
     "category_id": null,
-    "tags": "",
     "public": 1,
     "author_id": 1206,
     "drawn_pattern_id": null,
     "release": 1,
     "featured": 0,
     "approval_date": "2026-11-06T00:31:42.000000Z",
-    "downloads_count": 576,
-    "likes_count": 135,
+    "downloads_count": 2269,
+    "likes_count": 306,
     "is_cleaner": 0,
     "pattern_id": null,
     "clean_type": "clean_out",
-    "png_image": "2026/11/5d4298c9fe3445babf3f6f548f8f804d.png",
+    "png_image": "2026/11/b8d8106b2f9bccab447c226ae901d6e8.png",
     "path_draw": "21001-22000/21678",
     "file_lines": 81129,
+    "file_lines_rectangular": 11231,
     "draw_complete": 1,
     "factory_playlist": 0,
     "is_rectangular": false,
     "liked": false,
     "author": "Otávio Bitencourt",
+    "tags": [
+      {
+        "id": 53,
+        "name": "christmas"
+      },
+      {
+        "id": 133,
+        "name": "santa"
+      },
+      {
+        "id": 135,
+        "name": "christmastree"
+      },
+      {
+        "id": 63,
+        "name": "star"
+      },
+      {
+        "id": 119,
+        "name": "newyear"
+      }
+    ],
     "reduced_svg_content_new": null
   },
   "6992": {
@@ -25076,6 +26708,50 @@
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 29085
   },
+  "16266": {
+    "id": 16266,
+    "created_at": "2026-09-27T22:25:31.000000Z",
+    "name": "Tiger Face",
+    "code": "tiger-face",
+    "description": "",
+    "image": "2026/09/0fb38cb1d92e20587dcb5cb21c983717.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 109049,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-07T15:40:25.000000Z",
+    "downloads_count": 117,
+    "likes_count": 21,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/0fb38cb1d92e20587dcb5cb21c983717.png",
+    "path_draw": "16001-17000/16266",
+    "file_lines": 92531,
+    "file_lines_rectangular": 7037,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Gordon",
+    "tags": [
+      {
+        "id": 447,
+        "name": "tiger"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 449,
+        "name": "wildlife"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "14268": {
     "id": 14268,
     "created_at": "2026-07-10T05:26:02.000000Z",
@@ -25272,6 +26948,62 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 46684
+  },
+  "16337": {
+    "id": 16337,
+    "created_at": "2026-09-30T06:20:49.000000Z",
+    "name": "Tortoise OO",
+    "code": "tortoise-oo",
+    "description": "",
+    "image": "2026/09/cccdd22c51f79aa090127a2ff7761638.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 29353,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-03T20:55:39.000000Z",
+    "downloads_count": 999,
+    "likes_count": 137,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/f3784d617a17e4aaafd3b7d7870fba49.png",
+    "path_draw": "16001-17000/16337",
+    "file_lines": 24415,
+    "file_lines_rectangular": 5690,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "M. Frost",
+    "tags": [
+      {
+        "id": 91,
+        "name": "mandala"
+      },
+      {
+        "id": 81,
+        "name": "geometric"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      },
+      {
+        "id": 263,
+        "name": "circles"
+      },
+      {
+        "id": 79,
+        "name": "abstract"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "237": {
     "id": 237,
@@ -26380,6 +28112,70 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 39111
+  },
+  "34071": {
+    "id": 34071,
+    "created_at": "2026-12-07T05:30:11.000000Z",
+    "name": "Valkyrie",
+    "code": "valkyrie",
+    "description": "",
+    "image": "2026/12/74b84b4f7b28201e3c8e8e107f0fd908.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 32526,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-08T19:13:27.000000Z",
+    "downloads_count": 47,
+    "likes_count": 15,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/14ad275a2c8ee7d2b5090a480aa34974.png",
+    "path_draw": "34001-35000/34071",
+    "file_lines": 29694,
+    "file_lines_rectangular": 2023,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Andi",
+    "tags": [
+      {
+        "id": 779,
+        "name": "woman"
+      },
+      {
+        "id": 747,
+        "name": "wings"
+      },
+      {
+        "id": 219,
+        "name": "moon"
+      },
+      {
+        "id": 63,
+        "name": "star"
+      },
+      {
+        "id": 475,
+        "name": "mythology"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      },
+      {
+        "id": 843,
+        "name": "fairy"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "6827": {
     "id": 6827,
@@ -27529,6 +29325,62 @@
     "draw_complete": 1,
     "author": "Elondra Varice",
     "reduced_svg_content_new": 13199
+  },
+  "26068": {
+    "id": 26068,
+    "created_at": "2026-11-18T02:58:20.000000Z",
+    "name": "wisemen1a",
+    "code": "wisemen1a",
+    "description": "",
+    "image": "2026/11/731045676c5b6a590815a993cab6e329.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 120555,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-11-24T21:27:12.000000Z",
+    "downloads_count": 1368,
+    "likes_count": 228,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/0f9981679f0ebeb7ca4ebeb217cb2c12.png",
+    "path_draw": "26001-27000/26068",
+    "file_lines": 7226,
+    "file_lines_rectangular": 1666,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Bryan Maple",
+    "tags": [
+      {
+        "id": 53,
+        "name": "christmas"
+      },
+      {
+        "id": 55,
+        "name": "nativity"
+      },
+      {
+        "id": 61,
+        "name": "camel"
+      },
+      {
+        "id": 63,
+        "name": "star"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 39,
+        "name": "voyage"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "19942": {
     "id": 19942,
