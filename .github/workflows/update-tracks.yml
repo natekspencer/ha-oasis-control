@@ -25,7 +25,7 @@ jobs:
           python-version: "3.14"
 
       - name: Install dependencies
-        run: pip install homeassistant aiomqtt
+        run: pip install aiohttp aiomqtt bleak bleak-retry-connector cryptography
 
       - name: Update tracks
         env:
