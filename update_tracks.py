@@ -5,14 +5,19 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+from pathlib import Path
 import sys
 from typing import Any
 
 from aiohttp import ClientError
 
-from custom_components.oasis_mini.pyoasiscontrol import OasisCloudClient
-from custom_components.oasis_mini.pyoasiscontrol.const import TRACKS
-from custom_components.oasis_mini.pyoasiscontrol.exceptions import UnauthenticatedError
+# Load the bundled library directly so the integration (and Home Assistant)
+# isn't imported.
+sys.path.insert(0, str(Path(__file__).parent / "custom_components" / "oasis_mini"))
+
+from pyoasiscontrol import OasisCloudClient
+from pyoasiscontrol.const import TRACKS
+from pyoasiscontrol.exceptions import UnauthenticatedError
 
 ACCESS_TOKEN = os.getenv("GROUNDED_TOKEN")
 
