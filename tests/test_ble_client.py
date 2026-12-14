@@ -113,6 +113,30 @@ def test_status_notification(client: OasisBleClient, device: OasisDevice) -> Non
     assert device.auto_clean is False
 
 
+def test_download_keeps_playlist_index(
+    client: OasisBleClient, device: OasisDevice
+) -> None:
+    """A download reports the track ID as its job, which isn't a playlist index."""
+    for message in _playlist_push("GETPLAYLIST", [119, 14969, 117]):
+        _notify(client, message)
+    _notify(client, {"command": "GETSTATUS", "st": "3", "job": "1"})
+    _notify(
+        client,
+        {
+            "command": "DOWNLOADSTATUS",
+            "job": "14969",
+            "pct": "40",
+            "idx": "2",
+            "cnt": "3",
+            "st": "13",
+        },
+    )
+    assert device.playlist_index == 1
+    assert device.track_id == 14969
+    assert device.download_progress == 40
+    assert device.status_code == 13
+
+
 def test_fragmented_notification(client: OasisBleClient, device: OasisDevice) -> None:
     """A notification split across writes is reassembled."""
     data = json.dumps({"command": "LINESTATUS", "cl": "321"}).encode()
