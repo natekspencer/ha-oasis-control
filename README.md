@@ -87,6 +87,8 @@ Home Assistant finds the table's IP address (from the Oasis cloud, the table its
 
 > ⚠️ **HTTP mode turns off whenever the table restarts** (a power cut, a reboot or a firmware update). Turn it back on in the app as above, or press the table's **Enable HTTP mode** button in Home Assistant (under the device's configuration entities). The button is available while Home Assistant is connected to the table over [Bluetooth](#bluetooth), which it reconnects as soon as the local connection is lost. Pressing it switches to the local connection right away.
 
+> ⚠️ **New tracks may fail to download while HTTP mode is on.** The table may skip them, drop off the network or show a red light. If that happens, unplug the table and plug it back in, which also turns HTTP mode off. Play the new tracks once with it off so the table stores them, then turn it back on.
+
 > 💡 Give the table a DHCP reservation on your router so its IP address doesn't change.
 
 ### Bluetooth
