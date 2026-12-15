@@ -479,7 +479,8 @@ class OasisBleClient(OasisClientProtocol):
         if command in _STATUS_COMMANDS:
             if _has_value(msg.get("st")):
                 data["status_code"] = _parse_int(msg["st"])
-            if _has_value(msg.get("job")):
+            # In DOWNLOADSTATUS, job is the track ID and not the playlist position
+            if command != "DOWNLOADSTATUS" and _has_value(msg.get("job")):
                 data["playlist_index"] = _parse_int(msg["job"])
             if _has_value(msg.get("cl")):
                 data["progress"] = _parse_int(msg["cl"])
