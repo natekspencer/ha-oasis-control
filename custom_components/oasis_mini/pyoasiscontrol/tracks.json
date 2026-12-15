@@ -2286,6 +2286,46 @@
     "author": "AllOfYou",
     "reduced_svg_content_new": 44570
   },
+  "16748": {
+    "id": 16748,
+    "created_at": "2026-10-13T07:42:52.000000Z",
+    "name": "Aquarius",
+    "code": "aquarius",
+    "description": "",
+    "image": "2026/10/dc6907bdd86419bb21c1180bb4318648.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 123518,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-14T11:57:39.000000Z",
+    "downloads_count": 11,
+    "likes_count": 4,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/10/0fa354217885338c49579f68d6b29e6a.png",
+    "path_draw": "16001-17000/16748",
+    "file_lines": 4510,
+    "file_lines_rectangular": 1221,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Amanda Jones",
+    "tags": [
+      {
+        "id": 1129,
+        "name": "aquarius"
+      },
+      {
+        "id": 51,
+        "name": "zodiac"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "306": {
     "id": 306,
     "name": "arc flower",
@@ -2354,6 +2394,46 @@
     "draw_complete": 1,
     "author": "M. Frost",
     "reduced_svg_content_new": 6992
+  },
+  "16749": {
+    "id": 16749,
+    "created_at": "2026-10-13T07:47:18.000000Z",
+    "name": "Aries",
+    "code": "aries",
+    "description": "",
+    "image": "2026/10/bd108e0c0c6208e94de223b3e2c9bb9f.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 123518,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-14T17:24:02.000000Z",
+    "downloads_count": 15,
+    "likes_count": 4,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/10/fb1fcc62623d7714ff559369bac1ec9a.png",
+    "path_draw": "16001-17000/16749",
+    "file_lines": 4240,
+    "file_lines_rectangular": 1193,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Amanda Jones",
+    "tags": [
+      {
+        "id": 47,
+        "name": "aries"
+      },
+      {
+        "id": 51,
+        "name": "zodiac"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "251": {
     "id": 251,
@@ -2817,6 +2897,62 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 33808
+  },
+  "34616": {
+    "id": 34616,
+    "created_at": "2026-12-08T23:17:22.000000Z",
+    "name": "Aysha",
+    "code": "aysha-1",
+    "description": "",
+    "image": "2026/12/ca068b8003dde24d1a8f08e376c6b24b.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 176786,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-14T17:45:45.000000Z",
+    "downloads_count": 29,
+    "likes_count": 7,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/e0e61ec78192c38d1c8318ce6a5e0dbb.png",
+    "path_draw": "34001-35000/34616",
+    "file_lines": 28018,
+    "file_lines_rectangular": 1939,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Salvatore",
+    "tags": [
+      {
+        "id": 585,
+        "name": "wolf"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 195,
+        "name": "portrait"
+      },
+      {
+        "id": 449,
+        "name": "wildlife"
+      },
+      {
+        "id": 37,
+        "name": "face"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "7835": {
     "id": 7835,
@@ -4503,6 +4639,50 @@
     "draw_complete": 1,
     "author": "Luany Camila",
     "reduced_svg_content_new": 30672
+  },
+  "16747": {
+    "id": 16747,
+    "created_at": "2026-10-13T07:10:43.000000Z",
+    "name": "Capricorn",
+    "code": "capricorn",
+    "description": "",
+    "image": "2026/10/8026d760a1b82b48f48ddfc0645a3715.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 123518,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-14T14:52:00.000000Z",
+    "downloads_count": 12,
+    "likes_count": 4,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/10/8026d760a1b82b48f48ddfc0645a3715.png",
+    "path_draw": "16001-17000/16747",
+    "file_lines": 38552,
+    "file_lines_rectangular": 1732,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Amanda Jones",
+    "tags": [
+      {
+        "id": 51,
+        "name": "zodiac"
+      },
+      {
+        "id": 1133,
+        "name": "capricorn"
+      },
+      {
+        "id": 475,
+        "name": "mythology"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "7712": {
     "id": 7712,
@@ -6429,6 +6609,70 @@
     "author": "Kim",
     "reduced_svg_content_new": 8680
   },
+  "16771": {
+    "id": 16771,
+    "created_at": "2026-10-13T09:22:57.000000Z",
+    "name": "Cosmic Goblin Shark",
+    "code": "cosmic-goblin-shark",
+    "description": "",
+    "image": "2026/10/5a3fd2a49c5c0fc6d01114fa863bab6c.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 123518,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-14T20:34:12.000000Z",
+    "downloads_count": 25,
+    "likes_count": 8,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/10/d8e378b857054b96b8df6a3afab0dfa2.png",
+    "path_draw": "16001-17000/16771",
+    "file_lines": 3237,
+    "file_lines_rectangular": 1352,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Amanda Jones",
+    "tags": [
+      {
+        "id": 761,
+        "name": "shark"
+      },
+      {
+        "id": 127,
+        "name": "ocean"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 219,
+        "name": "moon"
+      },
+      {
+        "id": 63,
+        "name": "star"
+      },
+      {
+        "id": 77,
+        "name": "wave"
+      },
+      {
+        "id": 707,
+        "name": "night"
+      },
+      {
+        "id": 401,
+        "name": "fish"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "16770": {
     "id": 16770,
     "created_at": "2026-10-13T04:20:00.000000Z",
@@ -6992,6 +7236,58 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 123183
+  },
+  "32386": {
+    "id": 32386,
+    "created_at": "2026-12-03T17:03:48.000000Z",
+    "name": "Deer",
+    "code": "deer",
+    "description": "",
+    "image": "2026/12/3254cd2af2ddbb346e10aad38a7c5fda.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 173451,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-11T12:45:57.000000Z",
+    "downloads_count": 222,
+    "likes_count": 30,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/e70c1611f736edd1befe10c3bd2ca842.png",
+    "path_draw": "32001-33000/32386",
+    "file_lines": 6690,
+    "file_lines_rectangular": 349,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jennifer Weld",
+    "tags": [
+      {
+        "id": 175,
+        "name": "deer"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 449,
+        "name": "wildlife"
+      },
+      {
+        "id": 451,
+        "name": "minimalist"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "5654": {
     "id": 5654,
@@ -10457,6 +10753,66 @@
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 44743
   },
+  "32965": {
+    "id": 32965,
+    "created_at": "2026-12-05T00:35:05.000000Z",
+    "name": "Giraffe Tree",
+    "code": "giraffe-tree",
+    "description": "",
+    "image": "2026/12/495acd874f23cb31404c01a43b09d6ea.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 158181,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-11T15:11:39.000000Z",
+    "downloads_count": 238,
+    "likes_count": 33,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/12/7668c9c714427d17330f7635441a4fc2.png",
+    "path_draw": "32001-33000/32965",
+    "file_lines": 33887,
+    "file_lines_rectangular": 4194,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "jakimo",
+    "tags": [
+      {
+        "id": 319,
+        "name": "giraffe"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 149,
+        "name": "tree"
+      },
+      {
+        "id": 449,
+        "name": "wildlife"
+      },
+      {
+        "id": 87,
+        "name": "spiral"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "21511": {
     "id": 21511,
     "created_at": "2026-11-03T20:18:59.000000Z",
@@ -10532,6 +10888,70 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 27182
+  },
+  "16972": {
+    "id": 16972,
+    "created_at": "2026-10-18T11:46:47.000000Z",
+    "name": "Goddess Butterfly",
+    "code": "goddess-butterfly",
+    "description": "",
+    "image": "2026/10/068fc264a9ca890a99ae811de9b8d5bd.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 158723,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-14T11:56:04.000000Z",
+    "downloads_count": 59,
+    "likes_count": 11,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/10/62783716f2f2362666a51deba2ca5ba5.png",
+    "path_draw": "16001-17000/16972",
+    "file_lines": 15648,
+    "file_lines_rectangular": 2778,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Angial",
+    "tags": [
+      {
+        "id": 357,
+        "name": "butterfly"
+      },
+      {
+        "id": 91,
+        "name": "mandala"
+      },
+      {
+        "id": 491,
+        "name": "rose"
+      },
+      {
+        "id": 93,
+        "name": "floral"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      },
+      {
+        "id": 441,
+        "name": "heart"
+      },
+      {
+        "id": 45,
+        "name": "insect"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "11059": {
     "id": 11059,
@@ -14188,6 +14608,66 @@
     "draw_complete": 1,
     "author": "D. Villella",
     "reduced_svg_content_new": 23780
+  },
+  "16671": {
+    "id": 16671,
+    "created_at": "2026-10-11T00:04:51.000000Z",
+    "name": "lil pumpkins",
+    "code": "lil-pumpkins",
+    "description": "",
+    "image": "2026/10/c4091d3e689a7d1522041f86f9bc75b8.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 137688,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-14T11:57:04.000000Z",
+    "downloads_count": 5,
+    "likes_count": 1,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/10/f1307383066b3787ef7c1093bfafe773.png",
+    "path_draw": "16001-17000/16671",
+    "file_lines": 7320,
+    "file_lines_rectangular": 837,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Lauren Bauman",
+    "tags": [
+      {
+        "id": 151,
+        "name": "pumpkin"
+      },
+      {
+        "id": 31,
+        "name": "leaves"
+      },
+      {
+        "id": 143,
+        "name": "autumn"
+      },
+      {
+        "id": 181,
+        "name": "plant"
+      },
+      {
+        "id": 233,
+        "name": "fall"
+      },
+      {
+        "id": 157,
+        "name": "thanksgiving"
+      },
+      {
+        "id": 153,
+        "name": "halloween"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "13594": {
     "id": 13594,
@@ -18202,6 +18682,58 @@
     "author": "Glenn Uranga",
     "reduced_svg_content_new": 60547
   },
+  "32380": {
+    "id": 32380,
+    "created_at": "2026-12-03T17:01:11.000000Z",
+    "name": "Plane",
+    "code": "plane-1",
+    "description": "",
+    "image": "2026/12/e122130189cf7d5692164bcdefa8e99e.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 173451,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-10T17:37:23.000000Z",
+    "downloads_count": 118,
+    "likes_count": 22,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/706e1e3d87b68af575fe943c6687d4ea.png",
+    "path_draw": "32001-33000/32380",
+    "file_lines": 2675,
+    "file_lines_rectangular": 152,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jennifer Weld",
+    "tags": [
+      {
+        "id": 559,
+        "name": "airplane"
+      },
+      {
+        "id": 783,
+        "name": "sky"
+      },
+      {
+        "id": 39,
+        "name": "voyage"
+      },
+      {
+        "id": 451,
+        "name": "minimalist"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "10882": {
     "id": 10882,
     "created_at": "2026-01-20T13:41:45.000000Z",
@@ -18506,6 +19038,58 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 29046
+  },
+  "32081": {
+    "id": 32081,
+    "created_at": "2026-12-02T22:06:36.000000Z",
+    "name": "PPS 2",
+    "code": "pps-2",
+    "description": "",
+    "image": "2026/12/62391c026a4865c70442ef0f6b9fb5d4.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 172925,
+    "drawn_pattern_id": null,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-10T17:37:23.000000Z",
+    "downloads_count": 61,
+    "likes_count": 15,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/30133c3e2aea1a7995f7e27fb5f51557.png",
+    "path_draw": "32001-33000/32081",
+    "file_lines": 4879,
+    "file_lines_rectangular": 238,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Plane Part Solutions",
+    "tags": [
+      {
+        "id": 559,
+        "name": "airplane"
+      },
+      {
+        "id": 981,
+        "name": "gear"
+      },
+      {
+        "id": 263,
+        "name": "circles"
+      },
+      {
+        "id": 81,
+        "name": "geometric"
+      },
+      {
+        "id": 451,
+        "name": "minimalist"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "12043": {
     "id": 12043,
