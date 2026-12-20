@@ -21,6 +21,7 @@ API_PATH = "api/v2"
 PLAYLISTS_REFRESH_LIMITER = timedelta(minutes=5)
 SOFTWARE_REFRESH_LIMITER = timedelta(hours=1)
 LED_EFFECTS_REFRESH_LIMITER = timedelta(days=1)
+LED_EFFECTS_RETRY_INTERVAL = timedelta(hours=1)
 
 
 class OasisCloudClient:
@@ -242,7 +243,8 @@ class OasisCloudClient:
         """
         Refresh the known LED effects from the cloud, at most once a day.
 
-        The current list is kept if the request fails or the response is invalid.
+        The current list is kept if the request fails or the response is invalid,
+        and the refresh is tried again after an hour.
 
         Returns:
             bool: True if the effect list changed.
@@ -255,7 +257,12 @@ class OasisCloudClient:
         if now() < self._led_effects_next_refresh:
             return False
         self._led_effects_next_refresh = now() + LED_EFFECTS_REFRESH_LIMITER
-        effects = parse_led_effects(await self.async_get_led_effects())
+        try:
+            effects = parse_led_effects(await self.async_get_led_effects())
+        except BaseException:
+            # Includes cancellation (e.g. a timeout), so a failure is retried sooner
+            self._led_effects_next_refresh = now() + LED_EFFECTS_RETRY_INTERVAL
+            raise
         if effects == self._led_effects:
             return False
         self._led_effects = effects

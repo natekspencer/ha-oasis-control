@@ -60,12 +60,15 @@ jobs:
         run: pip install aiohttp aiomqtt bleak bleak-retry-connector cryptography
 
       - name: Update LED effects
+        id: led-effects
         env:
           GROUNDED_TOKEN: ${{ secrets.GROUNDED_TOKEN }}
           LED_EFFECTS_SUMMARY: ${{ runner.temp }}/led-effects.md
         run: python update_led_effects.py
 
+      # Only when the effects changed, since the PR body is only written then
       - name: Create Pull Request
+        if: steps.led-effects.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
           commit-message: Update LED effects

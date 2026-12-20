@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from aiohttp import ClientError
 import pytest
 
-from custom_components.oasis_mini.pyoasiscontrol import OasisDevice
+from custom_components.oasis_mini.pyoasiscontrol import (
+    OasisDevice,
+    UnauthenticatedError,
+)
 from custom_components.oasis_mini.pyoasiscontrol.const import BUNDLED_LED_EFFECTS
 from homeassistant.components.light import (
     ATTR_COLOR_MODE,
@@ -18,6 +22,7 @@ from homeassistant.components.light import (
     DOMAIN as LIGHT_DOMAIN,
     ColorMode,
 )
+from homeassistant.config_entries import SOURCE_REAUTH
 from homeassistant.const import ATTR_ENTITY_ID, SERVICE_TURN_ON, Platform
 from homeassistant.core import HomeAssistant
 
@@ -207,3 +212,44 @@ async def test_effects_refresh_failure(
         "Flickering Candles"
         in (hass.states.get(ENTITY_ID).attributes[ATTR_EFFECT_LIST])
     )
+
+
+@pytest.mark.parametrize(
+    "error", [UnauthenticatedError(), TimeoutError()], ids=["rejected", "timeout"]
+)
+async def test_effects_refresh_rejected_or_slow(
+    hass: HomeAssistant,
+    mock_cloud_client: MagicMock,
+    init_integration: MockConfigEntry,
+    error: Exception,
+) -> None:
+    """A rejected or slow effect request neither fails the update nor starts reauth."""
+    mock_cloud_client.async_refresh_led_effects.side_effect = error
+    coordinator = init_integration.runtime_data
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+
+    assert coordinator.last_update_success
+    assert not list(init_integration.async_get_active_flows(hass, {SOURCE_REAUTH}))
+
+
+async def test_effects_refresh_has_own_timeout(
+    hass: HomeAssistant,
+    device: OasisDevice,
+    mock_cloud_client: MagicMock,
+    init_integration: MockConfigEntry,
+) -> None:
+    """A stalled effect request is given up on, and the update still runs."""
+    stalled = asyncio.Event()
+
+    async def _stall() -> bool:
+        await stalled.wait()
+        return True
+
+    mock_cloud_client.async_refresh_led_effects.side_effect = _stall
+    coordinator = init_integration.runtime_data
+    with patch("custom_components.oasis_mini.coordinator.LED_EFFECTS_TIMEOUT", 0.01):
+        await coordinator.async_refresh()
+
+    assert coordinator.last_update_success
+    assert not stalled.is_set()

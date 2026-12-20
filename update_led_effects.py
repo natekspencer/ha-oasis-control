@@ -76,6 +76,13 @@ def write_effects(effects: dict[str, dict[str, Any]]) -> None:
         file.write("\n")
 
 
+def report_changed() -> None:
+    """Tell a GitHub Actions workflow that the effects changed, if run in one."""
+    if path := os.getenv("GITHUB_OUTPUT"):
+        with open(path, "a", encoding="utf8") as file:
+            file.write("changed=true\n")
+
+
 def write_summary(changes: list[str]) -> None:
     """Write the changes as a pull request body, if a path for it is set."""
     if not (path := os.getenv("LED_EFFECTS_SUMMARY")):
@@ -135,6 +142,7 @@ async def update_led_effects() -> None:
         print(change)
     await asyncio.to_thread(write_effects, records)
     await asyncio.to_thread(write_summary, changes)
+    await asyncio.to_thread(report_changed)
 
 
 def main() -> int:

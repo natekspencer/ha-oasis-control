@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import logging
 import math
-import re
 from typing import Any
 
 from homeassistant.components.light import (
@@ -28,11 +27,9 @@ from homeassistant.util.color import (
 from . import OasisDeviceConfigEntry, setup_platform_from_coordinator
 from .entity import OasisDeviceEntity
 from .pyoasiscontrol import OasisDevice
+from .pyoasiscontrol.utils import UNKNOWN_LED_EFFECT, UNKNOWN_LED_EFFECT_PATTERN
 
 _LOGGER = logging.getLogger(__name__)
-
-UNKNOWN_EFFECT = "Effect {}"
-UNKNOWN_EFFECT_PATTERN = re.compile(r"Effect (\d+)")
 
 
 async def async_setup_entry(
@@ -77,14 +74,14 @@ class OasisDeviceLightEntity(OasisDeviceEntity, LightEntity):
         """Return an effect's name, or a placeholder for codes not in the list."""
         if effect := self._effects.get(code):
             return effect["name"]
-        return UNKNOWN_EFFECT.format(code)
+        return UNKNOWN_LED_EFFECT.format(code)
 
     def _effect_code(self, name: str) -> str | None:
         """Return the code for an effect name, including placeholder names."""
         for code, effect in self._effects.items():
             if effect["name"] == name:
                 return code
-        if match := UNKNOWN_EFFECT_PATTERN.fullmatch(name):
+        if match := UNKNOWN_LED_EFFECT_PATTERN.fullmatch(name):
             return match.group(1)
         return None
 

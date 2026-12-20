@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import timedelta
 from unittest.mock import AsyncMock
 
+from aiohttp import ClientError
 from freezegun import freeze_time
 import pytest
 
@@ -104,3 +106,23 @@ async def test_refresh_led_effects_invalid() -> None:
     with pytest.raises(ValueError):
         await client.async_refresh_led_effects()
     assert client.led_effects == BUNDLED_LED_EFFECTS
+
+
+@pytest.mark.parametrize(
+    "error", [ClientError(), TimeoutError(), asyncio.CancelledError()]
+)
+async def test_refresh_led_effects_retried_after_failure(error: BaseException) -> None:
+    """A failed refresh is tried again after an hour rather than a day."""
+    client = OasisCloudClient(access_token="token")
+    client.async_get_led_effects = AsyncMock(side_effect=error)
+    with pytest.raises(type(error)):
+        await client.async_refresh_led_effects()
+
+    client.async_get_led_effects = AsyncMock(
+        return_value=[{"code": "99", "name": "New Effect"}]
+    )
+    with freeze_time(dt_util.utcnow() + timedelta(minutes=30)):
+        assert not await client.async_refresh_led_effects()
+    with freeze_time(dt_util.utcnow() + timedelta(hours=1, minutes=1)):
+        assert await client.async_refresh_led_effects()
+    assert "99" in client.led_effects

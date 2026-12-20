@@ -77,3 +77,47 @@ def test_parse_led_effects_order_and_bundled_format() -> None:
     assert list(effects) == ["0", "1", "9"]
     assert effects["0"] == {"name": "Solid", "allows_custom_color": True}
     assert parse_led_effects(list(records.values())) == effects
+
+
+@pytest.mark.parametrize(
+    ("data", "match"),
+    [
+        (
+            [{"code": "1", "name": "Rainbow"}, {"code": "1", "name": "Glitter"}],
+            "Repeated LED effect code",
+        ),
+        (
+            [{"code": "1", "name": "Rainbow"}, {"code": "2", "name": "rainbow"}],
+            "Repeated LED effect name",
+        ),
+        ([{"code": "1", "name": "Solid"}], "Repeated LED effect name"),
+        ([{"code": "1", "name": "Effect 48"}], "Unexpected LED effect name"),
+        ([{"code": "1", "name": "Rain\n::warning::x"}], "Unexpected LED effect name"),
+        ([{"code": "1", "name": "Rain\tbow"}], "Unexpected LED effect name"),
+        ([{"code": "1", "name": "  "}], "Unexpected LED effect name"),
+        ([{"code": "1", "name": 5}], "Unexpected LED effect name"),
+    ],
+    ids=[
+        "repeated_code",
+        "repeated_name",
+        "named_solid",
+        "placeholder_name",
+        "line_break",
+        "control_character",
+        "blank_name",
+        "not_text",
+    ],
+)
+def test_parse_led_effects_ambiguous_or_unsafe(data: object, match: str) -> None:
+    """Names select effects and are logged, so they must be unique and plain."""
+    with pytest.raises(ValueError, match=match):
+        parse_led_effects(data)
+
+
+def test_parse_led_effects_cloud_solid() -> None:
+    """A Solid effect listed by the cloud is replaced by the app's own."""
+    effects = parse_led_effects(
+        [{"code": "0", "name": "Solid"}, {"code": "1", "name": "Rainbow"}]
+    )
+    assert effects["0"] == {"name": "Solid", "allows_custom_color": True}
+    assert list(effects) == ["0", "1"]
