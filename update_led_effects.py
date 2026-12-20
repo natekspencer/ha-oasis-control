@@ -9,8 +9,6 @@ from pathlib import Path
 import sys
 from typing import Any
 
-from aiohttp import ClientError
-
 # Load the bundled library directly so the integration (and Home Assistant)
 # isn't imported.
 sys.path.insert(0, str(Path(__file__).parent / "custom_components" / "oasis_mini"))
@@ -19,7 +17,7 @@ from pyoasiscontrol import OasisCloudClient
 from pyoasiscontrol.exceptions import UnauthenticatedError
 from pyoasiscontrol.utils import parse_led_effects
 
-from update_tracks import ACCESS_TOKEN, annotate
+from update_helpers import ACCESS_TOKEN, UpdateError, run_update
 
 LED_EFFECTS_FILE = (
     Path(__file__).parent
@@ -36,7 +34,7 @@ DETAILS_ONLY = (
 )
 
 
-class UpdateLedEffectsError(Exception):
+class UpdateLedEffectsError(UpdateError):
     """The LED effect update could not run."""
 
 
@@ -141,17 +139,7 @@ async def update_led_effects() -> None:
 
 def main() -> int:
     """Run the update and return the process exit code."""
-    try:
-        asyncio.run(update_led_effects())
-    except UnauthenticatedError as ex:
-        annotate("error", f"Grounded Labs token is missing, invalid or expired: {ex}")
-    except (ClientError, TimeoutError) as ex:
-        annotate("error", f"Could not reach the Grounded Labs cloud: {ex!r}")
-    except UpdateLedEffectsError as ex:
-        annotate("error", str(ex))
-    else:
-        return 0
-    return 1
+    return run_update(update_led_effects)
 
 
 if __name__ == "__main__":
