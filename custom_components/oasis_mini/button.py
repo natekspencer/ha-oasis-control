@@ -83,6 +83,7 @@ DESCRIPTORS = (
         translation_key="enable_http_mode",
         entity_category=EntityCategory.CONFIG,
         local_only=True,
+        available_when_unresponsive=True,
         requires_bluetooth=True,
         available_fn=lambda coordinator, device: coordinator.bluetooth_connected(
             device
