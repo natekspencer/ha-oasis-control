@@ -41,3 +41,36 @@ jobs:
           base: main
           labels: automated-pr, tracks
           branch: update-tracks
+
+  led-effects:
+    name: Update LED effects
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: pip install aiohttp aiomqtt bleak bleak-retry-connector cryptography
+
+      - name: Update LED effects
+        env:
+          GROUNDED_TOKEN: ${{ secrets.GROUNDED_TOKEN }}
+          LED_EFFECTS_SUMMARY: ${{ runner.temp }}/led-effects.md
+        run: python update_led_effects.py
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: Update LED effects
+          title: Update LED effects
+          body-path: ${{ runner.temp }}/led-effects.md
+          base: main
+          labels: automated-pr, led-effects
+          branch: update-led-effects

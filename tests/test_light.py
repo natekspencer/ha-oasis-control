@@ -5,22 +5,23 @@ from __future__ import annotations
 import logging
 from unittest.mock import AsyncMock, MagicMock
 
+from aiohttp import ClientError
 import pytest
 
 from custom_components.oasis_mini.pyoasiscontrol import OasisDevice
-from custom_components.oasis_mini.pyoasiscontrol.const import (
-    LED_EFFECTS,
-    LED_EFFECTS_WITHOUT_CUSTOM_COLOR,
-)
+from custom_components.oasis_mini.pyoasiscontrol.const import BUNDLED_LED_EFFECTS
 from homeassistant.components.light import (
     ATTR_COLOR_MODE,
     ATTR_EFFECT,
+    ATTR_EFFECT_LIST,
     ATTR_RGB_COLOR,
     DOMAIN as LIGHT_DOMAIN,
     ColorMode,
 )
 from homeassistant.const import ATTR_ENTITY_ID, SERVICE_TURN_ON, Platform
 from homeassistant.core import HomeAssistant
+
+from .common import MockConfigEntry
 
 ENTITY_ID = "light.oasis_led"
 FLICKERING_CANDLES = "26"
@@ -42,10 +43,11 @@ async def _report(
     await hass.async_block_till_done()
 
 
-def test_effects_without_custom_color_are_known() -> None:
-    """Every effect flagged as setting its own colors is a known effect."""
-    assert LED_EFFECTS_WITHOUT_CUSTOM_COLOR <= LED_EFFECTS.keys()
-    assert "0" not in LED_EFFECTS_WITHOUT_CUSTOM_COLOR
+def test_bundled_effects() -> None:
+    """The bundled effect list loads, with Solid allowing a custom color."""
+    assert BUNDLED_LED_EFFECTS["0"] == {"name": "Solid", "allows_custom_color": True}
+    assert not BUNDLED_LED_EFFECTS[FLICKERING_CANDLES]["allows_custom_color"]
+    assert all(code.isdigit() for code in BUNDLED_LED_EFFECTS)
 
 
 async def test_custom_color_effect(
@@ -128,3 +130,77 @@ async def test_color_log_uses_requested_effect(
         )
 
     assert ("sets its own colors" in caplog.text) is logged
+
+
+async def test_unknown_effect(
+    hass: HomeAssistant, device: OasisDevice, mock_mqtt_client: MagicMock
+) -> None:
+    """An effect from newer firmware is shown, listed and can be selected again."""
+    mock_mqtt_client.async_send_led_command = AsyncMock()
+    await _report(hass, device, mock_mqtt_client, led_effect="99")
+
+    state = hass.states.get(ENTITY_ID)
+    assert state.attributes[ATTR_EFFECT] == "Effect 99"
+    assert state.attributes[ATTR_EFFECT_LIST][-1] == "Effect 99"
+    assert state.attributes[ATTR_COLOR_MODE] == ColorMode.RGB
+
+    # The table stays controllable while in that effect
+    await hass.services.async_call(
+        LIGHT_DOMAIN,
+        SERVICE_TURN_ON,
+        {ATTR_ENTITY_ID: ENTITY_ID, ATTR_EFFECT: "Effect 99"},
+        blocking=True,
+    )
+    assert mock_mqtt_client.async_send_led_command.await_args.args[1] == "99"
+
+    await _report(hass, device, mock_mqtt_client, led_effect="0")
+    assert "Effect 99" not in hass.states.get(ENTITY_ID).attributes[ATTR_EFFECT_LIST]
+
+
+async def test_invalid_effect_code(device: OasisDevice) -> None:
+    """Effect codes must be numeric."""
+    with pytest.raises(ValueError, match="Invalid led effect"):
+        await device.async_set_led(led_effect="rainbow")
+
+
+async def test_effects_refreshed_from_cloud(
+    hass: HomeAssistant,
+    device: OasisDevice,
+    mock_cloud_client: MagicMock,
+    mock_mqtt_client: MagicMock,
+    init_integration: MockConfigEntry,
+) -> None:
+    """Effects added in the cloud are offered without an integration update."""
+    await _report(hass, device, mock_mqtt_client, led_effect="99")
+    assert hass.states.get(ENTITY_ID).attributes[ATTR_EFFECT] == "Effect 99"
+
+    mock_cloud_client.led_effects = {
+        **BUNDLED_LED_EFFECTS,
+        "99": {"name": "Aurora Night", "allows_custom_color": False},
+    }
+    mock_cloud_client.async_refresh_led_effects.return_value = True
+    await init_integration.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+
+    state = hass.states.get(ENTITY_ID)
+    assert state.attributes[ATTR_EFFECT] == "Aurora Night"
+    assert state.attributes[ATTR_EFFECT_LIST].count("Aurora Night") == 1
+    assert "Effect 99" not in state.attributes[ATTR_EFFECT_LIST]
+    assert state.attributes[ATTR_COLOR_MODE] == ColorMode.BRIGHTNESS
+
+
+async def test_effects_refresh_failure(
+    hass: HomeAssistant,
+    mock_cloud_client: MagicMock,
+    init_integration: MockConfigEntry,
+) -> None:
+    """The current effect list is kept if the cloud can't provide one."""
+    mock_cloud_client.async_refresh_led_effects.side_effect = ClientError
+    coordinator = init_integration.runtime_data
+    await coordinator.async_refresh()
+
+    assert coordinator.last_update_success
+    assert (
+        "Flickering Candles"
+        in (hass.states.get(ENTITY_ID).attributes[ATTR_EFFECT_LIST])
+    )

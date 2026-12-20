@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from unittest.mock import AsyncMock
 
+from freezegun import freeze_time
 import pytest
 
 from custom_components.oasis_mini.pyoasiscontrol import (
     OasisCloudClient,
     UnauthenticatedError,
 )
+from custom_components.oasis_mini.pyoasiscontrol.const import BUNDLED_LED_EFFECTS
+from homeassistant.util import dt as dt_util
 
 FULL_CHALLENGE = {
     "login_id": "abc123",
@@ -69,3 +73,34 @@ def _json_response(payload: dict) -> AsyncMock:
     response.content_type = "application/json"
     response.json = AsyncMock(return_value=payload)
     return response
+
+
+async def test_refresh_led_effects() -> None:
+    """LED effects start from the bundled list and refresh at most once a day."""
+    client = OasisCloudClient(access_token="token")
+    assert client.led_effects == BUNDLED_LED_EFFECTS
+
+    cloud = [{"code": "99", "name": "New Effect", "allows_custom_color": False}]
+    client.async_get_led_effects = AsyncMock(return_value=cloud)
+    assert await client.async_refresh_led_effects()
+    assert client.led_effects == {
+        "0": {"name": "Solid", "allows_custom_color": True},
+        "99": {"name": "New Effect", "allows_custom_color": False},
+    }
+
+    # Not fetched again within a day
+    assert not await client.async_refresh_led_effects()
+    client.async_get_led_effects.assert_awaited_once()
+
+    with freeze_time(dt_util.utcnow() + timedelta(days=1, minutes=1)):
+        assert not await client.async_refresh_led_effects()
+    assert client.async_get_led_effects.await_count == 2
+
+
+async def test_refresh_led_effects_invalid() -> None:
+    """An invalid response keeps the current list."""
+    client = OasisCloudClient(access_token="token")
+    client.async_get_led_effects = AsyncMock(return_value=[])
+    with pytest.raises(ValueError):
+        await client.async_refresh_led_effects()
+    assert client.led_effects == BUNDLED_LED_EFFECTS

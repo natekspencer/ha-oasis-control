@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from custom_components.oasis_mini.pyoasiscontrol.utils import get_image_url_from_track
+from custom_components.oasis_mini.pyoasiscontrol.utils import (
+    get_image_url_from_track,
+    parse_led_effects,
+)
 
 PATH_DRAW = "0-1000/128"
 
@@ -26,3 +29,38 @@ def test_image_url_frame(file_lines: int | None, progress: int, frame: int) -> N
     url = get_image_url_from_track(track, progress)
 
     assert url == f"https://app.grounded.so/uploads/{PATH_DRAW}/{frame}.webp"
+
+
+def test_parse_led_effects() -> None:
+    """The cloud's effect list is keyed by code, sorted, and always has Solid."""
+    assert parse_led_effects(
+        [
+            {"code": 26, "name": "Flickering Candles", "allows_custom_color": False},
+            {"code": "4", "name": "Sinelon", "allows_custom_color": 1},
+            {"code": "9", "name": "Sparkle"},
+            {"code": "3", "name": "Confetti", "allows_custom_color": 0},
+        ]
+    ) == {
+        "0": {"name": "Solid", "allows_custom_color": True},
+        "3": {"name": "Confetti", "allows_custom_color": False},
+        "4": {"name": "Sinelon", "allows_custom_color": True},
+        "9": {"name": "Sparkle", "allows_custom_color": True},
+        "26": {"name": "Flickering Candles", "allows_custom_color": False},
+    }
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        None,
+        [],
+        {"code": "1"},
+        ["Rainbow"],
+        [{"code": "x", "name": "Bad"}],
+        [{"code": "1"}],
+    ],
+)
+def test_parse_led_effects_invalid(data: object) -> None:
+    """Unexpected effect lists are rejected."""
+    with pytest.raises(ValueError, match="Unexpected LED effect"):
+        parse_led_effects(data)

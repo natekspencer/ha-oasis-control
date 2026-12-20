@@ -361,6 +361,16 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                     except Exception:
                         _LOGGER.exception("Error fetching playlists from cloud")
 
+                    # Best-effort LED effects; the current list is kept on failure
+                    try:
+                        if await self.cloud_client.async_refresh_led_effects():
+                            _LOGGER.debug("Updated LED effects from cloud")
+                            self.async_update_listeners()
+                    except UnauthenticatedError:
+                        raise
+                    except Exception as ex:  # noqa: BLE001
+                        _LOGGER.debug("Could not fetch LED effects from cloud: %s", ex)
+
                 # Best-effort: request status for devices that are not yet initialized
                 for device in devices:
                     try:

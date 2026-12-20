@@ -1,0 +1,194 @@
+{
+  "0": {
+    "name": "Solid",
+    "allows_custom_color": true
+  },
+  "1": {
+    "name": "Rainbow",
+    "allows_custom_color": false
+  },
+  "2": {
+    "name": "Glitter",
+    "allows_custom_color": false
+  },
+  "3": {
+    "name": "Confetti",
+    "allows_custom_color": false
+  },
+  "4": {
+    "name": "Sinelon",
+    "allows_custom_color": true
+  },
+  "5": {
+    "name": "BPM",
+    "allows_custom_color": false
+  },
+  "6": {
+    "name": "Juggle",
+    "allows_custom_color": false
+  },
+  "7": {
+    "name": "Theater",
+    "allows_custom_color": true
+  },
+  "8": {
+    "name": "Color Wipe",
+    "allows_custom_color": true
+  },
+  "9": {
+    "name": "Sparkle",
+    "allows_custom_color": true
+  },
+  "10": {
+    "name": "Comet",
+    "allows_custom_color": true
+  },
+  "11": {
+    "name": "Hourglass",
+    "allows_custom_color": true
+  },
+  "12": {
+    "name": "Lava Lamp",
+    "allows_custom_color": true
+  },
+  "13": {
+    "name": "Chasing Comet",
+    "allows_custom_color": true
+  },
+  "14": {
+    "name": "Fireworks",
+    "allows_custom_color": false
+  },
+  "15": {
+    "name": "Cumulative Fill",
+    "allows_custom_color": true
+  },
+  "16": {
+    "name": "Multi Comets A",
+    "allows_custom_color": true
+  },
+  "17": {
+    "name": "Rainbow Chaser",
+    "allows_custom_color": false
+  },
+  "18": {
+    "name": "Twinkle Lights",
+    "allows_custom_color": false
+  },
+  "19": {
+    "name": "Tennis Game",
+    "allows_custom_color": false
+  },
+  "20": {
+    "name": "Breathing Exercise 4-7-8",
+    "allows_custom_color": false
+  },
+  "21": {
+    "name": "Cylon Scanner",
+    "allows_custom_color": false
+  },
+  "22": {
+    "name": "Palette Mode",
+    "allows_custom_color": false
+  },
+  "23": {
+    "name": "Aurora Flow",
+    "allows_custom_color": false
+  },
+  "24": {
+    "name": "Colorful Drops",
+    "allows_custom_color": false
+  },
+  "25": {
+    "name": "Color Snake",
+    "allows_custom_color": false
+  },
+  "26": {
+    "name": "Flickering Candles",
+    "allows_custom_color": false
+  },
+  "27": {
+    "name": "Digital Rain",
+    "allows_custom_color": false
+  },
+  "28": {
+    "name": "Center Explosion",
+    "allows_custom_color": false
+  },
+  "29": {
+    "name": "Rainbow Plasma",
+    "allows_custom_color": false
+  },
+  "30": {
+    "name": "Comet Race",
+    "allows_custom_color": false
+  },
+  "31": {
+    "name": "Color Waves",
+    "allows_custom_color": false
+  },
+  "32": {
+    "name": "Meteor Storm",
+    "allows_custom_color": false
+  },
+  "33": {
+    "name": "Firefly Flicker",
+    "allows_custom_color": false
+  },
+  "34": {
+    "name": "Ripple",
+    "allows_custom_color": false
+  },
+  "35": {
+    "name": "Jelly Bean",
+    "allows_custom_color": false
+  },
+  "36": {
+    "name": "Forest Rain",
+    "allows_custom_color": false
+  },
+  "37": {
+    "name": "Multi Comets",
+    "allows_custom_color": false
+  },
+  "38": {
+    "name": "Multi Comets with Background",
+    "allows_custom_color": true
+  },
+  "39": {
+    "name": "Rainbow Fill",
+    "allows_custom_color": false
+  },
+  "40": {
+    "name": "White Red Comet",
+    "allows_custom_color": false
+  },
+  "41": {
+    "name": "Color Comets",
+    "allows_custom_color": false
+  },
+  "42": {
+    "name": "Rainbow Smooth",
+    "allows_custom_color": false
+  },
+  "43": {
+    "name": "Thunderstorm",
+    "allows_custom_color": false
+  },
+  "44": {
+    "name": "Heartbeat",
+    "allows_custom_color": true
+  },
+  "45": {
+    "name": "Pendulum",
+    "allows_custom_color": true
+  },
+  "46": {
+    "name": "Color Duel",
+    "allows_custom_color": true
+  },
+  "47": {
+    "name": "Sunrise Progress",
+    "allows_custom_color": false
+  }
+}

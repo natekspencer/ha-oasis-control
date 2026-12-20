@@ -49,96 +49,12 @@ ERROR_CODE_MAP: Final[dict[int, str]] = {
     18: "Error while downloading the job file",
 }
 
-LED_EFFECTS: Final[dict[str, str]] = {
-    "0": "Solid",
-    "1": "Rainbow",
-    "2": "Glitter",
-    "3": "Confetti",
-    "4": "Sinelon",
-    "5": "BPM",
-    "6": "Juggle",
-    "7": "Theater",
-    "8": "Color Wipe",
-    "9": "Sparkle",
-    "10": "Comet",
-    "11": "Hourglass",
-    "12": "Lava Lamp",
-    "13": "Chasing Comet",
-    "14": "Fireworks",
-    "15": "Cumulative Fill",
-    "16": "Multi Comets A",
-    "17": "Rainbow Chaser",
-    "18": "Twinkle Lights",
-    "19": "Tennis Game",
-    "20": "Breathing Exercise 4-7-8",
-    "21": "Cylon Scanner",
-    "22": "Palette Mode",
-    "23": "Aurora Flow",
-    "24": "Colorful Drops",
-    "25": "Color Snake",
-    "26": "Flickering Candles",
-    "27": "Digital Rain",
-    "28": "Center Explosion",
-    "29": "Rainbow Plasma",
-    "30": "Comet Race",
-    "31": "Color Waves",
-    "32": "Meteor Storm",
-    "33": "Firefly Flicker",
-    "34": "Ripple",
-    "35": "Jelly Bean",
-    "36": "Forest Rain",
-    "37": "Multi Comets",
-    "38": "Multi Comets with Background",
-    "39": "Rainbow Fill",
-    "40": "White Red Comet",
-    "41": "Color Comets",
-    "42": "Rainbow Smooth",
-    "43": "Thunderstorm",
-    "44": "Heartbeat",
-    "45": "Pendulum",
-    "46": "Color Duel",
-    "47": "Sunrise Progress",
-}
-
-# Effects that render their own colors and ignore the requested color, per the
-# allows_custom_color flag returned by the cloud LED effects endpoint.
-LED_EFFECTS_WITHOUT_CUSTOM_COLOR: Final[frozenset[str]] = frozenset(
-    {
-        "1",
-        "2",
-        "3",
-        "5",
-        "6",
-        "14",
-        "17",
-        "18",
-        "19",
-        "20",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "29",
-        "30",
-        "31",
-        "32",
-        "33",
-        "34",
-        "35",
-        "36",
-        "37",
-        "39",
-        "40",
-        "41",
-        "42",
-        "43",
-        "47",
-    }
-)
+__LED_EFFECTS_FILE = os.path.join(os.path.dirname(__file__), "led_effects.json")
+try:
+    with open(__LED_EFFECTS_FILE, "r", encoding="utf8") as file:
+        BUNDLED_LED_EFFECTS: Final[dict[str, dict[str, Any]]] = json.load(file)
+except (FileNotFoundError, json.JSONDecodeError, OSError):
+    BUNDLED_LED_EFFECTS = {"0": {"name": "Solid", "allows_custom_color": True}}
 
 STATUS_BOOTING: Final[int] = 0
 STATUS_STOPPED: Final[int] = 2

@@ -226,3 +226,36 @@ def get_track_ids_from_playlist(playlist: dict[str, Any]) -> list[int]:
 
 def now() -> datetime:
     return datetime.now(UTC)
+
+
+def parse_led_effects(data: Any) -> dict[str, dict[str, Any]]:
+    """
+    Convert the cloud's LED effect list into a mapping of effect code to details.
+
+    Solid (code 0) is always included, since the app adds it itself and the cloud
+    doesn't list it. Effects are sorted by code.
+
+    Parameters:
+        data (Any): The response from the cloud's LED effects endpoint.
+
+    Returns:
+        dict[str, dict[str, Any]]: Effect code to `name` and `allows_custom_color`.
+
+    Raises:
+        ValueError: If the response isn't a non-empty list of effects with numeric
+            codes and names.
+    """
+    if not isinstance(data, list) or not data:
+        raise ValueError(f"Unexpected LED effect list: {data!r}")
+    effects: dict[str, dict[str, Any]] = {
+        "0": {"name": "Solid", "allows_custom_color": True}
+    }
+    for effect in data:
+        code = str(effect.get("code", "")) if isinstance(effect, dict) else ""
+        if not code.isdigit() or not (name := effect.get("name")):
+            raise ValueError(f"Unexpected LED effect: {effect!r}")
+        effects[code] = {
+            "name": name,
+            "allows_custom_color": effect.get("allows_custom_color") not in (False, 0),
+        }
+    return dict(sorted(effects.items(), key=lambda item: int(item[0])))
