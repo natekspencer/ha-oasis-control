@@ -15,7 +15,7 @@ from bleak.exc import BleakError
 from homeassistant.const import CONF_EMAIL
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import device_registry as dr, issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_track_time_interval
@@ -47,6 +47,11 @@ _LOGGER = logging.getLogger(__name__)
 
 # Device list cached from the cloud, so a cloud outage doesn't stop local control
 STORAGE_VERSION = 1
+
+
+def mqtt_blocked_issue_id(serial: str) -> str:
+    """Return the repair issue ID for a device's blocked cloud MQTT connection."""
+    return f"mqtt_blocked_{serial}"
 
 
 @callback
@@ -173,6 +178,8 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         self.bluetooth_available = False
         self._ble_reconnect_tasks: dict[str, asyncio.Task[None]] = {}
         self._ble_polling: set[str] = set()
+        # Serials with a repair issue raised for their blocked cloud MQTT connection
+        self._mqtt_blocked_serials: set[str] = set()
         # Newly identified clients doing their first sync, which isn't cut short
         # by suspending them for local HTTP
         self._ble_syncing: set[str] = set()
@@ -224,6 +231,9 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
             if device.wifi_ip and device.wifi_ip != last_wifi_ip:
                 last_wifi_ip = device.wifi_ip
                 self.async_update_host(device, device.wifi_ip, "device")
+
+            if (ble := self._ble_client_for(serial)) and ble.mqtt_blocked is not None:
+                self._async_update_mqtt_blocked_issue(device, ble.mqtt_blocked)
 
             initialized = device.is_initialized
             was_initialized = serial in self._initialized_serials
@@ -753,6 +763,68 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         # Check right away instead of waiting for the next retry
         if refresh := self._http_refresh.get(device.serial_number or ""):
             refresh.set()
+
+    @callback
+    def _async_update_mqtt_blocked_issue(
+        self, device: OasisDevice, blocked: bool
+    ) -> None:
+        """Raise or clear the repair issue for a device's blocked cloud MQTT."""
+        serial = device.serial_number
+        if not serial or blocked == (serial in self._mqtt_blocked_serials):
+            return
+        issue_id = mqtt_blocked_issue_id(serial)
+        if not blocked:
+            self._mqtt_blocked_serials.discard(serial)
+            ir.async_delete_issue(self.hass, DOMAIN, issue_id)
+            return
+        _LOGGER.warning(
+            "Oasis device %s reaches the cloud but not its MQTT broker", serial
+        )
+        self._mqtt_blocked_serials.add(serial)
+        ir.async_create_issue(
+            self.hass,
+            DOMAIN,
+            issue_id,
+            is_fixable=True,
+            severity=ir.IssueSeverity.WARNING,
+            translation_key="mqtt_blocked",
+            translation_placeholders={"name": device.name or serial},
+            data={"entry_id": self.config_entry.entry_id, "serial": serial},
+        )
+
+    async def async_reset_cloud_connection(self, device: OasisDevice) -> bool:
+        """Have a device set up its cloud certificates again over Bluetooth.
+
+        If the device is reached over local HTTP, its Bluetooth link is suspended,
+        so it's reconnected for the reset and suspended again afterwards.
+
+        Returns:
+            bool: True if the device reconnected to its cloud broker in time.
+
+        Raises:
+            HomeAssistantError: If the device can't be reached over Bluetooth.
+        """
+        serial = device.serial_number
+        client = self._ble_client_for(serial)
+        if client is None:
+            raise HomeAssistantError(
+                f"Oasis device {serial} hasn't been found over Bluetooth, which is "
+                "needed to reset its cloud connection"
+            )
+        client.suspended = False
+        try:
+            reset = await client.async_reset_cloud_certificates()
+        except BleakError as err:
+            raise HomeAssistantError(
+                f"Couldn't reach Oasis device {serial} over Bluetooth: {err}"
+            ) from err
+        finally:
+            # Suspends Bluetooth again if the device is reached over local HTTP
+            self._async_select_client(device)
+        if reset:
+            _LOGGER.info("Oasis device %s reconnected to the cloud", serial)
+            self._async_update_mqtt_blocked_issue(device, False)
+        return reset
 
     def _ble_client_for(self, serial: str | None) -> OasisBleClient | None:
         """Return the Bluetooth client identified as the given device, if any."""
@@ -1321,6 +1393,9 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
     async def async_close(self) -> None:
         """Close client connections."""
         self._shutting_down = True
+        for serial in self._mqtt_blocked_serials:
+            ir.async_delete_issue(self.hass, DOMAIN, mqtt_blocked_issue_id(serial))
+        self._mqtt_blocked_serials.clear()
         if async_get_coordinator(self.hass, self.config_entry.entry_id) is self:
             del self.hass.data[DOMAIN][self.config_entry.entry_id]
         if self._device_cache_dirty:
