@@ -96,6 +96,10 @@ def test_parse_led_effects_order_and_bundled_format() -> None:
         ([{"code": "1", "name": "Rain\tbow"}], "Unexpected LED effect name"),
         ([{"code": "1", "name": "  "}], "Unexpected LED effect name"),
         ([{"code": "1", "name": 5}], "Unexpected LED effect name"),
+        (
+            [{"code": "0"}, {"code": "1", "name": "Rainbow"}],
+            "Unexpected LED effect name",
+        ),
     ],
     ids=[
         "repeated_code",
@@ -106,6 +110,7 @@ def test_parse_led_effects_order_and_bundled_format() -> None:
         "control_character",
         "blank_name",
         "not_text",
+        "unnamed_solid",
     ],
 )
 def test_parse_led_effects_ambiguous_or_unsafe(data: object, match: str) -> None:

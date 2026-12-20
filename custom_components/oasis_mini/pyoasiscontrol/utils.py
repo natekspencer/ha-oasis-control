@@ -267,9 +267,6 @@ def parse_led_effects(data: Any) -> dict[str, dict[str, Any]]:
         code = str(effect.get("code", "")) if isinstance(effect, dict) else ""
         if not code.isdigit():
             raise ValueError(f"Unexpected LED effect: {effect!r}")
-        if code == "0":
-            # Solid, which is always added
-            continue
         name = effect.get("name")
         if (
             not isinstance(name, str)
@@ -278,6 +275,9 @@ def parse_led_effects(data: Any) -> dict[str, dict[str, Any]]:
             or UNKNOWN_LED_EFFECT_PATTERN.fullmatch(name)
         ):
             raise ValueError(f"Unexpected LED effect name: {effect!r}")
+        if code == "0":
+            # Solid, which is always added
+            continue
         if code in effects:
             raise ValueError(f"Repeated LED effect code: {effect!r}")
         if name.casefold() in names:

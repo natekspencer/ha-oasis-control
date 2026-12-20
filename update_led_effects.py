@@ -27,7 +27,7 @@ LED_EFFECTS_FILE = (
     / "led_effects.json"
 )
 
-
+NO_CHANGES = "No LED effect changes"
 DETAILS_ONLY = (
     "Updated effect details, such as icons or timestamps; no effect was added, "
     "removed or renamed, and custom color support is unchanged"
@@ -76,16 +76,16 @@ def write_effects(effects: dict[str, dict[str, Any]]) -> None:
         file.write("\n")
 
 
-def report_changed() -> None:
-    """Tell a GitHub Actions workflow that the effects changed, if run in one."""
-    if path := os.getenv("GITHUB_OUTPUT"):
-        with open(path, "a", encoding="utf8") as file:
-            file.write("changed=true\n")
-
-
 def write_summary(changes: list[str]) -> None:
-    """Write the changes as a pull request body, if a path for it is set."""
+    """Write the changes as a pull request body, if a path for it is set.
+
+    Written even when nothing changed, since the workflow's pull request step
+    always runs so it can close an update the cloud has since reverted.
+    """
     if not (path := os.getenv("LED_EFFECTS_SUMMARY")):
+        return
+    if not changes:
+        Path(path).write_text(NO_CHANGES + "\n", encoding="utf8")
         return
     lines = ["Update the LED effect list from the Oasis cloud.", ""]
     lines += [f"- {change}" for change in changes]
@@ -130,7 +130,8 @@ async def update_led_effects() -> None:
     }
     current = await asyncio.to_thread(read_effects)
     if records == current:
-        print("No LED effect changes")
+        print(NO_CHANGES)
+        await asyncio.to_thread(write_summary, [])
         return
 
     try:
@@ -142,7 +143,6 @@ async def update_led_effects() -> None:
         print(change)
     await asyncio.to_thread(write_effects, records)
     await asyncio.to_thread(write_summary, changes)
-    await asyncio.to_thread(report_changed)
 
 
 def main() -> int:

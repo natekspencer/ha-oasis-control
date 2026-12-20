@@ -253,3 +253,34 @@ async def test_effects_refresh_has_own_timeout(
 
     assert coordinator.last_update_success
     assert not stalled.is_set()
+
+
+async def test_effects_refresh_outside_update_deadline(
+    hass: HomeAssistant,
+    mock_cloud_client: MagicMock,
+    init_integration: MockConfigEntry,
+) -> None:
+    """The effect request isn't cut short when earlier work used up the deadline."""
+    real_timeout = asyncio.timeout
+    finished = asyncio.Event()
+
+    def _timeout(delay: float | None) -> asyncio.Timeout:
+        # The update's 30 second deadline, shortened
+        return real_timeout(0.05 if delay == 30 else delay)
+
+    async def _slow_playlists() -> None:
+        await asyncio.sleep(0.04)
+
+    async def _slow_refresh() -> bool:
+        await asyncio.sleep(0.03)
+        finished.set()
+        return False
+
+    mock_cloud_client.async_get_playlists.side_effect = _slow_playlists
+    mock_cloud_client.async_refresh_led_effects.side_effect = _slow_refresh
+    coordinator = init_integration.runtime_data
+    with patch("custom_components.oasis_mini.coordinator.asyncio.timeout", _timeout):
+        await coordinator.async_refresh()
+
+    assert coordinator.last_update_success
+    assert finished.is_set()
