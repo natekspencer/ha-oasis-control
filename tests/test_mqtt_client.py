@@ -15,6 +15,9 @@ from paho.mqtt.reasoncodes import ReasonCode
 import pytest
 
 from custom_components.oasis_mini.pyoasiscontrol import OasisDevice, OasisMqttClient
+from custom_components.oasis_mini.pyoasiscontrol.clients.mqtt_client import (
+    STATUS_TOPICS,
+)
 
 SERIAL = "OM1"
 
@@ -74,39 +77,60 @@ async def test_get_all_command(
     )
 
 
-@pytest.mark.parametrize(
-    "result",
-    [(1,), [ReasonCode(PacketTypes.SUBACK, identifier=1)]],
-    ids=["mqttv311", "mqttv5"],
-)
-async def test_subscribe_success(
-    mqtt_client: OasisMqttClient, result: tuple | list
+def _suback(granted: bool, count: int = len(STATUS_TOPICS), v5: bool = False) -> list:
+    """Return the SUBACK result for `count` topics, all granted or all rejected."""
+    if v5:
+        code = ReasonCode(PacketTypes.SUBACK, identifier=1 if granted else 0x87)
+        return [code] * count
+    return [1 if granted else 0x80] * count
+
+
+@pytest.mark.parametrize("v5", [False, True], ids=["mqttv311", "mqttv5"])
+async def test_subscribe_success(mqtt_client: OasisMqttClient, v5: bool) -> None:
+    """Each STATUS topic is subscribed to explicitly, as the broker's ACL requires."""
+    mqtt_client._client.subscribe.return_value = _suback(True, v5=v5)
+
+    await mqtt_client._subscribe_serial(SERIAL)
+
+    mqtt_client._client.subscribe.assert_awaited_once_with(
+        [(f"{SERIAL}/STATUS/{name}", 1) for name in STATUS_TOPICS]
+    )
+    assert all(
+        "#" not in topic and "+" not in topic
+        for topic, _ in mqtt_client._client.subscribe.call_args.args[0]
+    )
+    assert SERIAL in mqtt_client._subscribed_serials
+
+
+async def test_subscribe_partly_rejected(
+    mqtt_client: OasisMqttClient, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """A granted subscription is recorded."""
-    mqtt_client._client.subscribe.return_value = result
+    """Topics the ACL doesn't list are skipped; the rest still count."""
+    mqtt_client._client.subscribe.return_value = [0x80] + _suback(
+        True, len(STATUS_TOPICS) - 1
+    )
 
     await mqtt_client._subscribe_serial(SERIAL)
 
     assert SERIAL in mqtt_client._subscribed_serials
+    assert "Broker rejected" not in "".join(
+        record.getMessage()
+        for record in caplog.records
+        if record.levelno >= logging.WARNING
+    )
 
 
-@pytest.mark.parametrize(
-    "result",
-    [(0x80,), [ReasonCode(PacketTypes.SUBACK, identifier=0x87)]],
-    ids=["mqttv311", "mqttv5"],
-)
+@pytest.mark.parametrize("v5", [False, True], ids=["mqttv311", "mqttv5"])
 async def test_subscribe_rejected(
-    mqtt_client: OasisMqttClient,
-    caplog: pytest.LogCaptureFixture,
-    result: tuple | list,
+    mqtt_client: OasisMqttClient, caplog: pytest.LogCaptureFixture, v5: bool
 ) -> None:
     """A rejected subscription isn't recorded, so it's retried on reconnect."""
-    mqtt_client._client.subscribe.return_value = result
+    mqtt_client._client.subscribe.return_value = _suback(False, v5=v5)
 
     await mqtt_client._subscribe_serial(SERIAL)
 
     assert SERIAL not in mqtt_client._subscribed_serials
-    assert f"Broker rejected subscription to {SERIAL}/STATUS/#" in caplog.text
+    assert f"Broker rejected subscription to {SERIAL} status topics" in caplog.text
 
 
 async def test_subscribe_timeout_warns(
@@ -123,8 +147,22 @@ async def test_subscribe_timeout_warns(
         record.levelno
         for record in caplog.records
         if record.getMessage()
-        == f"Failed to subscribe to {SERIAL}/STATUS/#: Operation timed out"
+        == f"Failed to subscribe to {SERIAL} status topics: Operation timed out"
     ] == [logging.WARNING]
+
+
+async def test_unsubscribe(mqtt_client: OasisMqttClient) -> None:
+    """Unsubscribing removes each of the device's STATUS topics."""
+    mqtt_client._client.subscribe.return_value = _suback(True)
+    mqtt_client._client.unsubscribe = AsyncMock()
+    await mqtt_client._subscribe_serial(SERIAL)
+
+    await mqtt_client._unsubscribe_serial(SERIAL)
+
+    mqtt_client._client.unsubscribe.assert_awaited_once_with(
+        [f"{SERIAL}/STATUS/{name}" for name in STATUS_TOPICS]
+    )
+    assert SERIAL not in mqtt_client._subscribed_serials
 
 
 async def test_disconnect_logs_reason(

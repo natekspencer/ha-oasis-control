@@ -30,6 +30,41 @@ MAX_RECONNECT_INTERVAL: Final = 3600
 # Command queue behaviour
 MAX_PENDING_COMMANDS: Final = 10
 
+# STATUS topics subscribed to for each device. The broker only allows subscribing
+# to the topics listed in the token's ACL, not a wildcard such as <serial>/STATUS/#
+STATUS_TOPICS: Final = (
+    "AUTO_CLEAN",
+    "CURRENTJOB",
+    "CURRENTLINE",
+    "DOWNLOAD_PROGRESS",
+    "FULLSTATUS",
+    "JOBLIST",
+    "LED_BRIGHTNESS",
+    "LED_EFFECT",
+    "LED_EFFECT_COLOR",
+    "LED_EFFECT_PARAM",
+    "LED_MAX",
+    "LED_SPEED",
+    "MAC_ADDRESS",
+    "OASIS_ERROR",
+    "OASIS_SPEED",
+    "OASIS_SPEEED",
+    "OASIS_STATUS",
+    "REPEAT_JOB",
+    "SCHEDULE",
+    "SOFTWARE_VER",
+    "SYSTEM_BUSY",
+    "USERATTACHED",
+    "WAIT_AFTER_JOB",
+    "WIFI_IP",
+    "WIFI_SSID",
+)
+
+
+def _status_topics(serial: str) -> list[str]:
+    """Return the STATUS topics subscribed to for a device."""
+    return [f"{serial}/STATUS/{name}" for name in STATUS_TOPICS]
+
 
 class OasisMqttClient(OasisClientProtocol):
     """MQTT-based Oasis transport using WSS.
@@ -37,7 +72,7 @@ class OasisMqttClient(OasisClientProtocol):
     Responsibilities:
     - Maintain a single MQTT connection to:
         wss://mqtt.grounded.so:8084/mqtt
-    - Subscribe only to <serial>/STATUS/# for devices it knows about.
+    - Subscribe only to the STATUS topics of devices it knows about.
     - Publish commands to <serial>/COMMAND/CTL
     - Map MQTT payloads to OasisDevice.update_from_status_dict()
     """
@@ -232,9 +267,9 @@ class OasisMqttClient(OasisClientProtocol):
 
     async def _subscribe_serial(self, serial: str) -> None:
         """
-        Subscribe to the device's STATUS topic pattern and mark the device as subscribed.
+        Subscribe to the device's STATUS topics and mark the device as subscribed.
 
-        Subscribes to "<serial>/STATUS/#" with QoS 1 and records the subscription; does nothing if the MQTT client is not connected or the serial is already subscribed.
+        Subscribes to each of the device's STATUS topics with QoS 1, in a single request, and records the subscription if the broker grants any of them; does nothing if the MQTT client is not connected or the serial is already subscribed.
         """
         if not self._client:
             return
@@ -243,28 +278,40 @@ class OasisMqttClient(OasisClientProtocol):
             if not self._client or serial in self._subscribed_serials:
                 return
 
-            topic = f"{serial}/STATUS/#"
+            topics = _status_topics(serial)
             try:
-                result = await self._client.subscribe([(topic, 1)])
+                result = await self._client.subscribe([(topic, 1) for topic in topics])
             except aiomqtt.MqttError as err:
-                _LOGGER.warning("Failed to subscribe to %s: %s", topic, err)
+                _LOGGER.warning(
+                    "Failed to subscribe to %s status topics: %s", serial, err
+                )
                 raise
-            if any(
-                code >= 0x80 if isinstance(code, int) else code.is_failure
-                for code in result or ()
-            ):
-                _LOGGER.warning("Broker rejected subscription to %s", topic)
+            rejected = [
+                topic
+                for topic, code in zip(topics, result or (), strict=False)
+                if (code >= 0x80 if isinstance(code, int) else code.is_failure)
+            ]
+            if len(rejected) == len(topics):
+                # The broker only allows a device's topics to the account it's
+                # attached to
+                _LOGGER.warning(
+                    "Broker rejected subscription to %s status topics; check the "
+                    "device is attached to this account in the Oasis Control app",
+                    serial,
+                )
                 return
+            if rejected:
+                _LOGGER.debug("Broker rejected subscription to %s", rejected)
             self._subscribed_serials.add(serial)
-            _LOGGER.info("Subscribed to %s", topic)
+            _LOGGER.info("Subscribed to %s status topics", serial)
 
     async def _unsubscribe_serial(self, serial: str) -> None:
         """
-        Unsubscribe from the device's STATUS topic and update subscription state.
+        Unsubscribe from the device's STATUS topics and update subscription state.
 
         If there is no active MQTT client or the serial is not currently subscribed, this is a no-op.
         Parameters:
-            serial (str): Device serial used to build the topic "<serial>/STATUS/#".
+            serial (str): Device serial used to build its "<serial>/STATUS/<name>" topics.
         """
         if not self._client:
             return
@@ -273,10 +320,9 @@ class OasisMqttClient(OasisClientProtocol):
             if not self._client or serial not in self._subscribed_serials:
                 return
 
-            topic = f"{serial}/STATUS/#"
-            await self._client.unsubscribe(topic)
+            await self._client.unsubscribe(_status_topics(serial))
             self._subscribed_serials.discard(serial)
-            _LOGGER.info("Unsubscribed from %s", topic)
+            _LOGGER.info("Unsubscribed from %s status topics", serial)
 
     async def _resubscribe_all(self) -> None:
         """Resubscribe to all known devices after (re)connect."""
