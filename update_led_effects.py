@@ -71,7 +71,7 @@ def read_effects() -> Any:
         return None
 
 
-def write_effects(effects: list[dict[str, Any]]) -> None:
+def write_effects(effects: dict[str, dict[str, Any]]) -> None:
     """Write the bundled effect records."""
     with open(LED_EFFECTS_FILE, "w", encoding="utf8") as file:
         json.dump(effects, file, indent=2, ensure_ascii=False)
@@ -96,7 +96,7 @@ def write_summary(changes: list[str]) -> None:
 async def update_led_effects() -> None:
     """
     Fetch the LED effect records from the Grounded Labs cloud and write them,
-    unmodified apart from sorting by code, to
+    keyed by code and sorted by name, to
     `custom_components/oasis_mini/pyoasiscontrol/led_effects.json` if they changed.
 
     Raises:
@@ -117,8 +117,12 @@ async def update_led_effects() -> None:
     finally:
         await client.async_close()
 
-    # Store the cloud's records as-is, sorted by code so diffs stay readable
-    records = sorted(records, key=lambda record: int(record["code"]))
+    # Store the cloud's records unchanged, keyed by code and sorted by name like
+    # tracks.json
+    records = {
+        str(record["code"]): record
+        for record in sorted(records, key=lambda record: record["name"].lower())
+    }
     current = await asyncio.to_thread(read_effects)
     if records == current:
         print("No LED effect changes")

@@ -48,6 +48,9 @@ def test_bundled_effects() -> None:
     assert BUNDLED_LED_EFFECTS["0"] == {"name": "Solid", "allows_custom_color": True}
     assert not BUNDLED_LED_EFFECTS[FLICKERING_CANDLES]["allows_custom_color"]
     assert all(code.isdigit() for code in BUNDLED_LED_EFFECTS)
+    names = [effect["name"] for effect in BUNDLED_LED_EFFECTS.values()]
+    assert names[0] == "Solid"
+    assert names[1:] == sorted(names[1:], key=str.lower)
 
 
 async def test_custom_color_effect(

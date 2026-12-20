@@ -230,26 +230,27 @@ def now() -> datetime:
 
 def parse_led_effects(data: Any) -> dict[str, dict[str, Any]]:
     """
-    Convert the cloud's LED effect list into a mapping of effect code to details.
+    Convert LED effect records into a mapping of effect code to details.
 
-    Solid (code 0) is always included, since the app adds it itself and the cloud
-    doesn't list it. Effects are sorted by code.
+    Solid (code 0) is always included first, since the app adds it itself and the
+    cloud doesn't list it. The rest are sorted by name, as in the app.
 
     Parameters:
-        data (Any): The response from the cloud's LED effects endpoint.
+        data (Any): Effect records, either as the list the cloud's LED effects
+            endpoint returns or keyed by code as in the bundled `led_effects.json`.
 
     Returns:
         dict[str, dict[str, Any]]: Effect code to `name` and `allows_custom_color`.
 
     Raises:
-        ValueError: If the response isn't a non-empty list of effects with numeric
-            codes and names.
+        ValueError: If there are no effect records, or one lacks a numeric code or
+            a name.
     """
+    if isinstance(data, dict):
+        data = list(data.values())
     if not isinstance(data, list) or not data:
         raise ValueError(f"Unexpected LED effect list: {data!r}")
-    effects: dict[str, dict[str, Any]] = {
-        "0": {"name": "Solid", "allows_custom_color": True}
-    }
+    effects: dict[str, dict[str, Any]] = {}
     for effect in data:
         code = str(effect.get("code", "")) if isinstance(effect, dict) else ""
         if not code.isdigit() or not (name := effect.get("name")):
@@ -258,4 +259,8 @@ def parse_led_effects(data: Any) -> dict[str, dict[str, Any]]:
             "name": name,
             "allows_custom_color": effect.get("allows_custom_color") not in (False, 0),
         }
-    return dict(sorted(effects.items(), key=lambda item: int(item[0])))
+    effects.pop("0", None)
+    return {
+        "0": {"name": "Solid", "allows_custom_color": True},
+        **dict(sorted(effects.items(), key=lambda item: item[1]["name"].lower())),
+    }

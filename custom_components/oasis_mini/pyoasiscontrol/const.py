@@ -53,7 +53,7 @@ ERROR_CODE_MAP: Final[dict[int, str]] = {
 
 __LED_EFFECTS_FILE = os.path.join(os.path.dirname(__file__), "led_effects.json")
 try:
-    # The cloud's effect records, as returned by its LED effects endpoint
+    # The cloud's effect records, keyed by code
     with open(__LED_EFFECTS_FILE, "r", encoding="utf8") as file:
         BUNDLED_LED_EFFECTS: Final[dict[str, dict[str, Any]]] = parse_led_effects(
             json.load(file)

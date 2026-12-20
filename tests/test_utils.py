@@ -32,7 +32,7 @@ def test_image_url_frame(file_lines: int | None, progress: int, frame: int) -> N
 
 
 def test_parse_led_effects() -> None:
-    """The cloud's effect list is keyed by code, sorted, and always has Solid."""
+    """Effects are keyed by code, with Solid first and the rest sorted by name."""
     assert parse_led_effects(
         [
             {"code": 26, "name": "Flickering Candles", "allows_custom_color": False},
@@ -64,3 +64,16 @@ def test_parse_led_effects_invalid(data: object) -> None:
     """Unexpected effect lists are rejected."""
     with pytest.raises(ValueError, match="Unexpected LED effect"):
         parse_led_effects(data)
+
+
+def test_parse_led_effects_order_and_bundled_format() -> None:
+    """Records keyed by code parse the same, in the app's order."""
+    records = {
+        "9": {"code": "9", "name": "sparkle"},
+        "0": {"code": "0", "name": "Not Solid", "allows_custom_color": False},
+        "1": {"code": "1", "name": "Rainbow", "allows_custom_color": False},
+    }
+    effects = parse_led_effects(records)
+    assert list(effects) == ["0", "1", "9"]
+    assert effects["0"] == {"name": "Solid", "allows_custom_color": True}
+    assert parse_led_effects(list(records.values())) == effects
