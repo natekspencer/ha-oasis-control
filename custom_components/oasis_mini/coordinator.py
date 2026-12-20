@@ -226,9 +226,13 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                 last_wifi_ip = device.wifi_ip
                 self.async_update_host(device, device.wifi_ip, "device")
 
-            if (version := device.software_version) != last_software_version:
-                last_software_version = version
+            # Only once shown, so a version reported before the device is
+            # registered is retried rather than lost
+            version = device.software_version
+            if version != last_software_version and (
                 self._async_update_software_version(serial, version)
+            ):
+                last_software_version = version
 
             initialized = device.is_initialized
             was_initialized = serial in self._initialized_serials
@@ -470,17 +474,21 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
             (DOMAIN, serial), self.config_entry.entry_id
         )
 
-    def _async_update_software_version(self, serial: str, version: str | None) -> None:
-        """Show a device's new firmware version, e.g. after an update, on its page."""
-        if (
-            version
-            and (device_entry := self._device_entry(serial))
-            and device_entry.sw_version != version
-        ):
+    def _async_update_software_version(self, serial: str, version: str | None) -> bool:
+        """Show a device's new firmware version, e.g. after an update, on its page.
+
+        Returns:
+            bool: Whether the device's page shows the version, so False if there is
+                no version or the device isn't registered yet.
+        """
+        if not version or not (device_entry := self._device_entry(serial)):
+            return False
+        if device_entry.sw_version != version:
             _LOGGER.debug("Oasis device %s is now on firmware %s", serial, version)
             dr.async_get(self.hass).async_update_device(
                 device_entry.id, sw_version=version
             )
+        return True
 
     def _registered_mac(self, serial: str) -> str | None:
         """Return the network MAC address registered for a device, if any."""

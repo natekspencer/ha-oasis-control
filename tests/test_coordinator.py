@@ -498,3 +498,31 @@ async def test_firmware_update_shown_on_device(
     device.update_from_status_dict({"software_version": None}, source=mock_mqtt_client)
     await hass.async_block_till_done()
     assert device_registry.async_get(device_entry.id).sw_version == "2.70"
+
+
+async def test_firmware_update_before_registration_shown(
+    hass: HomeAssistant,
+    init_integration: ConfigEntry,
+    device: OasisDevice,
+    mock_mqtt_client: MagicMock,
+) -> None:
+    """A version reported before the device is registered is shown once it is."""
+    coordinator = init_integration.runtime_data
+    device_registry = dr.async_get(hass)
+    device_entry = device_registry.async_get_device_by_identifier(
+        (DOMAIN, SERIAL_NUMBER), init_integration.entry_id
+    )
+
+    with patch.object(coordinator, "_device_entry", return_value=None):
+        device.update_from_status_dict(
+            {"software_version": "2.70"}, source=mock_mqtt_client
+        )
+        await hass.async_block_till_done()
+    assert device_registry.async_get(device_entry.id).sw_version == "2.60"
+
+    # Shown with the device's next status change once registered
+    device.update_from_status_dict(
+        {"brightness": device.brightness + 1}, source=mock_mqtt_client
+    )
+    await hass.async_block_till_done()
+    assert device_registry.async_get(device_entry.id).sw_version == "2.70"
