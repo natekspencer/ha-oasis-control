@@ -6,6 +6,8 @@ import json
 import os
 from typing import Any, Final
 
+from .utils import parse_led_effects
+
 __TRACKS_FILE = os.path.join(os.path.dirname(__file__), "tracks.json")
 try:
     with open(__TRACKS_FILE, "r", encoding="utf8") as file:
@@ -51,9 +53,12 @@ ERROR_CODE_MAP: Final[dict[int, str]] = {
 
 __LED_EFFECTS_FILE = os.path.join(os.path.dirname(__file__), "led_effects.json")
 try:
+    # The cloud's effect records, as returned by its LED effects endpoint
     with open(__LED_EFFECTS_FILE, "r", encoding="utf8") as file:
-        BUNDLED_LED_EFFECTS: Final[dict[str, dict[str, Any]]] = json.load(file)
-except (FileNotFoundError, json.JSONDecodeError, OSError):
+        BUNDLED_LED_EFFECTS: Final[dict[str, dict[str, Any]]] = parse_led_effects(
+            json.load(file)
+        )
+except (FileNotFoundError, json.JSONDecodeError, OSError, ValueError):
     BUNDLED_LED_EFFECTS = {"0": {"name": "Solid", "allows_custom_color": True}}
 
 STATUS_BOOTING: Final[int] = 0

@@ -30,6 +30,12 @@ LED_EFFECTS_FILE = (
 )
 
 
+DETAILS_ONLY = (
+    "Updated effect details, such as icons or timestamps; no effect was added, "
+    "removed or renamed, and custom color support is unchanged"
+)
+
+
 class UpdateLedEffectsError(Exception):
     """The LED effect update could not run."""
 
@@ -56,14 +62,17 @@ def describe_changes(
     return changes
 
 
-def read_effects() -> dict[str, dict[str, Any]]:
-    """Read the bundled effect list."""
-    with open(LED_EFFECTS_FILE, encoding="utf8") as file:
-        return json.load(file)
+def read_effects() -> Any:
+    """Read the bundled effect records, or None if they can't be read."""
+    try:
+        with open(LED_EFFECTS_FILE, encoding="utf8") as file:
+            return json.load(file)
+    except (OSError, json.JSONDecodeError):
+        return None
 
 
-def write_effects(effects: dict[str, dict[str, Any]]) -> None:
-    """Write the bundled effect list."""
+def write_effects(effects: list[dict[str, Any]]) -> None:
+    """Write the bundled effect records."""
     with open(LED_EFFECTS_FILE, "w", encoding="utf8") as file:
         json.dump(effects, file, indent=2, ensure_ascii=False)
         file.write("\n")
@@ -86,8 +95,9 @@ def write_summary(changes: list[str]) -> None:
 
 async def update_led_effects() -> None:
     """
-    Fetch the LED effect list from the Grounded Labs cloud and write it to
-    `custom_components/oasis_mini/pyoasiscontrol/led_effects.json` if it changed.
+    Fetch the LED effect records from the Grounded Labs cloud and write them,
+    unmodified apart from sorting by code, to
+    `custom_components/oasis_mini/pyoasiscontrol/led_effects.json` if they changed.
 
     Raises:
         UnauthenticatedError: If the access token is missing, invalid or expired.
@@ -99,21 +109,29 @@ async def update_led_effects() -> None:
 
     client = OasisCloudClient(access_token=ACCESS_TOKEN)
     try:
+        records = await client.async_get_led_effects()
         try:
-            effects = parse_led_effects(await client.async_get_led_effects())
+            effects = parse_led_effects(records)
         except ValueError as ex:
             raise UpdateLedEffectsError(f"Cloud returned {ex}") from ex
     finally:
         await client.async_close()
 
+    # Store the cloud's records as-is, sorted by code so diffs stay readable
+    records = sorted(records, key=lambda record: int(record["code"]))
     current = await asyncio.to_thread(read_effects)
-    if not (changes := describe_changes(current, effects)):
+    if records == current:
         print("No LED effect changes")
         return
 
+    try:
+        previous = parse_led_effects(current)
+    except ValueError:
+        previous = {}
+    changes = describe_changes(previous, effects) or [DETAILS_ONLY]
     for change in changes:
         print(change)
-    await asyncio.to_thread(write_effects, effects)
+    await asyncio.to_thread(write_effects, records)
     await asyncio.to_thread(write_summary, changes)
 
 
