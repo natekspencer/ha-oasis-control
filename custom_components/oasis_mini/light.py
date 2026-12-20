@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import math
 from typing import Any
 
@@ -26,7 +27,9 @@ from homeassistant.util.color import (
 from . import OasisDeviceConfigEntry, setup_platform_from_coordinator
 from .entity import OasisDeviceEntity
 from .pyoasiscontrol import OasisDevice
-from .pyoasiscontrol.const import LED_EFFECTS
+from .pyoasiscontrol.const import LED_EFFECTS, LED_EFFECTS_WITHOUT_CUSTOM_COLOR
+
+_LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(
@@ -76,13 +79,7 @@ class OasisDeviceLightEntity(OasisDeviceEntity, LightEntity):
     @property
     def color_mode(self) -> ColorMode:
         """Return the color mode of the light."""
-        if self.effect in (
-            "Rainbow",
-            "Glitter",
-            "Confetti",
-            "BPM",
-            "Juggle",
-        ):
+        if self.device.led_effect in LED_EFFECTS_WITHOUT_CUSTOM_COLOR:
             return ColorMode.BRIGHTNESS
         return ColorMode.RGB
 
@@ -150,6 +147,16 @@ class OasisDeviceLightEntity(OasisDeviceEntity, LightEntity):
         if led_effect := kwargs.get(ATTR_EFFECT):
             led_effect = next(
                 (k for k, v in LED_EFFECTS.items() if v == led_effect), None
+            )
+
+        effect_code = led_effect or self.device.led_effect
+        if color and effect_code in LED_EFFECTS_WITHOUT_CUSTOM_COLOR:
+            _LOGGER.info(
+                "%s: the %s effect sets its own colors, so the requested color "
+                "will only be shown once an effect that supports custom colors "
+                "is selected",
+                self.entity_id,
+                LED_EFFECTS[effect_code],
             )
 
         await self.device.async_set_led(

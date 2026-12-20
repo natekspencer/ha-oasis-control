@@ -107,6 +107,10 @@ These diagnostic entities show the related status in Home Assistant:
 - **Connection type** and **Connection**: how Home Assistant is reaching the table, and whether it's responding.
 - **Wi‑Fi status** (disabled by default): whether the table reports being connected to Wi‑Fi.
 
+## 💡 LED effects
+
+Many LED effects set their own colors, such as Rainbow, Flickering Candles and Firefly Flicker. While one of these is active, the table ignores the light's color, as in the Oasis Control app. The light then shows only brightness and effect, with no color. If you set a color anyway, the table stores it but only shows it once you choose an effect that uses a custom color, such as Solid, Comet or Sparkle. A message explaining this is logged at info level. Speed and brightness work with every effect.
+
 ## 🎬 Actions
 
 The media player entity supports various actions, including managing the playlist queue. You can specify a track by its ID or name. If using a track name, it must match an entry in the [tracks list](custom_components/oasis_mini/pyoasiscontrol/tracks.json). To specify multiple tracks, separate them with commas. An example is below:

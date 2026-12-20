@@ -61,10 +61,10 @@ LED_EFFECTS: Final[dict[str, str]] = {
     "8": "Color Wipe",
     "9": "Sparkle",
     "10": "Comet",
-    "11": "Follow Ball",
-    "12": "Follow Rainbow",
+    "11": "Hourglass",
+    "12": "Lava Lamp",
     "13": "Chasing Comet",
-    "14": "Gradient Follow",
+    "14": "Fireworks",
     "15": "Cumulative Fill",
     "16": "Multi Comets A",
     "17": "Rainbow Chaser",
@@ -92,7 +92,53 @@ LED_EFFECTS: Final[dict[str, str]] = {
     "39": "Rainbow Fill",
     "40": "White Red Comet",
     "41": "Color Comets",
+    "42": "Rainbow Smooth",
+    "43": "Thunderstorm",
+    "44": "Heartbeat",
+    "45": "Pendulum",
+    "46": "Color Duel",
+    "47": "Sunrise Progress",
 }
+
+# Effects that render their own colors and ignore the requested color, per the
+# allows_custom_color flag returned by the cloud LED effects endpoint.
+LED_EFFECTS_WITHOUT_CUSTOM_COLOR: Final[frozenset[str]] = frozenset(
+    {
+        "1",
+        "2",
+        "3",
+        "5",
+        "6",
+        "14",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "47",
+    }
+)
 
 STATUS_BOOTING: Final[int] = 0
 STATUS_STOPPED: Final[int] = 2
