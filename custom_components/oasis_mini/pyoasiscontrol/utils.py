@@ -265,7 +265,8 @@ def parse_led_effects(data: Any) -> dict[str, dict[str, Any]]:
     names = {SOLID_LED_EFFECT_NAME.casefold()}
     for effect in data:
         code = str(effect.get("code", "")) if isinstance(effect, dict) else ""
-        if not code.isdigit():
+        # ASCII only, since str.isdigit also accepts digits int() rejects, e.g. "²"
+        if not (code.isascii() and code.isdigit()):
             raise ValueError(f"Unexpected LED effect: {effect!r}")
         name = effect.get("name")
         if (

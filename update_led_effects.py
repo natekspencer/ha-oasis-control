@@ -6,6 +6,7 @@ import asyncio
 import json
 import os
 from pathlib import Path
+import re
 import sys
 from typing import Any
 
@@ -38,6 +39,13 @@ class UpdateLedEffectsError(UpdateError):
     """The LED effect update could not run."""
 
 
+def literal(name: str) -> str:
+    """Show a cloud-supplied name as inline code, so Markdown in it isn't rendered."""
+    fence = "`" * (max(map(len, re.findall("`+", name)), default=0) + 1)
+    pad = " " if name.startswith("`") or name.endswith("`") else ""
+    return f"{fence}{pad}{name}{pad}{fence}"
+
+
 def describe_changes(
     old: dict[str, dict[str, Any]], new: dict[str, dict[str, Any]]
 ) -> list[str]:
@@ -46,17 +54,21 @@ def describe_changes(
     for code in sorted(old.keys() | new.keys(), key=int):
         before, after = old.get(code), new.get(code)
         if before is None:
-            changes.append(f"Added {code}: {after['name']}")
+            changes.append(f"Added {code}: {literal(after['name'])}")
         elif after is None:
-            changes.append(f"Removed {code}: {before['name']}")
+            changes.append(f"Removed {code}: {literal(before['name'])}")
         else:
             if before["name"] != after["name"]:
-                changes.append(f"Renamed {code}: {before['name']} → {after['name']}")
+                changes.append(
+                    f"Renamed {code}: {literal(before['name'])} → {literal(after['name'])}"
+                )
             if before["allows_custom_color"] != after["allows_custom_color"]:
                 allows = (
                     "now allows" if after["allows_custom_color"] else "no longer allows"
                 )
-                changes.append(f"{after['name']} ({code}) {allows} a custom color")
+                changes.append(
+                    f"{literal(after['name'])} ({code}) {allows} a custom color"
+                )
     return changes
 
 

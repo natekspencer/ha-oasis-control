@@ -58,6 +58,7 @@ def test_parse_led_effects() -> None:
         ["Rainbow"],
         [{"code": "x", "name": "Bad"}],
         [{"code": "1"}],
+        [{"code": "²", "name": "Superscript"}],
     ],
 )
 def test_parse_led_effects_invalid(data: object) -> None:
