@@ -232,7 +232,7 @@ def now() -> datetime:
 # Name shown for an effect code that isn't in the effect list, and how to read it
 UNKNOWN_LED_EFFECT: Final = "Effect {}"
 UNKNOWN_LED_EFFECT_PATTERN: Final = re.compile(r"Effect (\d+)")
-SOLID_LED_EFFECT: Final = {"name": "Solid", "allows_custom_color": True}
+SOLID_LED_EFFECT_NAME: Final = "Solid"
 
 
 def parse_led_effects(data: Any) -> dict[str, dict[str, Any]]:
@@ -262,7 +262,7 @@ def parse_led_effects(data: Any) -> dict[str, dict[str, Any]]:
     if not isinstance(data, list) or not data:
         raise ValueError(f"Unexpected LED effect list: {data!r}")
     effects: dict[str, dict[str, Any]] = {}
-    names = {SOLID_LED_EFFECT["name"].casefold()}
+    names = {SOLID_LED_EFFECT_NAME.casefold()}
     for effect in data:
         code = str(effect.get("code", "")) if isinstance(effect, dict) else ""
         if not code.isdigit():
@@ -288,6 +288,6 @@ def parse_led_effects(data: Any) -> dict[str, dict[str, Any]]:
             "allows_custom_color": effect.get("allows_custom_color") not in (False, 0),
         }
     return {
-        "0": dict(SOLID_LED_EFFECT),
+        "0": {"name": SOLID_LED_EFFECT_NAME, "allows_custom_color": True},
         **dict(sorted(effects.items(), key=lambda item: item[1]["name"].lower())),
     }
