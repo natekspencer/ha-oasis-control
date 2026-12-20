@@ -20,6 +20,14 @@
       "program": "${workspaceFolder}/update_tracks.py",
       "console": "integratedTerminal",
       "justMyCode": false
+    },
+    {
+      "name": "Update LED effects",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/update_led_effects.py",
+      "console": "integratedTerminal",
+      "justMyCode": false
     }
   ]
 }
