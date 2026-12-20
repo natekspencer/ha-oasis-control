@@ -214,9 +214,10 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         """Attach a listener so we can fire dispatcher events when a device initializes."""
 
         last_wifi_ip = device.wifi_ip
+        last_software_version = device.software_version
 
         def _on_device_update() -> None:
-            nonlocal last_wifi_ip
+            nonlocal last_wifi_ip, last_software_version
             serial = device.serial_number
             if not serial:
                 return
@@ -224,6 +225,10 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
             if device.wifi_ip and device.wifi_ip != last_wifi_ip:
                 last_wifi_ip = device.wifi_ip
                 self.async_update_host(device, device.wifi_ip, "device")
+
+            if (version := device.software_version) != last_software_version:
+                last_software_version = version
+                self._async_update_software_version(serial, version)
 
             initialized = device.is_initialized
             was_initialized = serial in self._initialized_serials
@@ -464,6 +469,18 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         return dr.async_get(self.hass).async_get_device_by_identifier(
             (DOMAIN, serial), self.config_entry.entry_id
         )
+
+    def _async_update_software_version(self, serial: str, version: str | None) -> None:
+        """Show a device's new firmware version, e.g. after an update, on its page."""
+        if (
+            version
+            and (device_entry := self._device_entry(serial))
+            and device_entry.sw_version != version
+        ):
+            _LOGGER.debug("Oasis device %s is now on firmware %s", serial, version)
+            dr.async_get(self.hass).async_update_device(
+                device_entry.id, sw_version=version
+            )
 
     def _registered_mac(self, serial: str) -> str | None:
         """Return the network MAC address registered for a device, if any."""
