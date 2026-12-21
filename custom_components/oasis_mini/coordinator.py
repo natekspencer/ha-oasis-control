@@ -227,6 +227,10 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                 last_wifi_ip = device.wifi_ip
                 self.async_update_host(device, device.wifi_ip, "device")
 
+            # On every update, as only a change is written; a version reported
+            # before the device was registered is shown with a later one
+            self._async_update_software_version(serial, device.software_version)
+
             initialized = device.is_initialized
             was_initialized = serial in self._initialized_serials
 
@@ -369,6 +373,12 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                         if not device.is_initialized:
                             await device.async_get_status()
                         device.schedule_track_refresh()
+                        # Retried here too, as a version reported before the
+                        # device was registered may not be followed by a change
+                        if serial := device.serial_number:
+                            self._async_update_software_version(
+                                serial, device.software_version
+                            )
                     except Exception:
                         _LOGGER.exception(
                             "Error requesting status for Oasis device %s; "
@@ -487,6 +497,22 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         return dr.async_get(self.hass).async_get_device_by_identifier(
             (DOMAIN, serial), self.config_entry.entry_id
         )
+
+    def _async_update_software_version(self, serial: str, version: str | None) -> None:
+        """Show a device's new firmware version, e.g. after an update, on its page.
+
+        Nothing is written if the version is unknown, the device isn't registered
+        yet, or its page already shows the version.
+        """
+        if (
+            version
+            and (device_entry := self._device_entry(serial))
+            and device_entry.sw_version != version
+        ):
+            _LOGGER.debug("Oasis device %s is now on firmware %s", serial, version)
+            dr.async_get(self.hass).async_update_device(
+                device_entry.id, sw_version=version
+            )
 
     def _registered_mac(self, serial: str) -> str | None:
         """Return the network MAC address registered for a device, if any."""

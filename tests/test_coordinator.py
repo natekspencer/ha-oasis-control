@@ -7,6 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from custom_components.oasis_mini.const import DOMAIN
 from custom_components.oasis_mini.pyoasiscontrol import (
     OasisBleClient,
     OasisDevice,
@@ -14,6 +15,7 @@ from custom_components.oasis_mini.pyoasiscontrol import (
 )
 from homeassistant.config_entries import SOURCE_REAUTH, ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 import homeassistant.util.dt as dt_util
 
 from .common import MockConfigEntry
@@ -471,3 +473,69 @@ async def test_probe_for_device_being_removed_ignored(
     assert coordinator.ble_clients == {}
     # Reprobed if the device is added back
     assert coordinator._ble_ignored == {client.address: SERIAL_NUMBER}
+
+
+async def test_firmware_update_shown_on_device(
+    hass: HomeAssistant,
+    init_integration: ConfigEntry,
+    device: OasisDevice,
+    mock_mqtt_client: MagicMock,
+) -> None:
+    """A new firmware version updates the device page without a reload."""
+    device_registry = dr.async_get(hass)
+    device_entry = device_registry.async_get_device_by_identifier(
+        (DOMAIN, SERIAL_NUMBER), init_integration.entry_id
+    )
+    assert device_entry.sw_version == "2.60"
+
+    device.update_from_status_dict(
+        {"software_version": "2.70"}, source=mock_mqtt_client
+    )
+    await hass.async_block_till_done()
+    assert device_registry.async_get(device_entry.id).sw_version == "2.70"
+
+    # A version that's no longer known doesn't clear the last one
+    device.update_from_status_dict({"software_version": None}, source=mock_mqtt_client)
+    await hass.async_block_till_done()
+    assert device_registry.async_get(device_entry.id).sw_version == "2.70"
+
+
+@pytest.mark.parametrize("shown_by", ["status_change", "refresh"])
+async def test_firmware_update_before_registration_shown(
+    hass: HomeAssistant,
+    init_integration: ConfigEntry,
+    device: OasisDevice,
+    mock_mqtt_client: MagicMock,
+    shown_by: str,
+) -> None:
+    """A version reported before the device is registered is shown once it is."""
+    coordinator = init_integration.runtime_data
+    device_registry = dr.async_get(hass)
+    device_entry = device_registry.async_get_device_by_identifier(
+        (DOMAIN, SERIAL_NUMBER), init_integration.entry_id
+    )
+
+    with patch.object(coordinator, "_device_entry", return_value=None):
+        device.update_from_status_dict(
+            {"software_version": "2.70"}, source=mock_mqtt_client
+        )
+        await hass.async_block_till_done()
+    assert device_registry.async_get(device_entry.id).sw_version == "2.60"
+
+    # Shown with the device's next status change or the next refresh, whichever
+    # comes first, once registered
+    if shown_by == "status_change":
+        device.update_from_status_dict(
+            {"brightness": device.brightness + 1}, source=mock_mqtt_client
+        )
+    else:
+        await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert device_registry.async_get(device_entry.id).sw_version == "2.70"
+
+    # A later return to the earlier version, e.g. a rollback, is shown too
+    device.update_from_status_dict(
+        {"software_version": "2.60"}, source=mock_mqtt_client
+    )
+    await hass.async_block_till_done()
+    assert device_registry.async_get(device_entry.id).sw_version == "2.60"
