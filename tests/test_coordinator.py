@@ -422,7 +422,11 @@ async def test_mqtt_freshness_expiry_notifies(
     coordinator._async_check_liveness()
 
     mock_mqtt_client.last_seen.return_value = None
-    with patch.object(coordinator, "async_update_listeners") as mock_update:
+    with patch.object(
+        coordinator,
+        "async_update_listeners",
+        wraps=coordinator.async_update_listeners,
+    ) as mock_update:
         coordinator._async_check_liveness()
         mock_update.assert_called_once()
 

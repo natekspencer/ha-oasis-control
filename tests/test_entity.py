@@ -16,7 +16,7 @@ from .common import MockConfigEntry
 from .conftest import SERIAL_NUMBER
 
 # Entities that show the table's state, and ones about reaching it or from the cloud
-STATE_ENTITIES = (("light", "led"),)
+STATE_ENTITIES = (("light", "led"), ("select", "autoplay"))
 ALWAYS_AVAILABLE = (
     ("binary_sensor", "responding"),
     ("sensor", "connection"),
@@ -27,7 +27,13 @@ ALWAYS_AVAILABLE = (
 @pytest.fixture
 def platforms() -> list[Platform]:
     """Set up a platform of each kind of entity."""
-    return [Platform.LIGHT, Platform.BINARY_SENSOR, Platform.SENSOR, Platform.UPDATE]
+    return [
+        Platform.LIGHT,
+        Platform.SELECT,
+        Platform.BINARY_SENSOR,
+        Platform.SENSOR,
+        Platform.UPDATE,
+    ]
 
 
 @pytest.fixture(autouse=True)
@@ -77,3 +83,25 @@ async def test_unavailable_while_not_responding(
     await _set_responding(hass, init_integration, mock_mqtt_client, True)
     for platform, key in STATE_ENTITIES:
         assert _state(hass, platform, key) != STATE_UNAVAILABLE
+
+
+async def test_availability_restored_after_other_update(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    mock_mqtt_client: MagicMock,
+) -> None:
+    """A table that answers again is shown, even if another update hid it first."""
+    coordinator = init_integration.runtime_data
+    await _set_responding(hass, init_integration, mock_mqtt_client, True)
+
+    # Goes quiet, and another update shows that before the liveness check runs
+    mock_mqtt_client.last_seen.return_value = None
+    coordinator.async_update_listeners()
+    await hass.async_block_till_done()
+    assert _state(hass, "light", "led") == STATE_UNAVAILABLE
+
+    # Answers again without a change in its state, so nothing else notifies
+    mock_mqtt_client.last_seen.return_value = dt_util.utcnow()
+    coordinator._async_check_liveness()
+    await hass.async_block_till_done()
+    assert _state(hass, "light", "led") != STATE_UNAVAILABLE
