@@ -5,6 +5,12 @@ on:
     - cron: "0 19 * * 1"
   workflow_dispatch: {}
 
+# One run at a time, so an older run can't finish last and leave its snapshot in
+# the update PRs
+concurrency:
+  group: update-cloud-data
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
