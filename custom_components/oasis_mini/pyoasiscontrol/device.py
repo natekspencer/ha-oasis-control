@@ -288,10 +288,11 @@ class OasisDevice:
                 self._update_field("progress", 0)
             self.schedule_track_refresh()
 
+        # Set first, so listeners see the device as heard from just now
+        self.last_updated = now()
+
         if changed:
             self._notify_listeners()
-
-        self.last_updated = now()
 
     def parse_status_string(self, raw_status: str) -> dict[str, Any] | None:
         """

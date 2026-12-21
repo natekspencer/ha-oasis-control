@@ -21,6 +21,7 @@ ALWAYS_AVAILABLE = (
     ("binary_sensor", "responding"),
     ("sensor", "connection"),
     ("update", "software"),
+    ("button", "reboot"),
 )
 
 
@@ -33,6 +34,7 @@ def platforms() -> list[Platform]:
         Platform.BINARY_SENSOR,
         Platform.SENSOR,
         Platform.UPDATE,
+        Platform.BUTTON,
     ]
 
 
