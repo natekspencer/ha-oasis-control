@@ -214,10 +214,9 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         """Attach a listener so we can fire dispatcher events when a device initializes."""
 
         last_wifi_ip = device.wifi_ip
-        last_software_version = device.software_version
 
         def _on_device_update() -> None:
-            nonlocal last_wifi_ip, last_software_version
+            nonlocal last_wifi_ip
             serial = device.serial_number
             if not serial:
                 return
@@ -226,13 +225,9 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                 last_wifi_ip = device.wifi_ip
                 self.async_update_host(device, device.wifi_ip, "device")
 
-            # Only once shown, so a version reported before the device is
-            # registered is retried rather than lost
-            version = device.software_version
-            if version != last_software_version and (
-                self._async_update_software_version(serial, version)
-            ):
-                last_software_version = version
+            # On every update, as only a change is written; a version reported
+            # before the device was registered is shown with a later one
+            self._async_update_software_version(serial, device.software_version)
 
             initialized = device.is_initialized
             was_initialized = serial in self._initialized_serials
@@ -480,21 +475,21 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
             (DOMAIN, serial), self.config_entry.entry_id
         )
 
-    def _async_update_software_version(self, serial: str, version: str | None) -> bool:
+    def _async_update_software_version(self, serial: str, version: str | None) -> None:
         """Show a device's new firmware version, e.g. after an update, on its page.
 
-        Returns:
-            bool: Whether the device's page shows the version, so False if there is
-                no version or the device isn't registered yet.
+        Nothing is written if the version is unknown, the device isn't registered
+        yet, or its page already shows the version.
         """
-        if not version or not (device_entry := self._device_entry(serial)):
-            return False
-        if device_entry.sw_version != version:
+        if (
+            version
+            and (device_entry := self._device_entry(serial))
+            and device_entry.sw_version != version
+        ):
             _LOGGER.debug("Oasis device %s is now on firmware %s", serial, version)
             dr.async_get(self.hass).async_update_device(
                 device_entry.id, sw_version=version
             )
-        return True
 
     def _registered_mac(self, serial: str) -> str | None:
         """Return the network MAC address registered for a device, if any."""

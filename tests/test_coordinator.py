@@ -532,3 +532,10 @@ async def test_firmware_update_before_registration_shown(
         await coordinator.async_refresh()
     await hass.async_block_till_done()
     assert device_registry.async_get(device_entry.id).sw_version == "2.70"
+
+    # A later return to the earlier version, e.g. a rollback, is shown too
+    device.update_from_status_dict(
+        {"software_version": "2.60"}, source=mock_mqtt_client
+    )
+    await hass.async_block_till_done()
+    assert device_registry.async_get(device_entry.id).sw_version == "2.60"
