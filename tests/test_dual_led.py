@@ -19,6 +19,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 
+from .common import MockConfigEntry
 from .conftest import SERIAL_NUMBER
 
 # Bottom LED strip state, as reported by a dual-LED model
@@ -123,3 +124,25 @@ async def test_bottom_led_commands(
     mock_mqtt_client.async_send_led_command.assert_awaited_once_with(
         device, "0", "#ff0000", -20, 50, zone=2
     )
+
+
+async def test_bottom_led_added_when_cloud_reports_it(
+    hass: HomeAssistant,
+    device: OasisDevice,
+    mock_cloud_client: MagicMock,
+    init_integration: MockConfigEntry,
+) -> None:
+    """The bottom strip's entities are added once the cloud model says it has one."""
+    assert hass.states.get("light.oasis_bottom_led") is None
+
+    mock_cloud_client.async_get_devices.return_value = [
+        {
+            "serial_number": SERIAL_NUMBER,
+            "name": "Oasis",
+            "model": {"name": "Oasis Mini", "has_dual_led": True},
+        }
+    ]
+    await init_integration.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+
+    assert hass.states.get("light.oasis_bottom_led") is not None

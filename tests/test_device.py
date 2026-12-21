@@ -181,3 +181,19 @@ def test_last_updated_set_before_listeners() -> None:
 
     assert seen == [device.last_updated]
     assert device.last_updated is not None
+
+
+def test_bottom_led_detected_from_ignored_report() -> None:
+    """A bottom strip report from another transport marks the device dual-LED.
+
+    Even when the attached transport reports that strip's state itself.
+    """
+    device = OasisDevice(model="Oasis Mini", serial_number="OM1")
+    owner = MagicMock(status_fields=frozenset({"led2_brightness"}))
+    device.attach_client(owner)
+
+    device.update_from_status_dict({"led2_brightness": 80}, source=MagicMock())
+
+    assert device.has_dual_led
+    # The owner's value isn't overwritten
+    assert device.led(2).brightness == 0

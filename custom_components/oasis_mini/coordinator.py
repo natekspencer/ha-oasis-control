@@ -306,8 +306,11 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                         if name := raw.get("name"):
                             device.name = name
                         # Also learned from the device's status, so never cleared
-                        if model.get("has_dual_led"):
+                        if model.get("has_dual_led") and not device.has_dual_led:
                             device.has_dual_led = True
+                            # A refresh with otherwise unchanged devices doesn't
+                            # notify, so the bottom strip's entities are added now
+                            self.async_update_listeners()
                     else:
                         device = OasisDevice(
                             model=model.get("name"),

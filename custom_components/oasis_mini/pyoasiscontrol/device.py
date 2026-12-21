@@ -336,6 +336,10 @@ class OasisDevice:
         client reports itself (its `status_fields`) are ignored, so a slower transport
         (e.g. cloud MQTT) can't overwrite fresher values from the active one (e.g. BLE).
         """
+        # From any transport's report, even if its values are ignored below
+        dual_led = not self.has_dual_led and any(
+            key.startswith("led2_") for key in data
+        )
         if (
             source is not None
             and source is not self._client
@@ -343,7 +347,7 @@ class OasisDevice:
         ):
             data = {k: v for k, v in data.items() if k not in owned}
 
-        if not self.has_dual_led and any(key.startswith("led2_") for key in data):
+        if dual_led:
             data = {**data, "has_dual_led": True}
 
         changed = False
