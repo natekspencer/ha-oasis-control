@@ -376,6 +376,12 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                         if not device.is_initialized:
                             await device.async_get_status()
                         device.schedule_track_refresh()
+                        # Retried here too, as a version reported before the
+                        # device was registered may not be followed by a change
+                        if serial := device.serial_number:
+                            self._async_update_software_version(
+                                serial, device.software_version
+                            )
                     except Exception:
                         _LOGGER.exception(
                             "Error requesting status for Oasis device %s; "

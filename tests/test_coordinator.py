@@ -500,11 +500,13 @@ async def test_firmware_update_shown_on_device(
     assert device_registry.async_get(device_entry.id).sw_version == "2.70"
 
 
+@pytest.mark.parametrize("shown_by", ["status_change", "refresh"])
 async def test_firmware_update_before_registration_shown(
     hass: HomeAssistant,
     init_integration: ConfigEntry,
     device: OasisDevice,
     mock_mqtt_client: MagicMock,
+    shown_by: str,
 ) -> None:
     """A version reported before the device is registered is shown once it is."""
     coordinator = init_integration.runtime_data
@@ -520,9 +522,13 @@ async def test_firmware_update_before_registration_shown(
         await hass.async_block_till_done()
     assert device_registry.async_get(device_entry.id).sw_version == "2.60"
 
-    # Shown with the device's next status change once registered
-    device.update_from_status_dict(
-        {"brightness": device.brightness + 1}, source=mock_mqtt_client
-    )
+    # Shown with the device's next status change or the next refresh, whichever
+    # comes first, once registered
+    if shown_by == "status_change":
+        device.update_from_status_dict(
+            {"brightness": device.brightness + 1}, source=mock_mqtt_client
+        )
+    else:
+        await coordinator.async_refresh()
     await hass.async_block_till_done()
     assert device_registry.async_get(device_entry.id).sw_version == "2.70"
