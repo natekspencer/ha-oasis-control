@@ -364,3 +364,17 @@ async def test_message_after_ble_lost_access_notifies(
     )
     await mqtt_client._handle_status_message(_message("OASIS_STATUS", "4"))
     listener.assert_called_once()
+
+
+async def test_retained_message_not_live(
+    mqtt_client: OasisMqttClient, device: OasisDevice
+) -> None:
+    """A message the broker replays on subscribing doesn't show the device is live."""
+    retained = _message("OASIS_STATUS", "4")
+    retained.retain = True
+    await mqtt_client._handle_status_message(retained)
+    assert mqtt_client.last_seen(device) is not None
+    assert mqtt_client.last_live_seen(device) is None
+
+    await mqtt_client._handle_status_message(_message("OASIS_STATUS", "4"))
+    assert mqtt_client.last_live_seen(device) is not None

@@ -760,3 +760,20 @@ async def test_reset_cloud_certificates_times_out(
     ):
         assert not await client.async_reset_cloud_certificates()
     assert client.mqtt_blocked is True
+
+
+async def test_reset_cloud_certificates_late_reply(client: OasisBleClient) -> None:
+    """A reconnection reported only after the deadline doesn't count."""
+
+    async def _send(payload: dict[str, Any], *_: Any) -> dict[str, Any] | None:
+        if payload["command"] == "WIFISTATUS":
+            await asyncio.sleep(0.1)
+            return {"command": "WIFISTATUS", "http": "1", "mqtt": "1"}
+        return None
+
+    with (
+        patch.object(client, "_async_send", side_effect=_send),
+        patch.object(ble_client, "CLOUD_RESET_TIMEOUT", 0.05),
+        patch.object(ble_client, "CLOUD_RESET_POLL_INTERVAL", 0.01),
+    ):
+        assert not await client.async_reset_cloud_certificates()

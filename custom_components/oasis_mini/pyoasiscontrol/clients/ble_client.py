@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable
+from datetime import datetime
 import json
 import logging
 import time
@@ -185,6 +186,8 @@ class OasisBleClient(OasisClientProtocol):
         # e.g. because port 8883 is blocked or its cloud certificates are stale, or
         # None if that can't be told from its last Wi-Fi status
         self.mqtt_blocked: bool | None = None
+        # When mqtt_blocked was last read from the device
+        self.mqtt_blocked_updated: datetime | None = None
         # Whether the device's local HTTP API is on, as last reported; it turns off
         # whenever the device restarts
         self.http_mode: bool | None = None
@@ -507,6 +510,7 @@ class OasisBleClient(OasisClientProtocol):
                     )
                 self.mqtt_connected = mqtt_connected
                 self.mqtt_blocked = _mqtt_blocked(msg)
+                self.mqtt_blocked_updated = now()
             if _has_value(msg.get("internet")):
                 self.internet_connected = _bit_to_bool(str(msg["internet"]))
 
@@ -658,13 +662,18 @@ class OasisBleClient(OasisClientProtocol):
         """
         _LOGGER.info("Resetting cloud certificates of Oasis %s", self.serial_number)
         await self._async_send({"command": "RESETCERT"})
-        deadline = time.monotonic() + CLOUD_RESET_TIMEOUT
-        while time.monotonic() < deadline:
-            await asyncio.sleep(CLOUD_RESET_POLL_INTERVAL)
-            reply = await self._async_send({"command": "WIFISTATUS"}, "WIFISTATUS")
-            if reply and str(reply.get("mqtt")) == "1":
-                return True
-        return False
+        # Bounds the waits and status requests too, so a late reply can't count
+        try:
+            async with asyncio.timeout(CLOUD_RESET_TIMEOUT):
+                while True:
+                    await asyncio.sleep(CLOUD_RESET_POLL_INTERVAL)
+                    reply = await self._async_send(
+                        {"command": "WIFISTATUS"}, "WIFISTATUS"
+                    )
+                    if reply and str(reply.get("mqtt")) == "1":
+                        return True
+        except TimeoutError:
+            return False
 
     async def _async_sync_playlist(
         self,

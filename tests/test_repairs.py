@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable
+from datetime import timedelta
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
@@ -44,6 +45,7 @@ def ble(coordinator: OasisDeviceCoordinator) -> MagicMock:
     client.is_connected = True
     client.suspended = False
     client.mqtt_blocked = None
+    client.mqtt_blocked_updated = None
     client.async_reset_cloud_certificates = AsyncMock(return_value=True)
     coordinator.ble_clients[client.address] = client
     return client
@@ -54,6 +56,7 @@ async def _report_wifi_status(
 ) -> None:
     """Have the device report its Wi-Fi status over Bluetooth."""
     ble.mqtt_blocked = blocked
+    ble.mqtt_blocked_updated = dt_util.utcnow()
     device.update_from_status_dict(
         {"remote_access_updated": dt_util.utcnow()}, source=ble
     )
@@ -221,3 +224,99 @@ async def test_repair_after_device_removed(
     )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "not_loaded"
+
+
+async def test_reset_keeps_bluetooth_while_running(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+) -> None:
+    """Local HTTP doesn't suspend Bluetooth until the reset is verified."""
+    ble.suspended = True
+    coordinator.http_clients[SERIAL_NUMBER] = MagicMock(is_connected=True)
+
+    async def _reset() -> bool:
+        # e.g. a successful HTTP poll while the reset waits for the device
+        coordinator._async_select_client(device)
+        assert not ble.suspended
+        return True
+
+    ble.async_reset_cloud_certificates.side_effect = _reset
+    assert await coordinator.async_reset_cloud_connection(device)
+    await hass.async_block_till_done()
+
+    assert ble.suspended
+
+
+async def test_issue_cleared_by_live_mqtt(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+    mock_mqtt_client: MagicMock,
+) -> None:
+    """Publishing live over MQTT after Bluetooth reported a blockage clears it."""
+    await _report_wifi_status(hass, device, ble, True)
+    assert _issue(hass) is not None
+
+    # Older than the Bluetooth reading, so it doesn't show a reconnection
+    mock_mqtt_client.last_live_seen.return_value = ble.mqtt_blocked_updated - (
+        timedelta(seconds=1)
+    )
+    coordinator._async_on_mqtt_connection_change()
+    assert _issue(hass) is not None
+
+    mock_mqtt_client.last_live_seen.return_value = dt_util.utcnow()
+    coordinator._async_on_mqtt_connection_change()
+    assert _issue(hass) is None
+    assert coordinator.mqtt_blocked(device) is False
+
+
+async def test_reset_skipped_once_reconnected(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+    mock_mqtt_client: MagicMock,
+) -> None:
+    """A device that reconnected since the issue was raised isn't reset."""
+    await _report_wifi_status(hass, device, ble, True)
+    mock_mqtt_client.last_live_seen.return_value = dt_util.utcnow()
+
+    assert await coordinator.async_reset_cloud_connection(device)
+
+    ble.async_reset_cloud_certificates.assert_not_awaited()
+    assert _issue(hass) is None
+
+
+async def test_issue_removed_with_device(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+    mock_cloud_client: MagicMock,
+) -> None:
+    """The repair goes when its device is removed from the account."""
+    await _report_wifi_status(hass, device, ble, True)
+    assert _issue(hass) is not None
+
+    mock_cloud_client.async_get_devices.return_value = []
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+
+    assert _issue(hass) is None
+
+
+async def test_issue_not_raised_while_shutting_down(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+) -> None:
+    """A report arriving during unload doesn't raise an issue again."""
+    coordinator._shutting_down = True
+
+    await _report_wifi_status(hass, device, ble, True)
+
+    assert _issue(hass) is None

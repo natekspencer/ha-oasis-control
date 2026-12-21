@@ -117,6 +117,8 @@ class OasisMqttClient(OasisClientProtocol):
         # When each device last published during the current broker connection;
         # the broker connection alone doesn't mean a device is reachable through it
         self._last_seen: dict[str, datetime] = {}
+        # The same, for messages published live rather than retained by the broker
+        self._live_seen: dict[str, datetime] = {}
         # How long a message counts as showing the device is reachable (set by the
         # caller), used to notify listeners when a message makes it reachable again
         self.reachable_for = timedelta(minutes=3)
@@ -163,6 +165,16 @@ class OasisMqttClient(OasisClientProtocol):
         if not self.is_connected or not device.serial_number:
             return None
         return self._last_seen.get(device.serial_number)
+
+    def last_live_seen(self, device: OasisDevice) -> datetime | None:
+        """Return when the device last published live over the current connection.
+
+        Unlike last_seen, a message the broker retained and replayed on subscribing
+        doesn't count, so it shows the device is connected now.
+        """
+        if not self.is_connected or not device.serial_number:
+            return None
+        return self._live_seen.get(device.serial_number)
 
     def add_connection_listener(
         self, listener: Callable[[], None]
@@ -854,6 +866,7 @@ class OasisMqttClient(OasisClientProtocol):
                     self._client = client
                     failures = 0
                     self._last_seen.clear()
+                    self._live_seen.clear()
                     self._connected_event.set()
                     self._connected_at = datetime.now(UTC)
                     _LOGGER.info("Connected to MQTT broker")
@@ -1032,6 +1045,8 @@ class OasisMqttClient(OasisClientProtocol):
         seen = datetime.now(UTC)
         previous = self._last_seen.get(serial)
         self._last_seen[serial] = seen
+        if not getattr(msg, "retain", False):
+            self._live_seen[serial] = seen
         # Let listeners know when this message changes whether the device counts as
         # reachable over the broker, even if it changed nothing else: its first
         # message, one after it had gone quiet too long, or one newer than a BLE
