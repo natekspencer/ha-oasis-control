@@ -47,6 +47,8 @@ _LOGGER = logging.getLogger(__name__)
 
 # Device list cached from the cloud, so a cloud outage doesn't stop local control
 STORAGE_VERSION = 1
+# Seconds to wait for the cloud's LED effect list
+LED_EFFECTS_TIMEOUT = 10
 
 
 def mqtt_blocked_issue_id(serial: str) -> str:
@@ -235,6 +237,10 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
             if (ble := self._ble_client_for(serial)) and ble.mqtt_blocked is not None:
                 self._async_update_mqtt_blocked_issue(device, ble.mqtt_blocked)
 
+            # On every update, as only a change is written; a version reported
+            # before the device was registered is shown with a later one
+            self._async_update_software_version(serial, device.software_version)
+
             initialized = device.is_initialized
             was_initialized = serial in self._initialized_serials
 
@@ -377,6 +383,12 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                         if not device.is_initialized:
                             await device.async_get_status()
                         device.schedule_track_refresh()
+                        # Retried here too, as a version reported before the
+                        # device was registered may not be followed by a change
+                        if serial := device.serial_number:
+                            self._async_update_software_version(
+                                serial, device.software_version
+                            )
                     except Exception:
                         _LOGGER.exception(
                             "Error requesting status for Oasis device %s; "
@@ -403,10 +415,31 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
             )
             return [*kept, *published]
 
+        # After the update's deadline, so a slow request can't fail setup
+        if self.cloud_available:
+            await self._async_refresh_led_effects()
+
         if devices != self.data:
             self.last_updated = dt_util.now()
 
         return devices
+
+    async def _async_refresh_led_effects(self) -> None:
+        """Refresh the LED effect list from the cloud, if it's due.
+
+        Best-effort: the bundled or last list is kept on failure. It has its own
+        timeout so a stalled request doesn't hold up the update, and a rejected one
+        doesn't start reauth, since the device request already checks the login.
+        """
+        try:
+            async with asyncio.timeout(LED_EFFECTS_TIMEOUT):
+                changed = await self.cloud_client.async_refresh_led_effects()
+        except Exception as ex:  # noqa: BLE001
+            _LOGGER.debug("Could not fetch LED effects from cloud: %r", ex)
+            return
+        if changed:
+            _LOGGER.debug("Updated LED effects from cloud")
+            self.async_update_listeners()
 
     @callback
     def _async_discard_new_devices(
@@ -474,6 +507,22 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         return dr.async_get(self.hass).async_get_device_by_identifier(
             (DOMAIN, serial), self.config_entry.entry_id
         )
+
+    def _async_update_software_version(self, serial: str, version: str | None) -> None:
+        """Show a device's new firmware version, e.g. after an update, on its page.
+
+        Nothing is written if the version is unknown, the device isn't registered
+        yet, or its page already shows the version.
+        """
+        if (
+            version
+            and (device_entry := self._device_entry(serial))
+            and device_entry.sw_version != version
+        ):
+            _LOGGER.debug("Oasis device %s is now on firmware %s", serial, version)
+            dr.async_get(self.hass).async_update_device(
+                device_entry.id, sw_version=version
+            )
 
     def _registered_mac(self, serial: str) -> str | None:
         """Return the network MAC address registered for a device, if any."""

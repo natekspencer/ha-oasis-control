@@ -10,8 +10,9 @@ from urllib.parse import urljoin
 
 from aiohttp import ClientResponseError, ClientSession
 
+from ..const import BUNDLED_LED_EFFECTS
 from ..exceptions import UnauthenticatedError
-from ..utils import now
+from ..utils import now, parse_led_effects
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -19,6 +20,8 @@ BASE_URL = "https://app.grounded.so"
 API_PATH = "api/v2"
 PLAYLISTS_REFRESH_LIMITER = timedelta(minutes=5)
 SOFTWARE_REFRESH_LIMITER = timedelta(hours=1)
+LED_EFFECTS_REFRESH_LIMITER = timedelta(days=1)
+LED_EFFECTS_RETRY_INTERVAL = timedelta(hours=1)
 
 
 class OasisCloudClient:
@@ -66,6 +69,10 @@ class OasisCloudClient:
         self._software_next_refresh = now()
         self._software_lock = asyncio.Lock()
 
+        # LED effects, starting from the bundled list until refreshed
+        self._led_effects: dict[str, dict[str, Any]] = dict(BUNDLED_LED_EFFECTS)
+        self._led_effects_next_refresh = now_dt
+
     @property
     def playlists(self) -> list[dict]:
         """Return all cached playlists, deduplicated by ID."""
@@ -79,6 +86,16 @@ class OasisCloudClient:
                     merged.append(pl)
 
         return merged
+
+    @property
+    def led_effects(self) -> dict[str, dict[str, Any]]:
+        """
+        Return the known LED effects by code.
+
+        Each effect has a `name` and an `allows_custom_color` flag. This is the
+        bundled list until `async_refresh_led_effects` fetches it from the cloud.
+        """
+        return self._led_effects
 
     @property
     def session(self) -> ClientSession:
@@ -211,6 +228,45 @@ class OasisCloudClient:
             list[dict[str, Any]]: A list of device objects as returned by the API.
         """
         return await self._async_auth_request("GET", f"{API_PATH}/user/devices")
+
+    async def async_get_led_effects(self) -> list[dict[str, Any]]:
+        """
+        Retrieve the LED effects offered for Oasis tables from the cloud API.
+
+        Returns:
+            list[dict[str, Any]]: Effect objects as returned by the API, each with a
+                `code`, `name` and `allows_custom_color` flag.
+        """
+        return await self._async_auth_request("GET", f"{API_PATH}/led")
+
+    async def async_refresh_led_effects(self) -> bool:
+        """
+        Refresh the known LED effects from the cloud, at most once a day.
+
+        The current list is kept if the request fails or the response is invalid,
+        and the refresh is tried again after an hour.
+
+        Returns:
+            bool: True if the effect list changed.
+
+        Raises:
+            UnauthenticatedError: If the access token is missing or invalid.
+            aiohttp.ClientError: If the request fails.
+            ValueError: If the cloud returns an unexpected effect list.
+        """
+        if now() < self._led_effects_next_refresh:
+            return False
+        self._led_effects_next_refresh = now() + LED_EFFECTS_REFRESH_LIMITER
+        try:
+            effects = parse_led_effects(await self.async_get_led_effects())
+        except BaseException:
+            # Includes cancellation (e.g. a timeout), so a failure is retried sooner
+            self._led_effects_next_refresh = now() + LED_EFFECTS_RETRY_INTERVAL
+            raise
+        if effects == self._led_effects:
+            return False
+        self._led_effects = effects
+        return True
 
     async def async_get_playlists(
         self, personal_only: bool = False

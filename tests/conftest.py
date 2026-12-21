@@ -10,6 +10,7 @@ import pytest
 
 from custom_components.oasis_mini.const import DOMAIN
 from custom_components.oasis_mini.pyoasiscontrol import OasisDevice
+from custom_components.oasis_mini.pyoasiscontrol.const import BUNDLED_LED_EFFECTS
 from homeassistant.const import CONF_ACCESS_TOKEN, CONF_EMAIL, Platform
 from homeassistant.core import HomeAssistant
 
@@ -91,6 +92,8 @@ def mock_cloud_client() -> Generator[MagicMock]:
         ]
     )
     client.async_get_playlists = AsyncMock(return_value=[])
+    client.led_effects = dict(BUNDLED_LED_EFFECTS)
+    client.async_refresh_led_effects = AsyncMock(return_value=False)
     client.async_get_track_info = AsyncMock(side_effect=TRACKS.get)
     client.async_get_mqtt_token = AsyncMock(return_value="mqtt-token")
     client.async_close = AsyncMock()

@@ -117,6 +117,8 @@ When Home Assistant reads this state from the table over Bluetooth, it raises a 
 
 Many LED effects set their own colors, such as Rainbow, Flickering Candles and Firefly Flicker. While one of these is active, the table ignores the light's color, as in the Oasis Control app. The light then shows only brightness and effect, with no color. If you set a color anyway, the table stores it but only shows it once you choose an effect that uses a custom color, such as Solid, Comet or Sparkle. A message explaining this is logged at info level. Speed and brightness work with every effect.
 
+The effect list comes from the Oasis cloud, which is checked once a day, so new effects appear without updating the integration. A copy is bundled for when the cloud can't be reached. If the table reports an effect that isn't in the list yet, the light shows it as "Effect" followed by its number, such as `Effect 48`, until the list updates. Effects can be renamed in the cloud, so check your automations if one stops selecting the right effect.
+
 ## 🎬 Actions
 
 The media player entity supports various actions, including managing the playlist queue. You can specify a track by its ID or name. If using a track name, it must match an entry in the [tracks list](custom_components/oasis_mini/pyoasiscontrol/tracks.json). To specify multiple tracks, separate them with commas. An example is below:
