@@ -46,6 +46,7 @@ def ble(coordinator: OasisDeviceCoordinator) -> MagicMock:
     client.suspended = False
     client.mqtt_blocked = None
     client.mqtt_blocked_updated = None
+    client.mqtt_connected = None
     client.async_reset_cloud_certificates = AsyncMock(return_value=True)
     coordinator.ble_clients[client.address] = client
     return client
@@ -482,3 +483,35 @@ async def test_reset_succeeds_on_live_mqtt(
     ble.async_reset_cloud_certificates.side_effect = _reset
     assert await coordinator.async_reset_cloud_connection(device)
     assert _issue(hass) is None
+
+
+async def test_open_repair_without_bluetooth_after_recovery(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+    mock_mqtt_client: MagicMock,
+) -> None:
+    """A repair form left open succeeds once the device reconnected, Bluetooth or not."""
+    await _report_reading(hass, device, ble, True)
+    del coordinator.ble_clients[ble.address]
+    mock_mqtt_client.last_live_seen.return_value = dt_util.utcnow()
+
+    assert await coordinator.async_reset_cloud_connection(device)
+    ble.async_reset_cloud_certificates.assert_not_awaited()
+
+
+async def test_reset_skipped_once_bluetooth_reads_connected(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+) -> None:
+    """Bluetooth reading the broker connected shows there's nothing to reset."""
+    await _report_reading(hass, device, ble, True)
+    ble.mqtt_connected = True
+    await _report_reading(hass, device, ble, False)
+    assert _issue(hass) is None
+
+    assert await coordinator.async_reset_cloud_connection(device)
+    ble.async_reset_cloud_certificates.assert_not_awaited()
