@@ -415,3 +415,18 @@ async def test_live_message_after_ble_report_notifies(
     # Not every message after it
     await mqtt_client._handle_status_message(_message("OASIS_STATUS", "4"))
     listener.assert_called_once()
+
+
+async def test_live_seen_recorded_before_status_update(
+    mqtt_client: OasisMqttClient, device: OasisDevice
+) -> None:
+    """Listeners of a status update see the message as live evidence."""
+    seen_by_listener = []
+    device.add_update_listener(
+        lambda: seen_by_listener.append(mqtt_client.last_live_seen(device))
+    )
+
+    await mqtt_client._handle_status_message(_message("LED_BRIGHTNESS", "42"))
+
+    assert seen_by_listener
+    assert seen_by_listener[-1] is not None

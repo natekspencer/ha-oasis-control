@@ -1039,9 +1039,7 @@ class OasisMqttClient(OasisClientProtocol):
             )
             return
 
-        if data:
-            device.update_from_status_dict(data, source=self)
-
+        # Recorded first, so listeners of the status update see it
         seen = datetime.now(UTC)
         previous = self._last_seen.get(serial)
         self._last_seen[serial] = seen
@@ -1049,6 +1047,9 @@ class OasisMqttClient(OasisClientProtocol):
         previous_live = self._live_seen.get(serial)
         if live:
             self._live_seen[serial] = seen
+
+        if data:
+            device.update_from_status_dict(data, source=self)
         # Let listeners know when this message changes whether the device counts as
         # reachable over the broker, even if it changed nothing else: its first
         # message, one after it had gone quiet too long, or one newer than a BLE

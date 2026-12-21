@@ -187,6 +187,9 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         # issue was taken, and the newest reading already acted on, by serial
         self._mqtt_blocked_issues: dict[str, datetime] = {}
         self._mqtt_blocked_handled: dict[str, datetime] = {}
+        # The same as the issue, kept once it's cleared, so a repair form still open
+        # can tell the device has since reconnected
+        self._mqtt_blocked_raised: dict[str, datetime] = {}
         # Clients kept connected while in use (their first sync, or a cloud reset),
         # even if local HTTP is in use, with how many uses hold each
         self._ble_syncing: Counter[str] = Counter()
@@ -338,6 +341,7 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                         self._initialized_serials.discard(serial)
                         self._cloud_ips.pop(serial, None)
                         self._mqtt_blocked_handled.pop(serial, None)
+                        self._mqtt_blocked_raised.pop(serial, None)
                         if self._mqtt_blocked_issues.pop(serial, None):
                             ir.async_delete_issue(
                                 self.hass, DOMAIN, mqtt_blocked_issue_id(serial)
@@ -837,12 +841,13 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         can't tell, or Home Assistant's own broker connection dropping, changes
         nothing, and a reading already acted on doesn't raise it again.
         """
-        if not (serial := device.serial_number) or (
-            (ble := self._ble_client_for(serial)) is None
-        ):
+        if not (serial := device.serial_number):
             return
-        reading, read_at = ble.mqtt_blocked, ble.mqtt_blocked_updated
+        ble = self._ble_client_for(serial)
+        reading = ble.mqtt_blocked if ble else None
+        read_at = ble.mqtt_blocked_updated if ble else None
         if (raised_at := self._mqtt_blocked_issues.get(serial)) is not None:
+            # Live MQTT is checked even without Bluetooth, e.g. once it's turned off
             if (
                 reading is False and read_at is not None and read_at > raised_at
             ) or self._mqtt_live_since(device, raised_at):
@@ -870,6 +875,7 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         )
         self._mqtt_blocked_issues[serial] = read_at
         self._mqtt_blocked_handled[serial] = read_at
+        self._mqtt_blocked_raised[serial] = read_at
         ir.async_create_issue(
             self.hass,
             DOMAIN,
@@ -882,15 +888,20 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         )
 
     @callback
-    def _async_clear_mqtt_blocked_issue(self, device: OasisDevice) -> None:
+    def _async_clear_mqtt_blocked_issue(
+        self, device: OasisDevice, raised_at: datetime | None = None
+    ) -> None:
         """Clear a device's blocked cloud MQTT issue, if raised.
 
+        With raised_at, only the issue raised then is cleared, leaving a newer one.
         The newest Bluetooth reading is marked as acted on, so only a later one can
         raise it again.
         """
         if not (serial := device.serial_number) or (
             serial not in self._mqtt_blocked_issues
         ):
+            return
+        if raised_at is not None and self._mqtt_blocked_issues[serial] != raised_at:
             return
         raised_at = self._mqtt_blocked_issues.pop(serial)
         ble = self._ble_client_for(serial)
@@ -899,8 +910,11 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         ir.async_delete_issue(self.hass, DOMAIN, mqtt_blocked_issue_id(serial))
 
     def mqtt_reconnected(self, device: OasisDevice) -> bool:
-        """Return whether a device with a blocked MQTT issue has since published live."""
-        raised_at = self._mqtt_blocked_issues.get(device.serial_number or "")
+        """Return whether a device has published live since its last MQTT issue.
+
+        Also after the issue is cleared, e.g. for a repair form still open.
+        """
+        raised_at = self._mqtt_blocked_raised.get(device.serial_number or "")
         return raised_at is not None and self._mqtt_live_since(device, raised_at)
 
     @callback
@@ -929,28 +943,40 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                 f"Oasis device {serial} hasn't been found over Bluetooth, which is "
                 "needed to reset its cloud connection"
             )
+        # Only the issue this reset is for is cleared, not one raised meanwhile
+        raised_at = self._mqtt_blocked_issues.get(serial or "")
         if self.mqtt_reconnected(device):
             # Published live over MQTT since the issue was raised, so there's
             # nothing to reset
             _LOGGER.info("Oasis device %s is already connected to the cloud", serial)
-            self._async_clear_mqtt_blocked_issue(device)
+            if raised_at is not None:
+                self._async_clear_mqtt_blocked_issue(device, raised_at)
             return True
+        started = dt_util.utcnow()
+        error: BleakError | None = None
         # Kept connected until the reset is verified, even if local HTTP is in use
         self._ble_syncing[client.address] += 1
         client.suspended = False
         try:
             reset = await client.async_reset_cloud_certificates()
         except BleakError as err:
-            raise HomeAssistantError(
-                f"Couldn't reach Oasis device {serial} over Bluetooth: {err}"
-            ) from err
+            reset, error = False, err
         finally:
             self._async_release_ble_hold(client.address)
             # Suspends Bluetooth again if the device is reached over local HTTP
             self._async_select_client(device)
+        # Publishing live over MQTT since shows it reconnected, even if Bluetooth
+        # didn't confirm it
+        if not reset and self._mqtt_live_since(device, started):
+            reset = True
+        elif error is not None:
+            raise HomeAssistantError(
+                f"Couldn't reach Oasis device {serial} over Bluetooth: {error}"
+            ) from error
         if reset:
             _LOGGER.info("Oasis device %s reconnected to the cloud", serial)
-            self._async_clear_mqtt_blocked_issue(device)
+            if raised_at is not None:
+                self._async_clear_mqtt_blocked_issue(device, raised_at)
         return reset
 
     def _async_release_ble_hold(self, address: str) -> None:

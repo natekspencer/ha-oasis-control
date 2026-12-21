@@ -403,3 +403,82 @@ async def test_reset_keeps_hold_of_overlapping_sync(
     coordinator._async_release_ble_hold(ble.address)
     coordinator._async_select_client(device)
     assert ble.suspended
+
+
+async def test_live_mqtt_clears_without_bluetooth(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+    mock_mqtt_client: MagicMock,
+) -> None:
+    """Live MQTT clears the issue even once Bluetooth is turned off."""
+    await _report_reading(hass, device, ble, True)
+    del coordinator.ble_clients[ble.address]
+
+    mock_mqtt_client.last_live_seen.return_value = dt_util.utcnow()
+    coordinator._async_on_mqtt_connection_change()
+    assert _issue(hass) is None
+
+
+async def test_open_repair_skips_reset_after_recovery(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+    mock_mqtt_client: MagicMock,
+) -> None:
+    """A repair form left open doesn't reset a device that has since reconnected."""
+    await _report_reading(hass, device, ble, True)
+    mock_mqtt_client.last_live_seen.return_value = dt_util.utcnow()
+    coordinator._async_on_mqtt_connection_change()
+    assert _issue(hass) is None
+
+    assert await coordinator.async_reset_cloud_connection(device)
+    ble.async_reset_cloud_certificates.assert_not_awaited()
+
+
+async def test_reset_leaves_newer_issue(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+) -> None:
+    """A reset only clears the issue it was for, not one raised meanwhile."""
+    await _report_reading(hass, device, ble, True)
+
+    async def _reset() -> bool:
+        # Reconnects, then is blocked again before the reset finishes
+        await _report_reading(hass, device, ble, False)
+        await _report_reading(hass, device, ble, True)
+        return True
+
+    ble.async_reset_cloud_certificates.side_effect = _reset
+    assert await coordinator.async_reset_cloud_connection(device)
+    assert _issue(hass) is not None
+
+
+@pytest.mark.parametrize(
+    "outcome", [False, BleakError("disconnected")], ids=["no_reply", "error"]
+)
+async def test_reset_succeeds_on_live_mqtt(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+    mock_mqtt_client: MagicMock,
+    outcome: bool | Exception,
+) -> None:
+    """Publishing live during the reset counts, even if Bluetooth can't confirm."""
+    await _report_reading(hass, device, ble, True)
+
+    async def _reset() -> bool:
+        await asyncio.sleep(0.001)
+        mock_mqtt_client.last_live_seen.return_value = dt_util.utcnow()
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    ble.async_reset_cloud_certificates.side_effect = _reset
+    assert await coordinator.async_reset_cloud_connection(device)
+    assert _issue(hass) is None
