@@ -200,14 +200,14 @@ class OasisDeviceSelectEntity(OasisDeviceEntity, SelectEntity):
         class's _handle_coordinator_update to propagate the state change.
         """
         new_value = self.entity_description.current_value(self.device)
-        if self._current_value == new_value:
-            return
-        self._current_value = new_value
-        if update_handler := self.entity_description.update_handler:
-            update_handler(self)
-        else:
-            self._attr_current_option = str(
-                getattr(self.device, self.entity_description.key)
-            )
+        if self._current_value != new_value:
+            self._current_value = new_value
+            if update_handler := self.entity_description.update_handler:
+                update_handler(self)
+            else:
+                self._attr_current_option = str(
+                    getattr(self.device, self.entity_description.key)
+                )
+        # Even if unchanged, so a change in availability is shown
         if self.hass:
-            return super()._handle_coordinator_update()
+            super()._handle_coordinator_update()

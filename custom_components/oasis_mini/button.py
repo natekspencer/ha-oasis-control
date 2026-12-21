@@ -63,6 +63,8 @@ DESCRIPTORS = (
         key="reboot",
         device_class=ButtonDeviceClass.RESTART,
         entity_category=EntityCategory.CONFIG,
+        # A way to recover a table that stopped responding, e.g. over Bluetooth
+        available_when_unresponsive=True,
         press_fn=lambda _, device: device.async_reboot(),
     ),
     OasisButtonEntityDescription(
@@ -83,6 +85,7 @@ DESCRIPTORS = (
         translation_key="enable_http_mode",
         entity_category=EntityCategory.CONFIG,
         local_only=True,
+        available_when_unresponsive=True,
         requires_bluetooth=True,
         available_fn=lambda coordinator, device: coordinator.bluetooth_connected(
             device

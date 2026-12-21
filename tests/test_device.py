@@ -104,3 +104,15 @@ async def test_oversized_playlist_rejected_before_stopping() -> None:
         await device.async_set_playlist(list(range(1, 42)))
 
     client.async_send_stop_command.assert_not_awaited()
+
+
+def test_last_updated_set_before_listeners() -> None:
+    """Listeners of a status update see the device as heard from just now."""
+    device = OasisDevice(model="Oasis Mini", serial_number="OM1")
+    seen: list[object] = []
+    device.add_update_listener(lambda: seen.append(device.last_updated))
+
+    device.update_from_status_dict({"brightness": 42})
+
+    assert seen == [device.last_updated]
+    assert device.last_updated is not None

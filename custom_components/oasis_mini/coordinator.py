@@ -208,10 +208,9 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
         # Set once async_close starts, so in-flight probes can't add BLE clients
         self._shutting_down = False
 
-        # Last reported responsiveness and MQTT freshness by serial, and devices
-        # being asked for status
-        self._responding: dict[str, bool] = {}
-        self._mqtt_fresh: dict[str, bool] = {}
+        # Responsiveness and MQTT freshness by serial as listeners last saw them,
+        # and devices being asked for status
+        self._liveness: dict[str, tuple[bool, bool]] = {}
         self._liveness_probing: set[str] = set()
         config_entry.async_on_unload(
             async_track_time_interval(
@@ -668,26 +667,40 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
             and self.connection_type(device) != "disconnected"
         )
 
+    def _device_liveness(self, device: OasisDevice) -> tuple[bool, bool]:
+        """Return whether a device is responding, and heard from over MQTT recently.
+
+        Expiring MQTT freshness changes what the connection and remote access
+        sensors show, even while the device still responds over another way.
+        """
+        return self.device_connected(device), self.mqtt_last_seen(device) is not None
+
+    @callback
+    def async_update_listeners(self) -> None:
+        """Update listeners, recording each device's liveness as they'll show it.
+
+        Recorded on every update, whatever triggered it, so the liveness check
+        compares against what entities show and corrects them when it changes.
+        """
+        self._liveness = {
+            serial: self._device_liveness(device)
+            for device in self.data or []
+            if (serial := device.serial_number)
+        }
+        super().async_update_listeners()
+
     @callback
     def _async_check_liveness(self, _now: datetime | None = None) -> None:
-        """Ask quiet devices for their status, and report responsiveness changes.
+        """Ask quiet devices for their status, and report liveness changes.
 
-        Listeners are only notified when a device starts or stops responding, so
-        a healthy device doesn't produce state updates.
+        Listeners are only notified when a device's liveness differs from what
+        they last saw, so a healthy device doesn't produce state updates.
         """
         changed = False
         for device in self.data or []:
             if not (serial := device.serial_number):
                 continue
-            responding = self.device_connected(device)
-            if self._responding.get(serial) != responding:
-                self._responding[serial] = responding
-                changed = True
-            # Expiring MQTT freshness changes what the connection and remote access
-            # sensors show, even while the device still responds over another way
-            mqtt_fresh = self.mqtt_last_seen(device) is not None
-            if self._mqtt_fresh.get(serial) != mqtt_fresh:
-                self._mqtt_fresh[serial] = mqtt_fresh
+            if self._liveness.get(serial) != self._device_liveness(device):
                 changed = True
             if (
                 device.last_updated is None

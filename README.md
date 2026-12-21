@@ -104,7 +104,7 @@ If the Oasis Control app shows **Remote access inactive**, the table can't be co
 These diagnostic entities show the related status in Home Assistant:
 
 - **Remote access** (binary sensor, disabled by default): the same state as the app: `Active` or `Inactive`. It's read over Bluetooth when Home Assistant connects (the last reading is kept while it's using HTTP instead), or shown as `Active` while the table is reporting through the cloud, and is unknown otherwise.
-- **Connection type** and **Connection**: how Home Assistant is reaching the table, and whether it's responding.
+- **Connection type** and **Connection**: how Home Assistant is reaching the table, and whether it's responding. While the table isn't responding, for example while it's offline or installing a firmware update, its other entities show as unavailable rather than its last known state. These two, the **Bluetooth** switch, **Restart**, **Enable HTTP mode** and the firmware update entity stay available.
 - **Wi‑Fi status** (disabled by default): whether the table reports being connected to Wi‑Fi.
 
 #### Resetting the cloud connection

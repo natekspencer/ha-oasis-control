@@ -86,8 +86,10 @@ DESCRIPTORS = (
         device_class=SensorDeviceClass.ENUM,
         entity_category=EntityCategory.DIAGNOSTIC,
         options=["local", "bluetooth", "cloud", "disconnected"],
-        # How the device is reached doesn't depend on the cloud refresh
+        # How the device is reached doesn't depend on the cloud refresh, and shows
+        # when it can't be reached at all
         local_only=True,
+        available_when_unresponsive=True,
         value_fn=lambda coordinator, device: coordinator.connection_type(device),
     ),
 )

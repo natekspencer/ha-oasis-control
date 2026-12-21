@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import timedelta
 import logging
 from typing import Any
@@ -16,7 +17,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import OasisDeviceConfigEntry, setup_platform_from_coordinator
-from .entity import OasisDeviceEntity
+from .entity import OasisDeviceEntity, OasisEntityDescription
 from .pyoasiscontrol import OasisDevice
 from .pyoasiscontrol.const import STATUS_UPDATING
 
@@ -57,8 +58,17 @@ async def async_setup_entry(
     setup_platform_from_coordinator(entry, async_add_entities, make_entities, True)
 
 
-DESCRIPTOR = UpdateEntityDescription(
-    key="software", device_class=UpdateDeviceClass.FIRMWARE
+@dataclass(frozen=True, kw_only=True)
+class OasisUpdateEntityDescription(OasisEntityDescription, UpdateEntityDescription):
+    """Oasis update entity description."""
+
+
+# The latest firmware comes from the cloud, so it's shown even while the device
+# isn't responding (e.g. while it installs an update)
+DESCRIPTOR = OasisUpdateEntityDescription(
+    key="software",
+    device_class=UpdateDeviceClass.FIRMWARE,
+    available_when_unresponsive=True,
 )
 
 
