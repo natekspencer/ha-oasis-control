@@ -6,7 +6,8 @@ import base64
 from datetime import UTC, datetime
 import logging
 import math
-from typing import Any
+import re
+from typing import Any, Final
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -226,3 +227,68 @@ def get_track_ids_from_playlist(playlist: dict[str, Any]) -> list[int]:
 
 def now() -> datetime:
     return datetime.now(UTC)
+
+
+# Name shown for an effect code that isn't in the effect list, and how to read it
+UNKNOWN_LED_EFFECT: Final = "Effect {}"
+UNKNOWN_LED_EFFECT_PATTERN: Final = re.compile(r"Effect (\d+)")
+SOLID_LED_EFFECT_NAME: Final = "Solid"
+
+
+def parse_led_effects(data: Any) -> dict[str, dict[str, Any]]:
+    """
+    Convert LED effect records into a mapping of effect code to details.
+
+    Solid (code 0) is always included first, since the app adds it itself and the
+    cloud doesn't list it. The rest are sorted by name, as in the app.
+
+    Effect names select effects, so they must be unique, and can't look like the
+    name shown for an unlisted code. They're also printed in logs, so they can't
+    contain line breaks or other control characters.
+
+    Parameters:
+        data (Any): Effect records, either as the list the cloud's LED effects
+            endpoint returns or keyed by code as in the bundled `led_effects.json`.
+
+    Returns:
+        dict[str, dict[str, Any]]: Effect code to `name` and `allows_custom_color`.
+
+    Raises:
+        ValueError: If there are no effect records, or one lacks a numeric code or
+            a valid name, or repeats another's code or name.
+    """
+    if isinstance(data, dict):
+        data = list(data.values())
+    if not isinstance(data, list) or not data:
+        raise ValueError(f"Unexpected LED effect list: {data!r}")
+    effects: dict[str, dict[str, Any]] = {}
+    names = {SOLID_LED_EFFECT_NAME.casefold()}
+    for effect in data:
+        code = str(effect.get("code", "")) if isinstance(effect, dict) else ""
+        # ASCII only, since str.isdigit also accepts digits int() rejects, e.g. "²"
+        if not (code.isascii() and code.isdigit()):
+            raise ValueError(f"Unexpected LED effect: {effect!r}")
+        name = effect.get("name")
+        if (
+            not isinstance(name, str)
+            or not name.strip()
+            or any(not char.isprintable() for char in name)
+            or UNKNOWN_LED_EFFECT_PATTERN.fullmatch(name)
+        ):
+            raise ValueError(f"Unexpected LED effect name: {effect!r}")
+        if code == "0":
+            # Solid, which is always added
+            continue
+        if code in effects:
+            raise ValueError(f"Repeated LED effect code: {effect!r}")
+        if name.casefold() in names:
+            raise ValueError(f"Repeated LED effect name: {effect!r}")
+        names.add(name.casefold())
+        effects[code] = {
+            "name": name,
+            "allows_custom_color": effect.get("allows_custom_color") not in (False, 0),
+        }
+    return {
+        "0": {"name": SOLID_LED_EFFECT_NAME, "allows_custom_color": True},
+        **dict(sorted(effects.items(), key=lambda item: item[1]["name"].lower())),
+    }

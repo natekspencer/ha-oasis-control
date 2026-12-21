@@ -47,6 +47,8 @@ _LOGGER = logging.getLogger(__name__)
 
 # Device list cached from the cloud, so a cloud outage doesn't stop local control
 STORAGE_VERSION = 1
+# Seconds to wait for the cloud's LED effect list
+LED_EFFECTS_TIMEOUT = 10
 
 
 @callback
@@ -393,10 +395,31 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
             )
             return [*kept, *published]
 
+        # After the update's deadline, so a slow request can't fail setup
+        if self.cloud_available:
+            await self._async_refresh_led_effects()
+
         if devices != self.data:
             self.last_updated = dt_util.now()
 
         return devices
+
+    async def _async_refresh_led_effects(self) -> None:
+        """Refresh the LED effect list from the cloud, if it's due.
+
+        Best-effort: the bundled or last list is kept on failure. It has its own
+        timeout so a stalled request doesn't hold up the update, and a rejected one
+        doesn't start reauth, since the device request already checks the login.
+        """
+        try:
+            async with asyncio.timeout(LED_EFFECTS_TIMEOUT):
+                changed = await self.cloud_client.async_refresh_led_effects()
+        except Exception as ex:  # noqa: BLE001
+            _LOGGER.debug("Could not fetch LED effects from cloud: %r", ex)
+            return
+        if changed:
+            _LOGGER.debug("Updated LED effects from cloud")
+            self.async_update_listeners()
 
     @callback
     def _async_discard_new_devices(

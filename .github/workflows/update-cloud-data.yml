@@ -1,0 +1,85 @@
+name: Update cloud data
+
+on:
+  schedule:
+    - cron: "0 19 * * 1"
+  workflow_dispatch: {}
+
+# One run at a time, so an older run can't finish last and leave its snapshot in
+# the update PRs
+concurrency:
+  group: update-cloud-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  tracks:
+    name: Search and update new tracks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: pip install aiohttp aiomqtt bleak bleak-retry-connector cryptography
+
+      - name: Update tracks
+        env:
+          GROUNDED_TOKEN: ${{ secrets.GROUNDED_TOKEN }}
+        run: python update_tracks.py
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: Update tracks
+          title: Update tracks
+          body: Update tracks
+          base: main
+          labels: automated-pr, tracks
+          branch: update-tracks
+
+  led-effects:
+    name: Update LED effects
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: pip install aiohttp aiomqtt bleak bleak-retry-connector cryptography
+
+      - name: Update LED effects
+        env:
+          GROUNDED_TOKEN: ${{ secrets.GROUNDED_TOKEN }}
+          LED_EFFECTS_SUMMARY: ${{ runner.temp }}/led-effects.md
+        run: python update_led_effects.py
+
+      # Also run when nothing changed, so an open update the cloud has since
+      # reverted is closed
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: Update LED effects
+          title: Update LED effects
+          body-path: ${{ runner.temp }}/led-effects.md
+          base: main
+          labels: automated-pr, led-effects
+          branch: update-led-effects
+          delete-branch: true
