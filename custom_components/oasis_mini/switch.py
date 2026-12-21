@@ -54,6 +54,7 @@ DESCRIPTORS = (
         translation_key="bluetooth",
         entity_category=EntityCategory.CONFIG,
         local_only=True,
+        available_when_unresponsive=True,
         requires_initialized=False,
         requires_bluetooth=True,
         is_on_fn=lambda coordinator, device: coordinator.bluetooth_enabled(

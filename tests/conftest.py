@@ -13,6 +13,7 @@ from custom_components.oasis_mini.pyoasiscontrol import OasisDevice
 from custom_components.oasis_mini.pyoasiscontrol.const import BUNDLED_LED_EFFECTS
 from homeassistant.const import CONF_ACCESS_TOKEN, CONF_EMAIL, Platform
 from homeassistant.core import HomeAssistant
+import homeassistant.util.dt as dt_util
 
 from .common import MockConfigEntry
 
@@ -109,8 +110,9 @@ def mock_mqtt_client(device_status: dict[str, Any]) -> Generator[MagicMock]:
     client.is_running = False
     client.async_close = AsyncMock()
     client.async_get_status = AsyncMock()
-    # Devices haven't published over MQTT unless a test says so
-    client.last_seen.return_value = None
+    # Devices are responding over MQTT unless a test says otherwise, though not
+    # live since a repair issue was raised
+    client.last_seen.return_value = dt_util.utcnow()
     client.last_live_seen.return_value = None
 
     def _register_devices(devices: list[OasisDevice]) -> None:

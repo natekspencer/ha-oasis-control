@@ -169,3 +169,15 @@ async def test_set_bottom_led() -> None:
 
     with pytest.raises(ValueError, match="zone"):
         await device.async_set_led(brightness=40, zone=3)
+
+
+def test_last_updated_set_before_listeners() -> None:
+    """Listeners of a status update see the device as heard from just now."""
+    device = OasisDevice(model="Oasis Mini", serial_number="OM1")
+    seen: list[object] = []
+    device.add_update_listener(lambda: seen.append(device.last_updated))
+
+    device.update_from_status_dict({"brightness": 42})
+
+    assert seen == [device.last_updated]
+    assert device.last_updated is not None

@@ -95,6 +95,7 @@ DESCRIPTORS = (
         device_class=BinarySensorDeviceClass.CONNECTIVITY,
         entity_category=EntityCategory.DIAGNOSTIC,
         local_only=True,
+        available_when_unresponsive=True,
         requires_initialized=False,
         is_on_fn=lambda coordinator, device: coordinator.device_connected(device),
     ),

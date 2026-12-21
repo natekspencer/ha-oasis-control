@@ -26,6 +26,9 @@ class OasisEntityDescription(EntityDescription):
         local_only: Doesn't depend on the cloud, so stays available while the
             device is on the account even if the cloud refresh fails (e.g. during
             reauth).
+        available_when_unresponsive: Stays available while the device isn't
+            responding, e.g. offline or restarting. Other entities show the
+            device's state, which can't be current then, so they're unavailable.
         available_fn: Further condition for the entity to be available.
         requires_initialized: Only created once the device is fully identified.
             Entities that control or report how the device is reached are created
@@ -35,6 +38,7 @@ class OasisEntityDescription(EntityDescription):
     """
 
     local_only: bool = False
+    available_when_unresponsive: bool = False
     available_fn: Callable[[OasisDeviceCoordinator, OasisDevice], bool] | None = None
     requires_initialized: bool = True
     requires_bluetooth: bool = False
@@ -95,6 +99,12 @@ class OasisDeviceEntity(CoordinatorEntity[OasisDeviceCoordinator]):
             available = any(d is self.device for d in self.coordinator.data or [])
         else:
             available = super().available
+        if (
+            available
+            and not getattr(description, "available_when_unresponsive", False)
+            and not self.coordinator.device_connected(self.device)
+        ):
+            available = False
         if available and (fn := getattr(description, "available_fn", None)):
             available = fn(self.coordinator, self.device)
         return available
