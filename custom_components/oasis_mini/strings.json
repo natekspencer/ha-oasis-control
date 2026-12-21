@@ -76,6 +76,12 @@
     "light": {
       "led": {
         "name": "LED"
+      },
+      "led_top": {
+        "name": "Top LED"
+      },
+      "led_bottom": {
+        "name": "Bottom LED"
       }
     },
     "number": {
@@ -84,6 +90,12 @@
       },
       "led_speed": {
         "name": "LED speed"
+      },
+      "top_led_speed": {
+        "name": "Top LED speed"
+      },
+      "bottom_led_speed": {
+        "name": "Bottom LED speed"
       }
     },
     "select": {

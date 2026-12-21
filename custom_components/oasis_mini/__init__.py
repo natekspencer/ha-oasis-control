@@ -112,6 +112,48 @@ def setup_platform_from_coordinator(
     )
 
 
+def setup_dual_led_entities(
+    entry: OasisDeviceConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+    devices: Iterable[OasisDevice],
+    make_entities: Callable[[OasisDevice], Iterable[OasisDeviceEntity]],
+) -> None:
+    """Add entities for the bottom LED strip of devices that have one.
+
+    A device is known to have one from its cloud model, or once it reports that
+    strip's state, which can be after its other entities are added. Until then it's
+    watched, and its entities are added as soon as it's known.
+    """
+    coordinator = entry.runtime_data
+
+    def _watch(device: OasisDevice) -> None:
+        """Add the device's entities once it's known to have a bottom LED strip."""
+        remove_listeners: list[Callable[[], None]] = []
+
+        @callback
+        def _remove() -> None:
+            """Stop watching the device; safe to call more than once."""
+            while remove_listeners:
+                remove_listeners.pop()()
+
+        @callback
+        def _check() -> None:
+            """Add the entities if the device now has a bottom LED strip."""
+            if remove_listeners and device.has_dual_led:
+                _remove()
+                async_add_entities(make_entities(device))
+
+        remove_listeners.append(device.add_update_listener(_check))
+        remove_listeners.append(coordinator.async_add_listener(_check))
+        entry.async_on_unload(_remove)
+
+    for device in devices:
+        if device.has_dual_led:
+            async_add_entities(make_entities(device))
+        else:
+            _watch(device)
+
+
 def setup_described_entities[DescriptionT: OasisEntityDescription](
     entry: OasisDeviceConfigEntry,
     async_add_entities: AddEntitiesCallback,

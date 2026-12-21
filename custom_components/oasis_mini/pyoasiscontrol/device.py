@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable, Iterable
+from dataclasses import dataclass
 from datetime import datetime
 import logging
 from typing import TYPE_CHECKING, Any, Final
@@ -46,6 +47,11 @@ _STATE_FIELDS = (
     "color",
     "download_progress",
     "error",
+    "has_dual_led",
+    "led2_brightness",
+    "led2_color",
+    "led2_effect",
+    "led2_speed",
     "led_effect",
     "led_speed",
     "mac_address",
@@ -57,6 +63,19 @@ _STATE_FIELDS = (
     "software_version",
     "status_code",
 )
+
+
+@dataclass(frozen=True, kw_only=True)
+class OasisLed:
+    """State of one LED strip."""
+
+    effect: str
+    color_id: str
+    color: str | None
+    speed: int
+    brightness: int
+    # Last non-zero brightness, to turn the strip back on with
+    brightness_on: int
 
 
 class OasisDevice:
@@ -76,6 +95,7 @@ class OasisDevice:
         name: str | None = None,
         ssid: str | None = None,
         ip_address: str | None = None,
+        has_dual_led: bool = False,
         cloud: OasisCloudClient | None = None,
         client: OasisClientProtocol | None = None,
     ) -> None:
@@ -88,6 +108,7 @@ class OasisDevice:
             name (str | None): Human-readable device name; if omitted, defaults to "<model> <serial_number>".
             ssid (str | None): Last-known Wi-Fi SSID for the device.
             ip_address (str | None): Last-known IP address for the device.
+            has_dual_led (bool): Whether the device has a second (bottom) LED strip, if already known (e.g. from its cloud model). Also set once the device reports that strip's state.
             cloud (OasisCloudClient | None): Optional cloud client used to fetch track metadata and remote data.
             client (OasisClientProtocol | None): Optional transport client used to send commands to the device.
 
@@ -121,6 +142,14 @@ class OasisDevice:
         self.led_color_id: str = "0"
         self.led_effect: str = "0"
         self.led_speed: int = 0
+        # Second (bottom) LED strip
+        self.has_dual_led: bool = has_dual_led
+        self._led2_brightness: int = 0
+        self.led2_brightness_on: int = BRIGHTNESS_DEFAULT
+        self.led2_color: str | None = None
+        self.led2_color_id: str = "0"
+        self.led2_effect: str = "0"
+        self.led2_speed: int = 0
         self.mac_address: str | None = None
         self.playlist: list[int] = []
         self.playlist_index: int = 0
@@ -172,6 +201,48 @@ class OasisDevice:
         self._brightness = value
         if value:
             self.brightness_on = value
+
+    @property
+    def led2_brightness(self) -> int:
+        """Bottom LED strip brightness, 0 while the device is sleeping."""
+        return 0 if self.is_sleeping else self._led2_brightness
+
+    @led2_brightness.setter
+    def led2_brightness(self, value: int) -> None:
+        """Set the bottom LED strip brightness, remembering it if non-zero."""
+        self._led2_brightness = value
+        if value:
+            self.led2_brightness_on = value
+
+    def led(self, zone: int = 1) -> OasisLed:
+        """
+        Return the state of an LED strip.
+
+        Parameters:
+            zone (int): 1 for the main (top) strip, 2 for the bottom strip of dual-LED models.
+
+        Raises:
+            ValueError: If `zone` isn't a valid LED zone.
+        """
+        if zone == 1:
+            return OasisLed(
+                effect=self.led_effect,
+                color_id=self.led_color_id,
+                color=self.color,
+                speed=self.led_speed,
+                brightness=self.brightness,
+                brightness_on=self.brightness_on,
+            )
+        if zone == 2:
+            return OasisLed(
+                effect=self.led2_effect,
+                color_id=self.led2_color_id,
+                color=self.led2_color,
+                speed=self.led2_speed,
+                brightness=self.led2_brightness,
+                brightness_on=self.led2_brightness_on,
+            )
+        raise ValueError(f"Invalid LED zone: {zone}")
 
     @property
     def is_initialized(self) -> bool:
@@ -257,7 +328,9 @@ class OasisDevice:
         unknown keys are logged and ignored. If `playlist` or `playlist_index` change, a track
         refresh is scheduled. If the current track changes without an accompanying `progress`
         value, progress is reset to 0 so the previous track's progress isn't applied to the new
-        track. If any attribute changed, registered update listeners are notified.
+        track. Any field of the bottom LED strip (`led2_*`) marks the device as having
+        one (`has_dual_led`). If any attribute changed, registered update listeners
+        are notified.
 
         When `source` is a transport other than the attached client, fields the attached
         client reports itself (its `status_fields`) are ignored, so a slower transport
@@ -269,6 +342,9 @@ class OasisDevice:
             and (owned := getattr(self._client, "status_fields", None))
         ):
             data = {k: v for k, v in data.items() if k not in owned}
+
+        if not self.has_dual_led and any(key.startswith("led2_") for key in data):
+            data = {**data, "has_dual_led": True}
 
         changed = False
         playlist_or_index_changed = False
@@ -309,6 +385,8 @@ class OasisDevice:
               `busy`, `download_progress`, `brightness_max`, `wifi_connected`, `repeat_playlist`,
               `autoplay`, `auto_clean`
             - `software_version` (str) is included if an additional trailing field is present.
+            - `led2_effect`, `led2_color_id`, `led2_speed`, `led2_brightness` and `led2_color`
+              are included if the status reports the bottom LED strip (dual-LED models).
             Returns `None` if the input is empty or parsing fails.
         """
         if not raw_status:
@@ -354,6 +432,12 @@ class OasisDevice:
             # Optional trailing field(s)
             if n > 18:
                 status["software_version"] = values[18]
+            if n > 23 and values[19]:
+                status["led2_effect"] = values[19]
+                status["led2_color_id"] = values[20]
+                status["led2_speed"] = _parse_int(values[21])
+                status["led2_brightness"] = _parse_int(values[22])
+                status["led2_color"] = values[23] if "#" in values[23] else None
 
         except Exception:
             _LOGGER.exception(
@@ -605,28 +689,31 @@ class OasisDevice:
         color: str | None = None,
         led_speed: int | None = None,
         brightness: int | None = None,
+        zone: int = 1,
     ) -> None:
         """
-        Set the device LED effect, color, speed, and brightness.
+        Set the LED effect, color, speed, and brightness of an LED strip.
 
         Parameters:
-            led_effect (str | None): LED effect code; if None, the device's current effect is used. Codes not in the bundled effect list are allowed so effects from newer firmware can be used.
-            color (str | None): Hex color string (e.g. "#rrggbb"); if None, the device's current color is used or `#ffffff` if unset.
-            led_speed (int | None): LED animation speed; if None, the device's current speed is used. Must be within the allowed LED speed range.
-            brightness (int | None): Brightness level; if None, the device's current brightness is used. Must be between 0 and the device's `brightness_max`.
+            led_effect (str | None): LED effect code; if None, the strip's current effect is used. Codes not in the bundled effect list are allowed so effects from newer firmware can be used.
+            color (str | None): Hex color string (e.g. "#rrggbb"); if None, the strip's current color is used or `#ffffff` if unset.
+            led_speed (int | None): LED animation speed; if None, the strip's current speed is used. Must be within the allowed LED speed range.
+            brightness (int | None): Brightness level; if None, the strip's current brightness is used. Must be between 0 and the device's `brightness_max`.
+            zone (int): 1 for the main (top) strip, 2 for the bottom strip of dual-LED models.
 
         Raises:
-            ValueError: If `led_effect` is not a numeric code, or `led_speed` or `brightness` are outside their valid ranges.
+            ValueError: If `zone` isn't a valid LED zone, `led_effect` is not a numeric code, or `led_speed` or `brightness` are outside their valid ranges.
             RuntimeError: If no transport client is attached to the device.
         """
+        current = self.led(zone)
         if led_effect is None:
-            led_effect = self.led_effect
+            led_effect = current.effect
         if color is None:
-            color = self.color or "#ffffff"
+            color = current.color or "#ffffff"
         if led_speed is None:
-            led_speed = self.led_speed
+            led_speed = current.speed
         if brightness is None:
-            brightness = self.brightness
+            brightness = current.brightness
 
         if not led_effect.isdigit():
             raise ValueError("Invalid led effect specified")
@@ -637,7 +724,7 @@ class OasisDevice:
 
         client = self._require_client()
         await client.async_send_led_command(
-            self, led_effect, color, led_speed, brightness
+            self, led_effect, color, led_speed, brightness, zone=zone
         )
 
     async def async_sleep(self) -> None:

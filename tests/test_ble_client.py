@@ -698,3 +698,44 @@ async def test_enable_http_mode_ignores_earlier_report(
     responses["WIFISTATUS"] = lambda _: [{"command": "WIFISTATUS", "status": "1"}]
 
     assert await client.async_enable_http_mode() is None
+
+
+def test_bottom_led_status(client: OasisBleClient, device: OasisDevice) -> None:
+    """GETSTATUS reports the bottom LED strip of dual-LED models."""
+    _notify(
+        client,
+        {
+            "command": "GETSTATUS",
+            "lb": "150",
+            "le2": "3",
+            "lc2": "2",
+            "ls2": "-10",
+            "lb2": "80",
+            "lp2": "#ff0000",
+        },
+    )
+
+    assert device.has_dual_led
+    assert device.brightness == 150
+    assert device.led2_effect == "3"
+    assert device.led2_color_id == "2"
+    assert device.led2_speed == -10
+    assert device.led2_brightness == 80
+    assert device.led2_color == "#ff0000"
+    assert "led2_brightness" in client.status_fields
+
+
+@pytest.mark.parametrize(("zone", "command"), [(1, "WRILED"), (2, "WRILED2")])
+async def test_led_command(
+    client: OasisBleClient,
+    device: OasisDevice,
+    responses: dict[str, Responder],
+    zone: int,
+    command: str,
+) -> None:
+    """Each LED strip is set with its own command."""
+    responses[command] = lambda _: [{"command": command, "status": "1"}]
+
+    await client.async_send_led_command(device, "3", "#ff0000", 10, 0, zone=zone)
+
+    assert _written(client) == [{"command": command, "param": "3;0;#ff0000;10;0"}]

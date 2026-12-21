@@ -7,6 +7,7 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 
 from custom_components.oasis_mini.pyoasiscontrol import OasisDevice
+from custom_components.oasis_mini.pyoasiscontrol.device import OasisLed
 
 
 @pytest.fixture
@@ -104,3 +105,67 @@ async def test_oversized_playlist_rejected_before_stopping() -> None:
         await device.async_set_playlist(list(range(1, 42)))
 
     client.async_send_stop_command.assert_not_awaited()
+
+
+def test_parse_status_string_dual_led() -> None:
+    """A FULLSTATUS string from a dual-LED model reports its bottom strip."""
+    device = OasisDevice(model="Oasis Mini", serial_number="OM1")
+    raw = (
+        "4;0;200;101,102,103;1;1234;0;1;99;150;#FFFFFF;0;0;200;1;1;0;0;4.00;"
+        "3;2;-10;80;#ff0000"
+    )
+
+    device.update_from_status_string(raw)
+
+    assert device.has_dual_led
+    assert device.led(1).brightness == 150
+    assert device.led(2) == OasisLed(
+        effect="3",
+        color_id="2",
+        color="#ff0000",
+        speed=-10,
+        brightness=80,
+        brightness_on=80,
+    )
+
+
+def test_parse_status_string_without_bottom_led() -> None:
+    """Empty bottom strip fields don't make a device dual-LED."""
+    device = OasisDevice(model="Oasis Mini", serial_number="OM1")
+
+    device.update_from_status_string(
+        "4;0;200;101;0;0;0;1;99;150;#FFFFFF;0;0;200;1;1;0;0;4.00;;;;;"
+    )
+
+    assert not device.has_dual_led
+    assert device.led(2).brightness == 0
+
+
+def test_bottom_led_off_while_sleeping() -> None:
+    """Like the main strip, the bottom strip reads as off while sleeping."""
+    device = OasisDevice(model="Oasis Mini", serial_number="OM1")
+    device.update_from_status_dict({"led2_brightness": 80, "status_code": 6})
+
+    assert device.is_sleeping
+    assert device.led(2).brightness == 0
+    assert device.led(2).brightness_on == 80
+
+
+async def test_set_bottom_led() -> None:
+    """Setting the bottom strip uses that strip's current state as defaults."""
+    device = OasisDevice(model="Oasis Mini", serial_number="OM1")
+    client = MagicMock()
+    client.async_send_led_command = AsyncMock()
+    device.attach_client(client)
+    device.update_from_status_dict(
+        {"led_effect": "0", "led2_effect": "3", "led2_speed": 5, "led2_color": None}
+    )
+
+    await device.async_set_led(brightness=40, zone=2)
+
+    client.async_send_led_command.assert_awaited_once_with(
+        device, "3", "#ffffff", 5, 40, zone=2
+    )
+
+    with pytest.raises(ValueError, match="zone"):
+        await device.async_set_led(brightness=40, zone=3)

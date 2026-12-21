@@ -9,6 +9,7 @@ from typing import Any, Final
 from aiohttp import ClientSession, ClientTimeout
 
 from ..device import OasisDevice
+from ..utils import _led_command
 from .transport import OasisClientProtocol
 
 _LOGGER = logging.getLogger(__name__)
@@ -219,6 +220,8 @@ class OasisHttpClient(OasisClientProtocol):
         color: str,
         led_speed: int,
         brightness: int,
+        *,
+        zone: int = 1,
     ) -> None:
         """
         Send an LED control command to the device.
@@ -229,9 +232,10 @@ class OasisHttpClient(OasisClientProtocol):
             color (str): Color value recognized by the device (e.g., hex code or device color name).
             led_speed (int): Animation speed value; larger values increase animation speed.
             brightness (int): Brightness level for the LEDs.
+            zone (int): 1 for the main (top) strip, 2 for the bottom strip of dual-LED models.
         """
         payload = f"{led_effect};0;{color};{led_speed};{brightness}"
-        await self._async_command(params={"WRILED": payload})
+        await self._async_command(params={_led_command(zone): payload})
 
     async def async_send_sleep_command(self, device: OasisDevice) -> None:
         """

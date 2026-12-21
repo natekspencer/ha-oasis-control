@@ -113,6 +113,8 @@ Many LED effects set their own colors, such as Rainbow, Flickering Candles and F
 
 The effect list comes from the Oasis cloud, which is checked once a day, so new effects appear without updating the integration. A copy is bundled for when the cloud can't be reached. If the table reports an effect that isn't in the list yet, the light shows it as "Effect" followed by its number, such as `Effect 48`, until the list updates. Effects can be renamed in the cloud, so check your automations if one stops selecting the right effect.
 
+Tables with two LED strips get a **Bottom LED** light and **Bottom LED speed** alongside the main strip's, which are then named **Top LED** and **Top LED speed**. Each strip has its own effect, color, speed and brightness. The bottom strip's entities are added as soon as the table is known to have one, from its model in the Oasis cloud or once it reports that strip's state.
+
 ## 🎬 Actions
 
 The media player entity supports various actions, including managing the playlist queue. You can specify a track by its ID or name. If using a track name, it must match an entry in the [tracks list](custom_components/oasis_mini/pyoasiscontrol/tracks.json). To specify multiple tracks, separate them with commas. An example is below:

@@ -32,6 +32,11 @@ def _bit_to_bool(val: str) -> bool:
     return val == "1"
 
 
+def _led_command(zone: int) -> str:
+    """Return the command that sets an LED strip: WRILED, or WRILED2 for the bottom strip."""
+    return "WRILED2" if zone == 2 else "WRILED"
+
+
 def _parse_int(val: Any | None) -> int:
     """
     Parse a string into an integer, falling back to 0 when conversion fails.

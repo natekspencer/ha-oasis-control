@@ -17,7 +17,7 @@ from bleak_retry_connector import BleakClientWithServiceCache, establish_connect
 
 from ..device import OasisDevice
 from ..exceptions import CommandRejectedError
-from ..utils import _bit_to_bool, _parse_int, now
+from ..utils import _bit_to_bool, _led_command, _parse_int, now
 from .transport import OasisClientProtocol
 
 _LOGGER = logging.getLogger(__name__)
@@ -60,6 +60,12 @@ _GETSTATUS_FIELDS: Final[dict[str, tuple[str, Callable[[Any], Any]]]] = {
     "wa": ("autoplay", _parse_int),
     "ac": ("auto_clean", _bit_to_bool),
     "bz": ("busy", _bit_to_bool),
+    # Bottom LED strip of dual-LED models
+    "le2": ("led2_effect", str),
+    "lc2": ("led2_color_id", str),
+    "ls2": ("led2_speed", _parse_int),
+    "lb2": ("led2_brightness", _parse_int),
+    "lp2": ("led2_color", _parse_color),
 }
 
 # Device fields reported by every firmware (identity and Wi-Fi state)
@@ -667,12 +673,14 @@ class OasisBleClient(OasisClientProtocol):
         color: str,
         led_speed: int,
         brightness: int,
+        *,
+        zone: int = 1,
     ) -> None:
-        """Set LED effect, color, speed and brightness."""
+        """Set the LED effect, color, speed and brightness of an LED strip."""
         if brightness:
             await self._async_wake(device)
         param = f"{led_effect};0;{color};{led_speed};{brightness}"
-        await self._async_command("WRILED", param=param)
+        await self._async_command(_led_command(zone), param=param)
 
     async def async_send_sleep_command(self, device: OasisDevice) -> None:
         """Put the device to sleep."""
