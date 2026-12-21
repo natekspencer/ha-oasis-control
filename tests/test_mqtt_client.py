@@ -366,6 +366,43 @@ async def test_message_after_ble_lost_access_notifies(
     listener.assert_called_once()
 
 
+async def test_bottom_led_status(
+    mqtt_client: OasisMqttClient, device: OasisDevice
+) -> None:
+    """The bottom LED strip of dual-LED models is read from its own topics."""
+    for status_name, payload in (
+        ("LED_EFFECT2", "3"),
+        ("LED_EFFECT_COLOR2", "2"),
+        ("LED_SPEED2", "-10"),
+        ("LED_BRIGHTNESS2", "80"),
+        ("LED_EFFECT_PARAM2", "#ff0000"),
+    ):
+        # Subscribed by name, since the broker rejects a wildcard
+        assert status_name in STATUS_TOPICS
+        await mqtt_client._handle_status_message(_message(status_name, payload))
+
+    assert device.has_dual_led
+    assert device.led2_effect == "3"
+    assert device.led2_color_id == "2"
+    assert device.led2_speed == -10
+    assert device.led2_brightness == 80
+    assert device.led2_color == "#ff0000"
+    # The main strip is unaffected
+    assert device.brightness == 0
+
+
+@pytest.mark.parametrize(("zone", "command"), [(1, "WRILED"), (2, "WRILED2")])
+async def test_led_command(
+    mqtt_client: OasisMqttClient, device: OasisDevice, zone: int, command: str
+) -> None:
+    """Each LED strip is set with its own command."""
+    await mqtt_client.async_send_led_command(device, "3", "#ff0000", 10, 0, zone=zone)
+
+    mqtt_client._client.publish.assert_awaited_once_with(
+        f"{SERIAL}/COMMAND/CTL", f"{command}=3;0;#ff0000;10;0".encode(), qos=1
+    )
+
+
 async def test_retained_message_not_live(
     mqtt_client: OasisMqttClient, device: OasisDevice
 ) -> None:

@@ -57,9 +57,11 @@ class OasisClientProtocol(Protocol):
         color: str,
         led_speed: int,
         brightness: int,
+        *,
+        zone: int = 1,
     ) -> None:
         """
-        Configure the device's LED effect, color, speed, and brightness.
+        Configure the LED effect, color, speed, and brightness of one of the device's LED strips.
 
         Parameters:
             device (OasisDevice): Target Oasis device to receive the LED command.
@@ -67,6 +69,7 @@ class OasisClientProtocol(Protocol):
             color (str): Color for the LED effect (format depends on implementation, e.g., hex code or color name).
             led_speed (int): Effect speed; larger values increase the animation speed.
             brightness (int): Brightness level as a percentage from 0 to 100.
+            zone (int): 1 for the main (top) strip, 2 for the bottom strip of dual-LED models.
         """
 
     async def async_send_sleep_command(self, device: OasisDevice) -> None:

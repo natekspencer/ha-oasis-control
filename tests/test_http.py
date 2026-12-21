@@ -927,3 +927,14 @@ async def test_applied_dhcp_address_survives_restart(
 
     coordinator = init_integration.runtime_data
     assert coordinator.http_clients[SERIAL_NUMBER].host == NEW_HOST
+
+
+@pytest.mark.parametrize(("zone", "command"), [(1, "WRILED"), (2, "WRILED2")])
+async def test_led_command(zone: int, command: str) -> None:
+    """Each LED strip is set with its own command."""
+    client = OasisHttpClient("10.0.0.5")
+    client._async_get = AsyncMock(return_value="OK")
+
+    await client.async_send_led_command(MagicMock(), "3", "#ff0000", 10, 80, zone=zone)
+
+    client._async_get.assert_awaited_once_with(params={command: "3;0;#ff0000;10;80"})

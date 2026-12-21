@@ -301,14 +301,22 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
                     if not (serial := raw.get("serial_number")):
                         continue
 
+                    model = raw.get("model") or {}
                     if device := existing_by_serial.get(serial):
                         if name := raw.get("name"):
                             device.name = name
+                        # Also learned from the device's status, so never cleared
+                        if model.get("has_dual_led") and not device.has_dual_led:
+                            device.has_dual_led = True
+                            # A refresh with otherwise unchanged devices doesn't
+                            # notify, so the bottom strip's entities are added now
+                            self.async_update_listeners()
                     else:
                         device = OasisDevice(
-                            model=(raw.get("model") or {}).get("name"),
+                            model=model.get("name"),
                             serial_number=serial,
                             name=raw.get("name"),
+                            has_dual_led=bool(model.get("has_dual_led")),
                             cloud=self.cloud_client,
                         )
                         # Known before it's reached, so HTTP can check it's talking
@@ -606,7 +614,10 @@ class OasisDeviceCoordinator(DataUpdateCoordinator[list[OasisDevice]]):
             {
                 "serial_number": raw["serial_number"],
                 "name": raw.get("name"),
-                "model": {"name": (raw.get("model") or {}).get("name")},
+                "model": {
+                    "name": (raw.get("model") or {}).get("name"),
+                    "has_dual_led": bool((raw.get("model") or {}).get("has_dual_led")),
+                },
                 "ip": raw.get("ip"),
             }
             for raw in raw_devices

@@ -14,7 +14,7 @@ import aiomqtt
 
 from ..device import OasisDevice
 from ..exceptions import UnauthenticatedError
-from ..utils import _bit_to_bool, _parse_int
+from ..utils import _bit_to_bool, _led_command, _parse_int
 from .transport import OasisClientProtocol
 
 _LOGGER = logging.getLogger(__name__)
@@ -40,11 +40,16 @@ STATUS_TOPICS: Final = (
     "FULLSTATUS",
     "JOBLIST",
     "LED_BRIGHTNESS",
+    "LED_BRIGHTNESS2",
     "LED_EFFECT",
+    "LED_EFFECT2",
     "LED_EFFECT_COLOR",
+    "LED_EFFECT_COLOR2",
     "LED_EFFECT_PARAM",
+    "LED_EFFECT_PARAM2",
     "LED_MAX",
     "LED_SPEED",
+    "LED_SPEED2",
     "MAC_ADDRESS",
     "OASIS_ERROR",
     "OASIS_SPEED",
@@ -547,6 +552,8 @@ class OasisMqttClient(OasisClientProtocol):
         color: str,
         led_speed: int,
         brightness: int,
+        *,
+        zone: int = 1,
     ) -> None:
         """
         Send an LED configuration command to the device.
@@ -559,8 +566,11 @@ class OasisMqttClient(OasisClientProtocol):
             color (str): Color value for the LED effect (format expected by device).
             led_speed (int): Speed/tempo for the LED effect.
             brightness (int): Brightness level to set; also used to determine wake behavior.
+            zone (int): 1 for the main (top) strip, 2 for the bottom strip of dual-LED models.
         """
-        payload = f"WRILED={led_effect};0;{color};{led_speed};{brightness}"
+        payload = (
+            f"{_led_command(zone)}={led_effect};0;{color};{led_speed};{brightness}"
+        )
         await self._publish_command(device, payload, bool(brightness))
 
     async def async_send_sleep_command(self, device: OasisDevice) -> None:
@@ -987,6 +997,16 @@ class OasisMqttClient(OasisClientProtocol):
                 data["brightness_max"] = int(payload)
             elif status_name == "LED_EFFECT_PARAM":
                 data["color"] = payload if payload.startswith("#") else None
+            elif status_name == "LED_EFFECT2":
+                data["led2_effect"] = payload
+            elif status_name == "LED_EFFECT_COLOR2":
+                data["led2_color_id"] = payload
+            elif status_name == "LED_SPEED2":
+                data["led2_speed"] = int(payload)
+            elif status_name == "LED_BRIGHTNESS2":
+                data["led2_brightness"] = int(payload)
+            elif status_name == "LED_EFFECT_PARAM2":
+                data["led2_color"] = payload if payload.startswith("#") else None
             elif status_name == "SYSTEM_BUSY":
                 data["busy"] = payload in ("1", "true", "True")
             elif status_name == "DOWNLOAD_PROGRESS":

@@ -76,6 +76,12 @@
     "light": {
       "led": {
         "name": "LED"
+      },
+      "led_top": {
+        "name": "Övre LED"
+      },
+      "led_bottom": {
+        "name": "Nedre LED"
       }
     },
     "number": {
@@ -84,6 +90,12 @@
       },
       "led_speed": {
         "name": "LED-hastighet"
+      },
+      "top_led_speed": {
+        "name": "Övre LED-hastighet"
+      },
+      "bottom_led_speed": {
+        "name": "Nedre LED-hastighet"
       }
     },
     "select": {
