@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING, Any, Final
 
 from .const import (
     ERROR_CODE_MAP,
-    LED_EFFECTS,
     STATUS_CODE_MAP,
     STATUS_ERROR,
     STATUS_PLAYING,
@@ -611,13 +610,13 @@ class OasisDevice:
         Set the device LED effect, color, speed, and brightness.
 
         Parameters:
-            led_effect (str | None): LED effect name; if None, the device's current effect is used. Must be one of the supported LED effects.
+            led_effect (str | None): LED effect code; if None, the device's current effect is used. Codes not in the bundled effect list are allowed so effects from newer firmware can be used.
             color (str | None): Hex color string (e.g. "#rrggbb"); if None, the device's current color is used or `#ffffff` if unset.
             led_speed (int | None): LED animation speed; if None, the device's current speed is used. Must be within the allowed LED speed range.
             brightness (int | None): Brightness level; if None, the device's current brightness is used. Must be between 0 and the device's `brightness_max`.
 
         Raises:
-            ValueError: If `led_effect` is not supported, or `led_speed` or `brightness` are outside their valid ranges.
+            ValueError: If `led_effect` is not a numeric code, or `led_speed` or `brightness` are outside their valid ranges.
             RuntimeError: If no transport client is attached to the device.
         """
         if led_effect is None:
@@ -629,7 +628,7 @@ class OasisDevice:
         if brightness is None:
             brightness = self.brightness
 
-        if led_effect not in LED_EFFECTS:
+        if not led_effect.isdigit():
             raise ValueError("Invalid led effect specified")
         if not LED_SPEED_MIN <= led_speed <= LED_SPEED_MAX:
             raise ValueError("Invalid led speed specified")

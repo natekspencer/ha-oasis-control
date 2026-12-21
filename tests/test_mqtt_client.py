@@ -364,3 +364,69 @@ async def test_message_after_ble_lost_access_notifies(
     )
     await mqtt_client._handle_status_message(_message("OASIS_STATUS", "4"))
     listener.assert_called_once()
+
+
+async def test_retained_message_not_live(
+    mqtt_client: OasisMqttClient, device: OasisDevice
+) -> None:
+    """A message the broker replays on subscribing doesn't show the device is live."""
+    retained = _message("OASIS_STATUS", "4")
+    retained.retain = True
+    await mqtt_client._handle_status_message(retained)
+    assert mqtt_client.last_seen(device) is not None
+    assert mqtt_client.last_live_seen(device) is None
+
+    await mqtt_client._handle_status_message(_message("OASIS_STATUS", "4"))
+    assert mqtt_client.last_live_seen(device) is not None
+
+
+async def test_live_message_after_retained_notifies(
+    mqtt_client: OasisMqttClient, device: OasisDevice
+) -> None:
+    """A live message right after a retained one shows the device is connected."""
+    retained = _message("OASIS_STATUS", "4")
+    retained.retain = True
+    await mqtt_client._handle_status_message(retained)
+
+    listener = MagicMock()
+    mqtt_client.add_connection_listener(listener)
+    await mqtt_client._handle_status_message(_message("OASIS_STATUS", "4"))
+    listener.assert_called_once()
+
+
+async def test_live_message_after_ble_report_notifies(
+    mqtt_client: OasisMqttClient, device: OasisDevice
+) -> None:
+    """The first live message since a Bluetooth report is passed on.
+
+    Even if a retained message was replayed in between, e.g. on resubscribing.
+    """
+    await mqtt_client._handle_status_message(_message("OASIS_STATUS", "4"))
+    device.update_from_status_dict({"remote_access_updated": datetime.now(UTC)})
+    retained = _message("OASIS_STATUS", "4")
+    retained.retain = True
+    await mqtt_client._handle_status_message(retained)
+
+    listener = MagicMock()
+    mqtt_client.add_connection_listener(listener)
+    await mqtt_client._handle_status_message(_message("OASIS_STATUS", "4"))
+    listener.assert_called_once()
+
+    # Not every message after it
+    await mqtt_client._handle_status_message(_message("OASIS_STATUS", "4"))
+    listener.assert_called_once()
+
+
+async def test_live_seen_recorded_before_status_update(
+    mqtt_client: OasisMqttClient, device: OasisDevice
+) -> None:
+    """Listeners of a status update see the message as live evidence."""
+    seen_by_listener = []
+    device.add_update_listener(
+        lambda: seen_by_listener.append(mqtt_client.last_live_seen(device))
+    )
+
+    await mqtt_client._handle_status_message(_message("LED_BRIGHTNESS", "42"))
+
+    assert seen_by_listener
+    assert seen_by_listener[-1] is not None

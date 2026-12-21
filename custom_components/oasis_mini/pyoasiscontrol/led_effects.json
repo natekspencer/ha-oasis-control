@@ -1,0 +1,472 @@
+{
+  "23": {
+    "id": 24,
+    "created_at": "2025-07-08T17:53:16.000000Z",
+    "updated_at": "2026-12-03T18:07:38.000000Z",
+    "name": "Aurora Flow",
+    "code": "23",
+    "icon": "Ww6ayZmm7vhgWJQKn8ppTWW9OLHMfpPCbcVo5Oxp.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "5": {
+    "id": 9,
+    "created_at": "2023-12-24T22:48:25.000000Z",
+    "updated_at": "2026-12-03T17:58:13.000000Z",
+    "name": "BPM",
+    "code": "5",
+    "icon": "hZmhSMlkb6nUPZejp1NfBKvA3rLFYkLI7iOAalyI.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "20": {
+    "id": 21,
+    "created_at": "2025-07-08T17:52:46.000000Z",
+    "updated_at": "2026-12-03T18:02:23.000000Z",
+    "name": "Breathing Exercise 4-7-8",
+    "code": "20",
+    "icon": "k6S4JQoPCf5H26VU1DeYfGIo4Amyo23qsqHmvokc.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "28": {
+    "id": 29,
+    "created_at": "2025-07-08T17:55:01.000000Z",
+    "updated_at": "2026-12-03T18:10:50.000000Z",
+    "name": "Center Explosion",
+    "code": "28",
+    "icon": "IOIRCfSTqUUv4TsgN5yFxhqMqGv74cGDbDvZrQoi.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "13": {
+    "id": 17,
+    "created_at": "2024-06-03T16:17:11.000000Z",
+    "updated_at": "2026-12-03T18:01:08.000000Z",
+    "name": "Chasing Comet",
+    "code": "13",
+    "icon": "YNS0SVsrrl4lXnokOg2SfPPLSUkUEPNr74M8X0Uu.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "41": {
+    "id": 42,
+    "created_at": "2025-07-08T17:58:28.000000Z",
+    "updated_at": "2026-12-03T19:07:32.000000Z",
+    "name": "Color Comets",
+    "code": "41",
+    "icon": "ouODuTAB5ilBGdTAKteSAtHbqvOsq84TSoicsZ3U.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "46": {
+    "id": 53,
+    "created_at": "2026-09-03T18:32:44.000000Z",
+    "updated_at": "2026-12-03T18:12:51.000000Z",
+    "name": "Color Duel",
+    "code": "46",
+    "icon": "zG1Y3GisnBppYsT3M8iPE4l7bB2s9sBJMgQUvicl.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "25": {
+    "id": 26,
+    "created_at": "2025-07-08T17:53:42.000000Z",
+    "updated_at": "2026-12-03T18:08:47.000000Z",
+    "name": "Color Snake",
+    "code": "25",
+    "icon": "iPIOf5VqrbhucNeMxiu2shDWfVqLSwk3dOHYs3Dq.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "31": {
+    "id": 32,
+    "created_at": "2025-07-08T17:55:54.000000Z",
+    "updated_at": "2026-12-03T18:12:15.000000Z",
+    "name": "Color Waves",
+    "code": "31",
+    "icon": "yNlVlAmLBSgSZDgxaGTgDeBlIzE0mzophrdlUOEG.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "8": {
+    "id": 12,
+    "created_at": "2023-12-24T22:49:11.000000Z",
+    "updated_at": "2026-12-03T17:59:32.000000Z",
+    "name": "Color Wipe",
+    "code": "8",
+    "icon": "k1mnjuCftgQ4iymqcOs2HNRMqzSNzBxkcdQkOcBY.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "24": {
+    "id": 25,
+    "created_at": "2025-07-08T17:53:30.000000Z",
+    "updated_at": "2026-12-03T18:08:04.000000Z",
+    "name": "Colorful Drops",
+    "code": "24",
+    "icon": "XYYKEprSu4vWUozI19JSdhv0ilFl29OUHYYBf3oe.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "10": {
+    "id": 14,
+    "created_at": "2023-12-24T23:22:41.000000Z",
+    "updated_at": "2026-12-03T17:59:56.000000Z",
+    "name": "Comet",
+    "code": "10",
+    "icon": "f6ZJK5xBUwzNhU5JGNkzNYSQT0r51V4I0wyZ9GUW.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "30": {
+    "id": 31,
+    "created_at": "2025-07-08T17:55:23.000000Z",
+    "updated_at": "2026-12-03T18:11:48.000000Z",
+    "name": "Comet Race",
+    "code": "30",
+    "icon": "Dt5ngg8ZDt6x1lZSszbFO4TGi2Ree9rjVPOg1kmH.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "3": {
+    "id": 7,
+    "created_at": "2023-12-24T22:48:03.000000Z",
+    "updated_at": "2026-12-03T17:57:53.000000Z",
+    "name": "Confetti",
+    "code": "3",
+    "icon": "KX840BCvvlvMS407NAUXZoAQaNvZTqGr5vxu2DRH.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "15": {
+    "id": 43,
+    "created_at": "2025-07-08T17:59:12.000000Z",
+    "updated_at": "2026-12-03T19:06:15.000000Z",
+    "name": "Cumulative Fill",
+    "code": "15",
+    "icon": "g4Hsk7oIypxkjgxDXV0WYEI3UpGQdSBjlIrsEleK.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "21": {
+    "id": 22,
+    "created_at": "2025-07-08T17:52:54.000000Z",
+    "updated_at": "2026-12-03T18:02:45.000000Z",
+    "name": "Cylon Scanner",
+    "code": "21",
+    "icon": "h0dUPMi9A7dCQvm3FH8wi8GXjlyOkDRrigE0Hi8T.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "27": {
+    "id": 28,
+    "created_at": "2025-07-08T17:54:32.000000Z",
+    "updated_at": "2026-12-03T18:10:24.000000Z",
+    "name": "Digital Rain",
+    "code": "27",
+    "icon": "eZAixiKP9xaiIE0u5wd54MoKWpdsbQDO2nsbd7X6.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "33": {
+    "id": 34,
+    "created_at": "2025-07-08T17:56:20.000000Z",
+    "updated_at": "2026-12-03T19:04:23.000000Z",
+    "name": "Firefly Flicker",
+    "code": "33",
+    "icon": "ri4GaCr0R1FKpG6MUZ9Y7ttFSRzpiPHUhYM1hZI4.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "14": {
+    "id": 49,
+    "created_at": "2026-09-03T18:32:16.000000Z",
+    "updated_at": "2026-12-03T18:58:28.000000Z",
+    "name": "Fireworks",
+    "code": "14",
+    "icon": "QVH3tirpADZsQxL7s449BAA5e18T5YxffaYjCYzb.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "26": {
+    "id": 27,
+    "created_at": "2025-07-08T17:54:18.000000Z",
+    "updated_at": "2026-12-03T18:09:46.000000Z",
+    "name": "Flickering Candles",
+    "code": "26",
+    "icon": "4vjZeRWaAHkBkTudnylC24LfR7z7Taxota7RLilz.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "36": {
+    "id": 37,
+    "created_at": "2025-07-08T17:56:50.000000Z",
+    "updated_at": "2026-12-03T18:59:46.000000Z",
+    "name": "Forest Rain",
+    "code": "36",
+    "icon": "JbZrp73dTc58OHrQT0qny9xdyOGbFSmnEk07WnZd.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "2": {
+    "id": 6,
+    "created_at": "2023-12-24T22:47:50.000000Z",
+    "updated_at": "2026-12-03T17:57:38.000000Z",
+    "name": "Glitter",
+    "code": "2",
+    "icon": "I2g0oBI0Uh0vuI5TtSzNCcb9fVHhzQrch4FRwa3V.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "44": {
+    "id": 51,
+    "created_at": "2026-09-03T18:32:29.000000Z",
+    "updated_at": "2026-12-03T18:13:50.000000Z",
+    "name": "Heartbeat",
+    "code": "44",
+    "icon": "mNH0VCUbwd0cwLyRIgkW1WNV6bgPUPlDqeo2P4qx.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "11": {
+    "id": 47,
+    "created_at": "2026-09-03T18:31:57.000000Z",
+    "updated_at": "2026-12-03T18:58:52.000000Z",
+    "name": "Hourglass",
+    "code": "11",
+    "icon": "n9fQrDPwJ2KHrztTgFDbUTmDyuYAf39UZVcDqPUZ.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "35": {
+    "id": 36,
+    "created_at": "2025-07-08T17:56:41.000000Z",
+    "updated_at": "2026-12-03T18:57:26.000000Z",
+    "name": "Jelly Bean",
+    "code": "35",
+    "icon": "v70DZmuoTZ1vf543TpuHtesqpn34LtiI4LiURwDW.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "6": {
+    "id": 10,
+    "created_at": "2023-12-24T22:48:40.000000Z",
+    "updated_at": "2026-12-03T17:58:56.000000Z",
+    "name": "Juggle",
+    "code": "6",
+    "icon": "gQkL0xrbGGBgEjFfhTS3Ucz8bRPPMgiBkl4tv3ii.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "12": {
+    "id": 48,
+    "created_at": "2026-09-03T18:32:07.000000Z",
+    "updated_at": "2026-12-03T18:57:45.000000Z",
+    "name": "Lava Lamp",
+    "code": "12",
+    "icon": "1WozM0Atucsh03G61Vqrv6iyucn5csAZ7GHJ7tZz.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "32": {
+    "id": 33,
+    "created_at": "2025-07-08T17:56:06.000000Z",
+    "updated_at": "2026-12-03T19:03:44.000000Z",
+    "name": "Meteor Storm",
+    "code": "32",
+    "icon": "Hphjn19rKDeCiopsRRrs6FGiHiHBt8tsoCUvTQxR.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "37": {
+    "id": 38,
+    "created_at": "2025-07-08T17:57:18.000000Z",
+    "updated_at": "2026-12-03T19:07:04.000000Z",
+    "name": "Multi Comets",
+    "code": "37",
+    "icon": "2RYATL1zFSa4Hklug7V7bnX0iR4iPAsuP5GQO3We.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "16": {
+    "id": 44,
+    "created_at": "2025-07-08T18:00:19.000000Z",
+    "updated_at": "2026-12-03T19:04:44.000000Z",
+    "name": "Multi Comets A",
+    "code": "16",
+    "icon": "6PRpwlfn3vpKDz3WkMpL3cDKMw22GZgd6A0HvUZW.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "38": {
+    "id": 39,
+    "created_at": "2025-07-08T17:57:52.000000Z",
+    "updated_at": "2026-12-03T19:02:09.000000Z",
+    "name": "Multi Comets with Background",
+    "code": "38",
+    "icon": "SXURJuENCSCrNJWg96Az8tD4Xrgl6rykQsmYsxMl.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "22": {
+    "id": 23,
+    "created_at": "2025-07-08T17:53:04.000000Z",
+    "updated_at": "2026-12-03T18:07:21.000000Z",
+    "name": "Palette Mode",
+    "code": "22",
+    "icon": "nKstzvcV390VdDk8imxnlYAkVvpcLNhcyXgvbFHc.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "45": {
+    "id": 52,
+    "created_at": "2026-09-03T18:32:37.000000Z",
+    "updated_at": "2026-12-03T18:13:08.000000Z",
+    "name": "Pendulum",
+    "code": "45",
+    "icon": "T5QA4GuBwFyQtWz8oj8fU5tmwFgpwsjSQD07ofDM.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "1": {
+    "id": 4,
+    "created_at": "2023-10-19T13:18:31.000000Z",
+    "updated_at": "2026-12-03T17:57:26.000000Z",
+    "name": "Rainbow",
+    "code": "1",
+    "icon": "LhhLZpyBHfSWfWMPbJvoUZKNasA4PrfT5NFUvlSr.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "17": {
+    "id": 45,
+    "created_at": "2025-07-08T18:00:28.000000Z",
+    "updated_at": "2026-12-03T19:03:59.000000Z",
+    "name": "Rainbow Chaser",
+    "code": "17",
+    "icon": "yWv9I4gtvJ35ZWFibAGD2fwxEVwhPFiucYDJxHfy.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "39": {
+    "id": 40,
+    "created_at": "2025-07-08T17:58:09.000000Z",
+    "updated_at": "2026-12-03T18:59:26.000000Z",
+    "name": "Rainbow Fill",
+    "code": "39",
+    "icon": "WtKQkmfp8ufMWWX96azD6GrstqrljxK67BPkE50t.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "29": {
+    "id": 30,
+    "created_at": "2025-07-08T17:55:11.000000Z",
+    "updated_at": "2026-12-03T18:11:12.000000Z",
+    "name": "Rainbow Plasma",
+    "code": "29",
+    "icon": "uGucYG8Me5s41vzIguft7yTmwKCmEt94X3GgxjVK.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "42": {
+    "id": 46,
+    "created_at": "2025-07-30T15:29:02.000000Z",
+    "updated_at": "2026-12-03T19:03:11.000000Z",
+    "name": "Rainbow Smooth",
+    "code": "42",
+    "icon": "B8p8XYPVugUde8AP4ccnX2IHdeIlXObjxAVGqu3b.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "34": {
+    "id": 35,
+    "created_at": "2025-07-08T17:56:31.000000Z",
+    "updated_at": "2026-12-03T19:05:30.000000Z",
+    "name": "Ripple",
+    "code": "34",
+    "icon": "cweJ5yJtHjla93CxJtq4q7if25Tzt9a3VqX3Cjs2.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "4": {
+    "id": 8,
+    "created_at": "2023-12-24T22:48:17.000000Z",
+    "updated_at": "2026-12-03T17:58:02.000000Z",
+    "name": "Sinelon",
+    "code": "4",
+    "icon": "gxVfbFhhBnpQAPGV6Q5OtSVUJhe2sAx4CAMlgdLv.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "9": {
+    "id": 13,
+    "created_at": "2023-12-24T22:49:32.000000Z",
+    "updated_at": "2026-12-03T18:06:40.000000Z",
+    "name": "Sparkle",
+    "code": "9",
+    "icon": "qALHYBVnHL0NrKJG0hIs2HqOJqRzL6hagnmL3W7G.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "47": {
+    "id": 54,
+    "created_at": "2026-09-03T18:32:52.000000Z",
+    "updated_at": "2026-12-03T18:09:05.000000Z",
+    "name": "Sunrise Progress",
+    "code": "47",
+    "icon": "q3q2GsCWlwwlmTEwRSzzp2lSUJji45UQVjw5MAVK.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "19": {
+    "id": 20,
+    "created_at": "2025-07-08T17:51:48.000000Z",
+    "updated_at": "2026-12-03T18:01:55.000000Z",
+    "name": "Tennis Game",
+    "code": "19",
+    "icon": "73qrVDAFxscUdSTeSDdv6EoKrHmxBul0dSZp2Nxo.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "7": {
+    "id": 11,
+    "created_at": "2023-12-24T22:48:59.000000Z",
+    "updated_at": "2026-12-03T17:59:07.000000Z",
+    "name": "Theater",
+    "code": "7",
+    "icon": "5ZtGtOxQT4zX7IYlx7W8GSeXGANYLO3PTPjhcE3p.svg",
+    "allows_custom_color": true,
+    "collors": []
+  },
+  "43": {
+    "id": 50,
+    "created_at": "2026-09-03T18:32:23.000000Z",
+    "updated_at": "2026-12-03T18:51:37.000000Z",
+    "name": "Thunderstorm",
+    "code": "43",
+    "icon": "IUfCLY8SD8bKfreRQcHDtng0CqQ8Y4RF551UIOqJ.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "18": {
+    "id": 19,
+    "created_at": "2025-07-08T17:51:39.000000Z",
+    "updated_at": "2026-12-03T18:01:26.000000Z",
+    "name": "Twinkle Lights",
+    "code": "18",
+    "icon": "s5LBvecuPZ3k7V3N22y5V153svhm2lnTE8oXmkOv.svg",
+    "allows_custom_color": false,
+    "collors": []
+  },
+  "40": {
+    "id": 41,
+    "created_at": "2025-07-08T17:58:20.000000Z",
+    "updated_at": "2026-12-03T19:00:56.000000Z",
+    "name": "White Red Comet",
+    "code": "40",
+    "icon": "v1AGImlkBQX84BAWk4DWBEHMADklzZjoWlwXYCUL.svg",
+    "allows_custom_color": false,
+    "collors": []
+  }
+}

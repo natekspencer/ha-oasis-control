@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import os
 from pathlib import Path
 import sys
 from typing import Any
@@ -19,7 +18,7 @@ from pyoasiscontrol import OasisCloudClient
 from pyoasiscontrol.const import TRACKS
 from pyoasiscontrol.exceptions import UnauthenticatedError
 
-ACCESS_TOKEN = os.getenv("GROUNDED_TOKEN")
+from update_helpers import ACCESS_TOKEN, UpdateError, annotate, run_update
 
 
 def get_author_name(data: dict) -> str:
@@ -45,16 +44,8 @@ def write_tracks(tracks: dict[int, dict[str, Any]]) -> None:
         json.dump(tracks, file, indent=2, ensure_ascii=False)
 
 
-class UpdateTracksError(Exception):
+class UpdateTracksError(UpdateError):
     """The track update could not run at all."""
-
-
-def annotate(level: str, message: str) -> None:
-    """Print a message, as a GitHub Actions annotation when running in a workflow."""
-    if os.getenv("GITHUB_ACTIONS") == "true":
-        print(f"::{level}::{message}")
-    else:
-        print(f"{level.upper()}: {message}")
 
 
 async def update_tracks() -> None:
@@ -136,17 +127,7 @@ async def update_tracks() -> None:
 
 def main() -> int:
     """Run the update and return the process exit code."""
-    try:
-        asyncio.run(update_tracks())
-    except UnauthenticatedError as ex:
-        annotate("error", f"Grounded Labs token is missing, invalid or expired: {ex}")
-    except (ClientError, TimeoutError) as ex:
-        annotate("error", f"Could not reach the Grounded Labs cloud: {ex!r}")
-    except UpdateTracksError as ex:
-        annotate("error", str(ex))
-    else:
-        return 0
-    return 1
+    return run_update(update_tracks)
 
 
 if __name__ == "__main__":

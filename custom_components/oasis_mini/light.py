@@ -27,7 +27,7 @@ from homeassistant.util.color import (
 from . import OasisDeviceConfigEntry, setup_platform_from_coordinator
 from .entity import OasisDeviceEntity
 from .pyoasiscontrol import OasisDevice
-from .pyoasiscontrol.const import LED_EFFECTS, LED_EFFECTS_WITHOUT_CUSTOM_COLOR
+from .pyoasiscontrol.utils import UNKNOWN_LED_EFFECT, UNKNOWN_LED_EFFECT_PATTERN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -66,6 +66,30 @@ class OasisDeviceLightEntity(OasisDeviceEntity, LightEntity):
     _attr_supported_features = LightEntityFeature.EFFECT
 
     @property
+    def _effects(self) -> dict[str, dict[str, Any]]:
+        """Return the known LED effects by code."""
+        return self.coordinator.cloud_client.led_effects
+
+    def _effect_name(self, code: str) -> str:
+        """Return an effect's name, or a placeholder for codes not in the list."""
+        if effect := self._effects.get(code):
+            return effect["name"]
+        return UNKNOWN_LED_EFFECT.format(code)
+
+    def _effect_code(self, name: str) -> str | None:
+        """Return the code for an effect name, including placeholder names."""
+        for code, effect in self._effects.items():
+            if effect["name"] == name:
+                return code
+        if match := UNKNOWN_LED_EFFECT_PATTERN.fullmatch(name):
+            return match.group(1)
+        return None
+
+    def _allows_custom_color(self, code: str) -> bool:
+        """Return whether an effect shows the chosen color; unknown ones are assumed to."""
+        return self._effects.get(code, {}).get("allows_custom_color", True)
+
+    @property
     def brightness(self) -> int:
         """
         Get the light's brightness on a 0-255 scale.
@@ -79,19 +103,22 @@ class OasisDeviceLightEntity(OasisDeviceEntity, LightEntity):
     @property
     def color_mode(self) -> ColorMode:
         """Return the color mode of the light."""
-        if self.device.led_effect in LED_EFFECTS_WITHOUT_CUSTOM_COLOR:
+        if not self._allows_custom_color(self.device.led_effect):
             return ColorMode.BRIGHTNESS
         return ColorMode.RGB
 
     @property
     def effect(self) -> str:
         """Return the current effect."""
-        return LED_EFFECTS.get(self.device.led_effect)
+        return self._effect_name(self.device.led_effect)
 
     @property
     def effect_list(self) -> list[str]:
-        """Return the list of supported effects."""
-        return list(LED_EFFECTS.values())
+        """Return the list of supported effects, including an unlisted current one."""
+        effects = [effect["name"] for effect in self._effects.values()]
+        if self.device.led_effect not in self._effects:
+            effects.append(self.effect)
+        return effects
 
     @property
     def is_on(self) -> bool:
@@ -145,18 +172,16 @@ class OasisDeviceLightEntity(OasisDeviceEntity, LightEntity):
             color = f"#{color_rgb_to_hex(*color)}"
 
         if led_effect := kwargs.get(ATTR_EFFECT):
-            led_effect = next(
-                (k for k, v in LED_EFFECTS.items() if v == led_effect), None
-            )
+            led_effect = self._effect_code(led_effect)
 
-        effect_code = led_effect or self.device.led_effect
-        if color and effect_code in LED_EFFECTS_WITHOUT_CUSTOM_COLOR:
+        code = led_effect or self.device.led_effect
+        if color and not self._allows_custom_color(code):
             _LOGGER.info(
                 "%s: the %s effect sets its own colors, so the requested color "
                 "will only be shown once an effect that supports custom colors "
                 "is selected",
                 self.entity_id,
-                LED_EFFECTS[effect_code],
+                self._effect_name(code),
             )
 
         await self.device.async_set_led(

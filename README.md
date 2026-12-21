@@ -107,9 +107,17 @@ These diagnostic entities show the related status in Home Assistant:
 - **Connection type** and **Connection**: how Home Assistant is reaching the table, and whether it's responding. While the table isn't responding, for example while it's offline or installing a firmware update, its other entities show as unavailable rather than its last known state. These two, the **Bluetooth** switch, **Enable HTTP mode** and the firmware update entity stay available.
 - **Wi‑Fi status** (disabled by default): whether the table reports being connected to Wi‑Fi.
 
+#### Resetting the cloud connection
+
+A table can reach the Oasis cloud but not the server it's controlled through, so its remote access stays inactive. The Oasis Control app reports this as port 8883 being blocked, even when it isn't. Resetting the table's cloud certificates usually fixes it, and this needs Bluetooth.
+
+When Home Assistant reads this state from the table over Bluetooth, it raises a repair under **Settings → System → Repairs**. Select it and confirm to reset the certificates. The repair resolves once the table reconnects to the cloud. The table stays connected to Wi‑Fi during the reset and can take up to two minutes to reconnect to the cloud. If it doesn't reconnect, check that your network allows outgoing connections on port 8883.
+
 ## 💡 LED effects
 
 Many LED effects set their own colors, such as Rainbow, Flickering Candles and Firefly Flicker. While one of these is active, the table ignores the light's color, as in the Oasis Control app. The light then shows only brightness and effect, with no color. If you set a color anyway, the table stores it but only shows it once you choose an effect that uses a custom color, such as Solid, Comet or Sparkle. A message explaining this is logged at info level. Speed and brightness work with every effect.
+
+The effect list comes from the Oasis cloud, which is checked once a day, so new effects appear without updating the integration. A copy is bundled for when the cloud can't be reached. If the table reports an effect that isn't in the list yet, the light shows it as "Effect" followed by its number, such as `Effect 48`, until the list updates. Effects can be renamed in the cloud, so check your automations if one stops selecting the right effect.
 
 ## 🎬 Actions
 
