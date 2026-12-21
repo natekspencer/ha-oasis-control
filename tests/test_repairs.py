@@ -270,7 +270,6 @@ async def test_issue_cleared_by_live_mqtt(
     mock_mqtt_client.last_live_seen.return_value = dt_util.utcnow()
     coordinator._async_on_mqtt_connection_change()
     assert _issue(hass) is None
-    assert coordinator.mqtt_blocked(device) is False
 
 
 async def test_reset_skipped_once_reconnected(
@@ -320,3 +319,87 @@ async def test_issue_not_raised_while_shutting_down(
     await _report_wifi_status(hass, device, ble, True)
 
     assert _issue(hass) is None
+
+
+async def _report_reading(
+    hass: HomeAssistant, device: OasisDevice, ble: MagicMock, blocked: bool | None
+) -> None:
+    """Have Bluetooth read the broker state, a moment after any earlier reading."""
+    await asyncio.sleep(0.001)
+    await _report_wifi_status(hass, device, ble, blocked)
+
+
+async def test_live_mqtt_clears_after_unknown_reading(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+    mock_mqtt_client: MagicMock,
+) -> None:
+    """A reading that can't tell neither clears the issue nor stops live recovery."""
+    await _report_reading(hass, device, ble, True)
+    await _report_reading(hass, device, ble, None)
+    assert _issue(hass) is not None
+
+    mock_mqtt_client.last_live_seen.return_value = dt_util.utcnow()
+    coordinator._async_on_mqtt_connection_change()
+    assert _issue(hass) is None
+
+
+async def test_issue_not_raised_again_by_old_reading(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+    mock_mqtt_client: MagicMock,
+) -> None:
+    """Only a newer blocked reading raises the issue again after live recovery."""
+    await _report_reading(hass, device, ble, True)
+    mock_mqtt_client.last_live_seen.return_value = dt_util.utcnow()
+    coordinator._async_on_mqtt_connection_change()
+    assert _issue(hass) is None
+
+    # Home Assistant's own broker connection drops
+    mock_mqtt_client.last_live_seen.return_value = None
+    coordinator._async_on_mqtt_connection_change()
+    assert _issue(hass) is None
+
+    await _report_reading(hass, device, ble, True)
+    assert _issue(hass) is not None
+
+
+async def test_reset_runs_without_live_recovery(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+) -> None:
+    """A reading that the broker isn't blocked, without live MQTT, doesn't skip it.
+
+    e.g. the cloud's HTTP API going down, which doesn't show MQTT reconnected.
+    """
+    await _report_reading(hass, device, ble, True)
+    await _report_reading(hass, device, ble, False)
+
+    assert await coordinator.async_reset_cloud_connection(device)
+    ble.async_reset_cloud_certificates.assert_awaited_once()
+
+
+async def test_reset_keeps_hold_of_overlapping_sync(
+    hass: HomeAssistant,
+    coordinator: OasisDeviceCoordinator,
+    device: OasisDevice,
+    ble: MagicMock,
+) -> None:
+    """A reset ending during the first Bluetooth sync doesn't let HTTP suspend it."""
+    coordinator.http_clients[SERIAL_NUMBER] = MagicMock(is_connected=True)
+    # The first sync holds Bluetooth connected
+    coordinator._ble_syncing[ble.address] += 1
+
+    assert await coordinator.async_reset_cloud_connection(device)
+    await hass.async_block_till_done()
+
+    assert not ble.suspended
+    coordinator._async_release_ble_hold(ble.address)
+    coordinator._async_select_client(device)
+    assert ble.suspended

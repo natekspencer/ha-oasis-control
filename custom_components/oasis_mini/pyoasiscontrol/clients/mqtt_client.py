@@ -1045,7 +1045,9 @@ class OasisMqttClient(OasisClientProtocol):
         seen = datetime.now(UTC)
         previous = self._last_seen.get(serial)
         self._last_seen[serial] = seen
-        if not getattr(msg, "retain", False):
+        live = not getattr(msg, "retain", False)
+        previous_live = self._live_seen.get(serial)
+        if live:
             self._live_seen[serial] = seen
         # Let listeners know when this message changes whether the device counts as
         # reachable over the broker, even if it changed nothing else: its first
@@ -1055,6 +1057,17 @@ class OasisMqttClient(OasisClientProtocol):
         if (
             previous is None
             or seen - previous >= self.reachable_for
+            # The first live message, one after a gap, or the first since a BLE
+            # report, shows the device is connected now, even right after a
+            # retained one
+            or (
+                live
+                and (
+                    previous_live is None
+                    or seen - previous_live >= self.reachable_for
+                    or (reported is not None and previous_live < reported <= seen)
+                )
+            )
             or (
                 reported is not None
                 and device.remote_access != "active"
