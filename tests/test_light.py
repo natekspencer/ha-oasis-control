@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import AsyncIterator
+import contextlib
 import logging
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -260,27 +262,34 @@ async def test_effects_refresh_outside_update_deadline(
     mock_cloud_client: MagicMock,
     init_integration: MockConfigEntry,
 ) -> None:
-    """The effect request isn't cut short when earlier work used up the deadline."""
+    """The effect request runs outside the update's deadline, so it can't fail it."""
     real_timeout = asyncio.timeout
-    finished = asyncio.Event()
+    in_deadline = False
 
-    def _timeout(delay: float | None) -> asyncio.Timeout:
-        # The update's 30 second deadline, shortened
-        return real_timeout(0.05 if delay == 30 else delay)
+    @contextlib.asynccontextmanager
+    async def _timeout(delay: float | None) -> AsyncIterator[None]:
+        nonlocal in_deadline
+        # Only the update's 30 second deadline is tracked
+        outer = delay == 30
+        if outer:
+            in_deadline = True
+        try:
+            async with real_timeout(delay):
+                yield
+        finally:
+            if outer:
+                in_deadline = False
 
-    async def _slow_playlists() -> None:
-        await asyncio.sleep(0.04)
+    refreshed_in_deadline: list[bool] = []
 
-    async def _slow_refresh() -> bool:
-        await asyncio.sleep(0.03)
-        finished.set()
+    async def _refresh() -> bool:
+        refreshed_in_deadline.append(in_deadline)
         return False
 
-    mock_cloud_client.async_get_playlists.side_effect = _slow_playlists
-    mock_cloud_client.async_refresh_led_effects.side_effect = _slow_refresh
+    mock_cloud_client.async_refresh_led_effects.side_effect = _refresh
     coordinator = init_integration.runtime_data
     with patch("custom_components.oasis_mini.coordinator.asyncio.timeout", _timeout):
         await coordinator.async_refresh()
 
     assert coordinator.last_update_success
-    assert finished.is_set()
+    assert refreshed_in_deadline == [False]

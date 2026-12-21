@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable
+from datetime import datetime
 import json
 import logging
 import time
@@ -34,6 +35,14 @@ PLAYLIST_TIMEOUT: Final = 10.0
 PLAYLIST_WRITE_TIMEOUT: Final = 20.0
 # The app's playlist limit; WRIJOBLIST is sent as a single write
 MAX_PLAYLIST_SIZE: Final = 40
+# How long to wait for the device to reconnect to the cloud broker after its cloud
+# certificates are reset, and how often to ask meanwhile; it took about 35 seconds
+# in testing
+CLOUD_RESET_TIMEOUT: Final = 120.0
+CLOUD_RESET_POLL_INTERVAL: Final = 10.0
+# Seconds without broker contact, while the cloud is reachable over HTTP, after
+# which the device's MQTT connection is considered blocked (as the app does)
+MQTT_BLOCKED_AGE: Final = 60
 
 # Commands whose notifications carry device status fields
 _STATUS_COMMANDS: Final = ("GETSTATUS", "LINESTATUS", "DOWNLOADSTATUS")
@@ -89,6 +98,27 @@ _REMOTE_ACCESS: Final = {"0": "inactive", "1": "active", "2": "inactive"}
 def _has_value(value: Any) -> bool:
     """Return True if a notification field is present and non-empty."""
     return value is not None and value != ""
+
+
+def _mqtt_blocked(msg: dict[str, Any]) -> bool | None:
+    """
+    Tell from a Wi-Fi status whether the device's cloud MQTT connection is blocked.
+
+    Like the app's "port 8883 blocked" check: the device reaches the cloud over
+    HTTP, but its broker connection reports an error or has been down for a while.
+
+    Returns:
+        bool | None: True if blocked, False if not, or None if it can't be told yet
+        (e.g. the broker connection only just dropped).
+    """
+    mqtt = str(msg.get("mqtt"))
+    if mqtt == "1" or str(msg.get("http")) != "1":
+        return False
+    if mqtt == "2":
+        return True
+    if str(msg.get("mage")).isdigit() and int(msg["mage"]) >= MQTT_BLOCKED_AGE:
+        return True
+    return None
 
 
 class OasisBleClient(OasisClientProtocol):
@@ -152,6 +182,12 @@ class OasisBleClient(OasisClientProtocol):
         self.suspended = False
         self.mqtt_connected: bool | None = None
         self.internet_connected: bool | None = None
+        # Whether the device reaches the cloud over HTTP but not its MQTT broker,
+        # e.g. because port 8883 is blocked or its cloud certificates are stale, or
+        # None if that can't be told from its last Wi-Fi status
+        self.mqtt_blocked: bool | None = None
+        # When mqtt_blocked was last read from the device
+        self.mqtt_blocked_updated: datetime | None = None
         # Whether the device's local HTTP API is on, as last reported; it turns off
         # whenever the device restarts
         self.http_mode: bool | None = None
@@ -473,6 +509,8 @@ class OasisBleClient(OasisClientProtocol):
                         "connected" if mqtt_connected else "disconnected",
                     )
                 self.mqtt_connected = mqtt_connected
+                self.mqtt_blocked = _mqtt_blocked(msg)
+                self.mqtt_blocked_updated = now()
             if _has_value(msg.get("internet")):
                 self.internet_connected = _bit_to_bool(str(msg["internet"]))
 
@@ -607,6 +645,35 @@ class OasisBleClient(OasisClientProtocol):
             if self.http_mode:
                 break
         return self.http_mode
+
+    async def async_reset_cloud_certificates(self) -> bool:
+        """
+        Have the device set up its cloud certificates again, as the app does.
+
+        This fixes a device that reaches the cloud over HTTP but can't connect to
+        its MQTT broker. The device is asked for its Wi-Fi status until it reports
+        the broker connected.
+
+        Returns:
+            bool: True if the device reconnected to the broker in time.
+
+        Raises:
+            BleakError: If the device can't be reached over Bluetooth.
+        """
+        _LOGGER.info("Resetting cloud certificates of Oasis %s", self.serial_number)
+        await self._async_send({"command": "RESETCERT"})
+        # Bounds the waits and status requests too, so a late reply can't count
+        try:
+            async with asyncio.timeout(CLOUD_RESET_TIMEOUT):
+                while True:
+                    await asyncio.sleep(CLOUD_RESET_POLL_INTERVAL)
+                    reply = await self._async_send(
+                        {"command": "WIFISTATUS"}, "WIFISTATUS"
+                    )
+                    if reply and str(reply.get("mqtt")) == "1":
+                        return True
+        except TimeoutError:
+            return False
 
     async def _async_sync_playlist(
         self,

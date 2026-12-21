@@ -111,6 +111,7 @@ def mock_mqtt_client(device_status: dict[str, Any]) -> Generator[MagicMock]:
     client.async_get_status = AsyncMock()
     # Devices haven't published over MQTT unless a test says so
     client.last_seen.return_value = None
+    client.last_live_seen.return_value = None
 
     def _register_devices(devices: list[OasisDevice]) -> None:
         for device in devices:
