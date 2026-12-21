@@ -6,7 +6,7 @@ import asyncio
 from collections.abc import Callable
 import json
 from typing import Any
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
@@ -739,3 +739,82 @@ async def test_led_command(
     await client.async_send_led_command(device, "3", "#ff0000", 10, 0, zone=zone)
 
     assert _written(client) == [{"command": command, "param": "3;0;#ff0000;10;0"}]
+
+
+@pytest.mark.parametrize(
+    ("status", "blocked"),
+    [
+        ({"http": "1", "mqtt": "1", "mage": "0"}, False),
+        ({"http": "1", "mqtt": "2", "mage": "5"}, True),
+        ({"http": "1", "mqtt": "0", "mage": "600"}, True),
+        ({"http": "1", "mqtt": "0", "mage": "10"}, None),
+        ({"http": "1", "mqtt": "0"}, None),
+        ({"http": "0", "mqtt": "2", "mage": "600"}, False),
+    ],
+    ids=[
+        "connected",
+        "broker_error",
+        "broker_down_a_while",
+        "broker_just_dropped",
+        "no_age",
+        "cloud_unreachable",
+    ],
+)
+async def test_mqtt_blocked(
+    client: OasisBleClient, status: dict[str, str], blocked: bool | None
+) -> None:
+    """MQTT is blocked when the cloud is reachable over HTTP but not the broker."""
+    _notify(client, {"command": "WIFISTATUS", "status": "1", **status})
+    assert client.mqtt_blocked is blocked
+
+
+async def test_reset_cloud_certificates(
+    client: OasisBleClient, responses: dict[str, Responder]
+) -> None:
+    """The device is asked for its Wi-Fi status until it reconnects to the broker."""
+    replies = iter(["0", "0", "1"])
+    responses["WIFISTATUS"] = lambda _: [
+        {"command": "WIFISTATUS", "status": "1", "http": "1", "mqtt": next(replies)}
+    ]
+    with (
+        patch.object(ble_client, "CLOUD_RESET_POLL_INTERVAL", 0),
+        patch.object(ble_client, "WRITE_MIN_INTERVAL", 0),
+    ):
+        assert await client.async_reset_cloud_certificates()
+
+    commands = [c["command"] for c in _written(client)]
+    assert commands == ["RESETCERT", "WIFISTATUS", "WIFISTATUS", "WIFISTATUS"]
+    assert client.mqtt_blocked is False
+
+
+async def test_reset_cloud_certificates_times_out(
+    client: OasisBleClient, responses: dict[str, Responder]
+) -> None:
+    """A device that doesn't reconnect to the broker in time isn't reported reset."""
+    responses["WIFISTATUS"] = lambda _: [
+        {"command": "WIFISTATUS", "status": "1", "http": "1", "mqtt": "2"}
+    ]
+    with (
+        patch.object(ble_client, "CLOUD_RESET_TIMEOUT", 0.05),
+        patch.object(ble_client, "CLOUD_RESET_POLL_INTERVAL", 0.01),
+        patch.object(ble_client, "WRITE_MIN_INTERVAL", 0),
+    ):
+        assert not await client.async_reset_cloud_certificates()
+    assert client.mqtt_blocked is True
+
+
+async def test_reset_cloud_certificates_late_reply(client: OasisBleClient) -> None:
+    """A reconnection reported only after the deadline doesn't count."""
+
+    async def _send(payload: dict[str, Any], *_: Any) -> dict[str, Any] | None:
+        if payload["command"] == "WIFISTATUS":
+            await asyncio.sleep(0.1)
+            return {"command": "WIFISTATUS", "http": "1", "mqtt": "1"}
+        return None
+
+    with (
+        patch.object(client, "_async_send", side_effect=_send),
+        patch.object(ble_client, "CLOUD_RESET_TIMEOUT", 0.05),
+        patch.object(ble_client, "CLOUD_RESET_POLL_INTERVAL", 0.01),
+    ):
+        assert not await client.async_reset_cloud_certificates()

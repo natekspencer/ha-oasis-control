@@ -196,5 +196,26 @@
     "invalid_media": {
       "message": "Invalid media: {media}"
     }
+  },
+  "issues": {
+    "mqtt_blocked": {
+      "title": "{name} can't connect to the Oasis cloud",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Reset the cloud connection of {name}",
+            "description": "{name} reaches the Oasis cloud, but not the server it's controlled through, so its remote access is inactive. The Oasis Control app reports this as port 8883 being blocked. Unless your network really blocks that port, resetting the table's cloud certificates usually fixes it.\n\nSelect **Submit** to reset them over Bluetooth. The table stays connected to Wi-Fi, and can take up to two minutes to reconnect to the cloud."
+          }
+        },
+        "progress": {
+          "reset": "Resetting the cloud certificates of {name} and waiting for it to reconnect to the cloud. This can take up to two minutes."
+        },
+        "abort": {
+          "not_loaded": "The Oasis integration isn't loaded, or no longer has this table. Try again once it has started.",
+          "reset_failed": "{name} didn't reconnect to the Oasis cloud within two minutes. Check that your network allows outgoing connections on port 8883, then try again.",
+          "reset_unreachable": "Couldn't reset the cloud connection: {error}"
+        }
+      }
+    }
   }
 }

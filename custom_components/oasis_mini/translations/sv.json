@@ -196,5 +196,26 @@
     "invalid_media": {
       "message": "Felaktig media: {media}"
     }
+  },
+  "issues": {
+    "mqtt_blocked": {
+      "title": "{name} kan inte ansluta till Oasis-molnet",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Återställ molnanslutningen för {name}",
+            "description": "{name} når Oasis-molnet, men inte servern det styrs via, så fjärråtkomsten är inaktiv. Appen Oasis Control rapporterar detta som att port 8883 är blockerad. Om inte ditt nätverk faktiskt blockerar den porten brukar det hjälpa att återställa bordets molncertifikat.\n\nVälj **Skicka** för att återställa dem via Bluetooth. Bordet förblir anslutet till Wi-Fi och kan behöva upp till två minuter för att återansluta till molnet."
+          }
+        },
+        "progress": {
+          "reset": "Återställer molncertifikaten för {name} och väntar på att det återansluter till molnet. Det kan ta upp till två minuter."
+        },
+        "abort": {
+          "not_loaded": "Oasis-integrationen är inte laddad, eller har inte längre det här bordet. Försök igen när den har startat.",
+          "reset_failed": "{name} återanslöt inte till Oasis-molnet inom två minuter. Kontrollera att ditt nätverk tillåter utgående anslutningar på port 8883 och försök sedan igen.",
+          "reset_unreachable": "Det gick inte att återställa molnanslutningen: {error}"
+        }
+      }
+    }
   }
 }
