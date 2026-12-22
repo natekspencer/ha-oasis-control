@@ -155,6 +155,55 @@
     ],
     "reduced_svg_content_new": null
   },
+  "16006": {
+    "id": 16006,
+    "created_at": "2026-09-21T23:48:33.000000Z",
+    "name": "022 Rhino",
+    "code": "022-rhino",
+    "description": "",
+    "image": "2026/09/0c51fe4ae99ea254c9f9ac7de9b23541.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-21T12:48:34.000000Z",
+    "downloads_count": 27,
+    "likes_count": 7,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/f675fc01bb783d1cb3d06cf2a5daba0d.png",
+    "path_draw": "16001-17000/16006",
+    "file_lines": 23265,
+    "file_lines_rectangular": 1374,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 667,
+        "name": "rhinoceros"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 449,
+        "name": "wildlife"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "16018": {
     "id": 16018,
     "created_at": "2026-09-22T02:26:39.000000Z",
@@ -5107,6 +5156,67 @@
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 55554
   },
+  "35419": {
+    "id": 35419,
+    "created_at": "2026-12-10T19:23:16.000000Z",
+    "name": "Chesapeake Bay",
+    "code": "chesapeake-bay",
+    "description": "",
+    "image": "2026/12/b0ad3b4e9ed3034ebd3e57506ef7fd32.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 176345,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-17T13:56:29.000000Z",
+    "downloads_count": 47,
+    "likes_count": 11,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/e8e9831a624b284477d4207dbf4ef207.png",
+    "path_draw": "35001-36000/35419",
+    "file_lines": 42744,
+    "file_lines_rectangular": 5387,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Matt Holland",
+    "tags": [
+      {
+        "id": 1069,
+        "name": "crab"
+      },
+      {
+        "id": 127,
+        "name": "ocean"
+      },
+      {
+        "id": 331,
+        "name": "boat"
+      },
+      {
+        "id": 323,
+        "name": "dock"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 321,
+        "name": "lake"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "7478": {
     "id": 7478,
     "name": "ChevronWipe OO",
@@ -6094,6 +6204,67 @@
     "draw_complete": 1,
     "author": "Walter Melanson",
     "reduced_svg_content_new": 61280
+  },
+  "35851": {
+    "id": 35851,
+    "created_at": "2026-12-11T15:43:08.000000Z",
+    "name": "Clover the Lucky Charm",
+    "code": "clover-the-lucky-charm",
+    "description": "",
+    "image": "2026/12/df4b921baacfd46b0ece6418f79bd936.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 178253,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-17T13:56:29.000000Z",
+    "downloads_count": 155,
+    "likes_count": 34,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/de0a3ffa739366c9dbe7e7e90f5587de.png",
+    "path_draw": "35001-36000/35851",
+    "file_lines": 25749,
+    "file_lines_rectangular": 1811,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jessenia Valencia",
+    "tags": [
+      {
+        "id": 3,
+        "name": "dog"
+      },
+      {
+        "id": 461,
+        "name": "clover"
+      },
+      {
+        "id": 463,
+        "name": "stpatricks"
+      },
+      {
+        "id": 71,
+        "name": "lettering"
+      },
+      {
+        "id": 103,
+        "name": "pet"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 93,
+        "name": "floral"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "505": {
     "id": 505,
@@ -7970,6 +8141,59 @@
     "author": "D. Villella",
     "reduced_svg_content_new": 28126
   },
+  "36678": {
+    "id": 36678,
+    "created_at": "2026-12-13T05:04:12.000000Z",
+    "name": "Dobbshead",
+    "code": "dobbshead",
+    "description": "",
+    "image": "2026/12/df8b5675622610a0869178b76e88f265.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 178190,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-17T13:56:29.000000Z",
+    "downloads_count": 237,
+    "likes_count": 20,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/12/a3b748f02c86651039fa47b6617f07c2.png",
+    "path_draw": "36001-37000/36678",
+    "file_lines": 24478,
+    "file_lines_rectangular": 2134,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Chris Smith",
+    "tags": [
+      {
+        "id": 87,
+        "name": "spiral"
+      },
+      {
+        "id": 79,
+        "name": "abstract"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      },
+      {
+        "id": 263,
+        "name": "circles"
+      },
+      {
+        "id": 85,
+        "name": "lines"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "1788": {
     "id": 1788,
     "name": "DoDo Bird",
@@ -8648,6 +8872,63 @@
     "draw_complete": 1,
     "author": "Rachelle Shepherd",
     "reduced_svg_content_new": 54867
+  },
+  "35139": {
+    "id": 35139,
+    "created_at": "2026-12-10T00:40:58.000000Z",
+    "name": "Eagle Rays",
+    "code": "eagle-rays",
+    "description": "",
+    "image": "2026/12/36c9b3cf7cd27b1db546f08a30bbf581.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 176345,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-17T13:56:29.000000Z",
+    "downloads_count": 217,
+    "likes_count": 47,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/7e1f51ce790b1f0abf09abccd0fb9952.png",
+    "path_draw": "35001-36000/35139",
+    "file_lines": 51241,
+    "file_lines_rectangular": 5143,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Matt Holland",
+    "tags": [
+      {
+        "id": 1101,
+        "name": "stingray"
+      },
+      {
+        "id": 127,
+        "name": "ocean"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 77,
+        "name": "wave"
+      },
+      {
+        "id": 345,
+        "name": "mantaray"
+      },
+      {
+        "id": 401,
+        "name": "fish"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "9791": {
     "id": 9791,
@@ -12363,62 +12644,6 @@
     "draw_complete": 1,
     "author": "Camila Veiga",
     "reduced_svg_content_new": 16844
-  },
-  "28387": {
-    "id": 28387,
-    "created_at": "2026-11-25T00:34:46.000000Z",
-    "name": "Help Santa",
-    "code": "help-santa",
-    "description": "",
-    "image": "2026/11/392fb2031a855b7c7618a2141193e211.svg",
-    "category_id": null,
-    "public": 1,
-    "author_id": 166296,
-    "drawn_pattern_id": null,
-    "release": 1,
-    "featured": 0,
-    "approval_date": "2026-12-07T21:42:27.000000Z",
-    "downloads_count": 160,
-    "likes_count": 18,
-    "is_cleaner": 0,
-    "pattern_id": null,
-    "clean_type": "clean_out",
-    "png_image": "2026/11/56aa283fcc4952060a45d5c325d8008a.png",
-    "path_draw": "28001-29000/28387",
-    "file_lines": 1902,
-    "file_lines_rectangular": 217,
-    "draw_complete": 1,
-    "factory_playlist": 0,
-    "is_rectangular": false,
-    "liked": false,
-    "author": "Carrie's Zen Table",
-    "tags": [
-      {
-        "id": 1117,
-        "name": "helicopter"
-      },
-      {
-        "id": 133,
-        "name": "santa"
-      },
-      {
-        "id": 53,
-        "name": "christmas"
-      },
-      {
-        "id": 715,
-        "name": "man"
-      },
-      {
-        "id": 371,
-        "name": "rope"
-      },
-      {
-        "id": 859,
-        "name": "cartoon"
-      }
-    ],
-    "reduced_svg_content_new": null
   },
   "14297": {
     "id": 14297,
@@ -16737,6 +16962,67 @@
     "author": "Kim",
     "reduced_svg_content_new": 6986
   },
+  "29808": {
+    "id": 29808,
+    "created_at": "2026-11-28T02:22:25.000000Z",
+    "name": "moonlight spice",
+    "code": "moonlight-spice",
+    "description": "",
+    "image": "2026/11/b8f3cfb0b25e2bcb97f1e05c0f7b9939.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 71754,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-21T13:54:40.000000Z",
+    "downloads_count": 66,
+    "likes_count": 24,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/11/bb1fbd54439f338c0fc3e42b03c5d2a0.png",
+    "path_draw": "29001-30000/29808",
+    "file_lines": 626,
+    "file_lines_rectangular": 262,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "001154.653b7dd0c1ac49c6a9683752e7fc81ae.1550",
+    "tags": [
+      {
+        "id": 101,
+        "name": "cat"
+      },
+      {
+        "id": 219,
+        "name": "moon"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 103,
+        "name": "pet"
+      },
+      {
+        "id": 707,
+        "name": "night"
+      },
+      {
+        "id": 643,
+        "name": "cute"
+      },
+      {
+        "id": 451,
+        "name": "minimalist"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "10034": {
     "id": 10034,
     "created_at": "2025-12-15T13:31:31.000000Z",
@@ -17059,6 +17345,71 @@
       {
         "id": 31,
         "name": "leaves"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
+  "35849": {
+    "id": 35849,
+    "created_at": "2026-12-11T15:42:29.000000Z",
+    "name": "Mushu the Dragon",
+    "code": "mushu-the-dragon",
+    "description": "",
+    "image": "2026/12/4efb69c1237f394da260c4bce3a55be6.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 178253,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-17T13:56:29.000000Z",
+    "downloads_count": 447,
+    "likes_count": 77,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/d7675deacc99fdb5b3d5a73992aeb1cb.png",
+    "path_draw": "35001-36000/35849",
+    "file_lines": 34646,
+    "file_lines_rectangular": 5394,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jessenia Valencia",
+    "tags": [
+      {
+        "id": 3,
+        "name": "dog"
+      },
+      {
+        "id": 611,
+        "name": "dragon"
+      },
+      {
+        "id": 1139,
+        "name": "mushu"
+      },
+      {
+        "id": 195,
+        "name": "portrait"
+      },
+      {
+        "id": 103,
+        "name": "pet"
+      },
+      {
+        "id": 177,
+        "name": "pagoda"
+      },
+      {
+        "id": 313,
+        "name": "cloud"
+      },
+      {
+        "id": 71,
+        "name": "lettering"
       }
     ],
     "reduced_svg_content_new": null
@@ -19296,6 +19647,63 @@
     "author": "Karisa Mary Doane",
     "reduced_svg_content_new": null
   },
+  "37426": {
+    "id": 37426,
+    "created_at": "2026-12-14T18:15:06.000000Z",
+    "name": "Puppy_Portrait_Oasis",
+    "code": "puppy-portrait-oasis",
+    "description": "",
+    "image": "2026/12/7007f436915154edcdca37f79a009789.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 180836,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-17T13:56:29.000000Z",
+    "downloads_count": 70,
+    "likes_count": 16,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/38182df1af257b2b89b8abccef34dae0.png",
+    "path_draw": "37001-38000/37426",
+    "file_lines": 12949,
+    "file_lines_rectangular": 910,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Gabriel Lenhart",
+    "tags": [
+      {
+        "id": 3,
+        "name": "dog"
+      },
+      {
+        "id": 103,
+        "name": "pet"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 643,
+        "name": "cute"
+      },
+      {
+        "id": 859,
+        "name": "cartoon"
+      },
+      {
+        "id": 195,
+        "name": "portrait"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "16577": {
     "id": 16577,
     "created_at": "2026-10-08T20:35:13.000000Z",
@@ -19487,6 +19895,71 @@
     "author": "Tyrel Schalamon",
     "reduced_svg_content_new": 109181
   },
+  "35807": {
+    "id": 35807,
+    "created_at": "2026-12-11T13:17:21.000000Z",
+    "name": "Rave Forever in my Heart",
+    "code": "rave-forever-in-my-heart",
+    "description": "",
+    "image": "2026/12/1de2d6d14d3c5f1900bf7ccf844dbfee.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 178253,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-17T13:56:29.000000Z",
+    "downloads_count": 154,
+    "likes_count": 25,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/fb28fb601400485784d1cdee238cb111.png",
+    "path_draw": "35001-36000/35807",
+    "file_lines": 49815,
+    "file_lines_rectangular": 4277,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jessenia Valencia",
+    "tags": [
+      {
+        "id": 3,
+        "name": "dog"
+      },
+      {
+        "id": 195,
+        "name": "portrait"
+      },
+      {
+        "id": 93,
+        "name": "floral"
+      },
+      {
+        "id": 41,
+        "name": "flower"
+      },
+      {
+        "id": 71,
+        "name": "lettering"
+      },
+      {
+        "id": 1136,
+        "name": "rave"
+      },
+      {
+        "id": 103,
+        "name": "pet"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "12936": {
     "id": 12936,
     "created_at": "2026-04-27T21:41:05.000000Z",
@@ -19566,6 +20039,67 @@
     "draw_complete": 1,
     "author": "M. Frost",
     "reduced_svg_content_new": 33173
+  },
+  "31812": {
+    "id": 31812,
+    "created_at": "2026-12-02T03:10:34.000000Z",
+    "name": "redondo dolphins",
+    "code": "redondo-dolphins",
+    "description": "",
+    "image": "2026/12/d58a61d36e349e6fdc0d606843a4a951.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 142625,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-21T12:47:28.000000Z",
+    "downloads_count": 69,
+    "likes_count": 11,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/12/d22710403c46ba333f0c8ada151573c3.png",
+    "path_draw": "31001-32000/31812",
+    "file_lines": 8998,
+    "file_lines_rectangular": 2728,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jefe S",
+    "tags": [
+      {
+        "id": 1099,
+        "name": "dolphin"
+      },
+      {
+        "id": 127,
+        "name": "ocean"
+      },
+      {
+        "id": 77,
+        "name": "wave"
+      },
+      {
+        "id": 915,
+        "name": "sun"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 359,
+        "name": "sunrise"
+      },
+      {
+        "id": 85,
+        "name": "lines"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "5422": {
     "id": 5422,
@@ -21847,6 +22381,67 @@
     "author": "Glenn Uranga",
     "reduced_svg_content_new": 21908
   },
+  "37428": {
+    "id": 37428,
+    "created_at": "2026-12-14T18:15:20.000000Z",
+    "name": "Sierra_Ridgeline",
+    "code": "sierra-ridgeline",
+    "description": "",
+    "image": "2026/12/3680897de24b025ae4d4e67fd20b3638.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 180836,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-17T13:56:29.000000Z",
+    "downloads_count": 137,
+    "likes_count": 41,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/a7cf7920c24268f7ca8bb372bea16362.png",
+    "path_draw": "37001-38000/37428",
+    "file_lines": 3898,
+    "file_lines_rectangular": 229,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Gabriel Lenhart",
+    "tags": [
+      {
+        "id": 301,
+        "name": "mountain"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 149,
+        "name": "tree"
+      },
+      {
+        "id": 915,
+        "name": "sun"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 451,
+        "name": "minimalist"
+      },
+      {
+        "id": 85,
+        "name": "lines"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "22616": {
     "id": 22616,
     "created_at": "2026-11-07T19:08:29.000000Z",
@@ -22823,6 +23418,67 @@
     "draw_complete": 1,
     "author": "D. Villella",
     "reduced_svg_content_new": 14617
+  },
+  "37430": {
+    "id": 37430,
+    "created_at": "2026-12-14T18:15:39.000000Z",
+    "name": "South_Yuba_Poppies",
+    "code": "south-yuba-poppies",
+    "description": "",
+    "image": "2026/12/a3661e4a2be89aecea53f3c7b6bfa8b9.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 180836,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-17T13:56:29.000000Z",
+    "downloads_count": 28,
+    "likes_count": 9,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/b7a6e7266b752f1a80abe2ff03b6c1e3.png",
+    "path_draw": "37001-38000/37430",
+    "file_lines": 8032,
+    "file_lines_rectangular": 540,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Gabriel Lenhart",
+    "tags": [
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 41,
+        "name": "flower"
+      },
+      {
+        "id": 1142,
+        "name": "river"
+      },
+      {
+        "id": 301,
+        "name": "mountain"
+      },
+      {
+        "id": 93,
+        "name": "floral"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      },
+      {
+        "id": 1091,
+        "name": "tulip"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "5263": {
     "id": 5263,
@@ -26013,6 +26669,71 @@
     "draw_complete": 1,
     "author": "Ryan Kitchen",
     "reduced_svg_content_new": 10815
+  },
+  "35455": {
+    "id": 35455,
+    "created_at": "2026-12-10T20:44:42.000000Z",
+    "name": "Tetons",
+    "code": "tetons",
+    "description": "",
+    "image": "2026/12/a2bb4294be29fc9fa5926bfb88649bef.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 176345,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-17T13:56:29.000000Z",
+    "downloads_count": 119,
+    "likes_count": 30,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/078b81efdc06f90917bd989c5439c6ac.png",
+    "path_draw": "35001-36000/35455",
+    "file_lines": 34318,
+    "file_lines_rectangular": 4815,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Matt Holland",
+    "tags": [
+      {
+        "id": 1055,
+        "name": "buffalo"
+      },
+      {
+        "id": 301,
+        "name": "mountain"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 299,
+        "name": "eagle"
+      },
+      {
+        "id": 149,
+        "name": "tree"
+      },
+      {
+        "id": 449,
+        "name": "wildlife"
+      },
+      {
+        "id": 111,
+        "name": "bird"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "21513": {
     "id": 21513,
