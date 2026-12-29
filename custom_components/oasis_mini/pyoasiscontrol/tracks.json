@@ -204,6 +204,128 @@
     ],
     "reduced_svg_content_new": null
   },
+  "16007": {
+    "id": 16007,
+    "created_at": "2026-09-21T23:50:56.000000Z",
+    "name": "023 Suspension Bridge",
+    "code": "023-suspension-bridge",
+    "description": "",
+    "image": "2026/09/95f6a76dba4b0e52d2cbf3aec8fdfdbf.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-28T17:45:16.000000Z",
+    "downloads_count": 99,
+    "likes_count": 24,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/f475836a39723b8284997aacc39d05ae.png",
+    "path_draw": "16001-17000/16007",
+    "file_lines": 28312,
+    "file_lines_rectangular": 2164,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 199,
+        "name": "bridge"
+      },
+      {
+        "id": 301,
+        "name": "mountain"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 1142,
+        "name": "river"
+      },
+      {
+        "id": 335,
+        "name": "rock"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
+  "16009": {
+    "id": 16009,
+    "created_at": "2026-09-21T23:52:12.000000Z",
+    "name": "025 Magnolia Courtyard",
+    "code": "025-magnolia-courtyard",
+    "description": "",
+    "image": "2026/09/69b45a17eb2a99d2d84a39452825668e.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 75754,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-28T17:45:16.000000Z",
+    "downloads_count": 100,
+    "likes_count": 25,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/09/20ac2a5a2e0e0297830176ac152bc3f0.png",
+    "path_draw": "16001-17000/16009",
+    "file_lines": 30399,
+    "file_lines_rectangular": 1694,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Brian Grammer",
+    "tags": [
+      {
+        "id": 41,
+        "name": "flower"
+      },
+      {
+        "id": 93,
+        "name": "floral"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 201,
+        "name": "architecture"
+      },
+      {
+        "id": 181,
+        "name": "plant"
+      },
+      {
+        "id": 31,
+        "name": "leaves"
+      },
+      {
+        "id": 719,
+        "name": "wall"
+      },
+      {
+        "id": 29,
+        "name": "nature"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "16018": {
     "id": 16018,
     "created_at": "2026-09-22T02:26:39.000000Z",
@@ -4666,6 +4788,63 @@
     "author": "Camila Veiga",
     "reduced_svg_content_new": 9980
   },
+  "16752": {
+    "id": 16752,
+    "created_at": "2026-10-13T07:57:27.000000Z",
+    "name": "Cancer",
+    "code": "cancer",
+    "description": "",
+    "image": "2026/10/b9752de9bcc84ea478457e1c98271076.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 123518,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-28T14:35:13.000000Z",
+    "downloads_count": 24,
+    "likes_count": 7,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/10/a5f50cd695440f0ea94417558a609912.png",
+    "path_draw": "16001-17000/16752",
+    "file_lines": 4407,
+    "file_lines_rectangular": 1180,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Amanda Jones",
+    "tags": [
+      {
+        "id": 1069,
+        "name": "crab"
+      },
+      {
+        "id": 51,
+        "name": "zodiac"
+      },
+      {
+        "id": 1161,
+        "name": "cancer"
+      },
+      {
+        "id": 71,
+        "name": "lettering"
+      },
+      {
+        "id": 63,
+        "name": "star"
+      },
+      {
+        "id": 1164,
+        "name": "nurturing"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "7841": {
     "id": 7841,
     "name": "Capoeira",
@@ -5057,6 +5236,67 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 59546
+  },
+  "37657": {
+    "id": 37657,
+    "created_at": "2026-12-15T02:11:13.000000Z",
+    "name": "Chachi's Bloom",
+    "code": "chachis-bloom",
+    "description": "",
+    "image": "2026/12/6209553f3cac1559b8f42a1531e2396a.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 179047,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-28T15:09:01.000000Z",
+    "downloads_count": 526,
+    "likes_count": 95,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/12/25b969a9619602e19f9778e52b6bd80d.png",
+    "path_draw": "37001-38000/37657",
+    "file_lines": 14566,
+    "file_lines_rectangular": 4527,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Michael",
+    "tags": [
+      {
+        "id": 81,
+        "name": "geometric"
+      },
+      {
+        "id": 93,
+        "name": "floral"
+      },
+      {
+        "id": 41,
+        "name": "flower"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      },
+      {
+        "id": 87,
+        "name": "spiral"
+      },
+      {
+        "id": 91,
+        "name": "mandala"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "7428": {
     "id": 7428,
@@ -7088,6 +7328,63 @@
     "author": "Peter Black",
     "reduced_svg_content_new": 2422
   },
+  "37889": {
+    "id": 37889,
+    "created_at": "2026-12-15T16:16:35.000000Z",
+    "name": "Cube Pyramid",
+    "code": "cube-pyramid",
+    "description": "",
+    "image": "2026/12/c69e2eb9e8a7beef0cc6cbe89994e091.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 180842,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T21:08:08.000000Z",
+    "downloads_count": 961,
+    "likes_count": 200,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/c8092f505fb8fe92bf49867eb359e7ff.png",
+    "path_draw": "37001-38000/37889",
+    "file_lines": 2614,
+    "file_lines_rectangular": 172,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Mark",
+    "tags": [
+      {
+        "id": 81,
+        "name": "geometric"
+      },
+      {
+        "id": 489,
+        "name": "3d"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      },
+      {
+        "id": 887,
+        "name": "triangle"
+      },
+      {
+        "id": 85,
+        "name": "lines"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "9638": {
     "id": 9638,
     "name": "Cube-finium",
@@ -7456,6 +7753,59 @@
       {
         "id": 29,
         "name": "nature"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
+  "37406": {
+    "id": 37406,
+    "created_at": "2026-12-14T18:12:11.000000Z",
+    "name": "Deer_Creek_Arch_Bridge",
+    "code": "deer-creek-arch-bridge",
+    "description": "",
+    "image": "2026/12/f195945374e417373f59de98a286e43f.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 180836,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T21:08:08.000000Z",
+    "downloads_count": 151,
+    "likes_count": 23,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/301e5b9fff8c70409c088c9a349c30e2.png",
+    "path_draw": "37001-38000/37406",
+    "file_lines": 9384,
+    "file_lines_rectangular": 499,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Gabriel Lenhart",
+    "tags": [
+      {
+        "id": 199,
+        "name": "bridge"
+      },
+      {
+        "id": 1142,
+        "name": "river"
+      },
+      {
+        "id": 201,
+        "name": "architecture"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 1160,
+        "name": "hill"
       }
     ],
     "reduced_svg_content_new": null
@@ -8562,6 +8912,67 @@
     "author": "Culpin",
     "reduced_svg_content_new": 14999
   },
+  "35853": {
+    "id": 35853,
+    "created_at": "2026-12-11T15:43:57.000000Z",
+    "name": "Draco Meowfoy the Serpent",
+    "code": "draco-meowfoy-the-serpent",
+    "description": "",
+    "image": "2026/12/2306a8a281bc593fd4b669ab1524ba71.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 178253,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T20:59:55.000000Z",
+    "downloads_count": 1110,
+    "likes_count": 281,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/1feaecdceb12f55b807eadc4c637fed6.png",
+    "path_draw": "35001-36000/35853",
+    "file_lines": 28243,
+    "file_lines_rectangular": 2987,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jessenia Valencia",
+    "tags": [
+      {
+        "id": 101,
+        "name": "cat"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 103,
+        "name": "pet"
+      },
+      {
+        "id": 219,
+        "name": "moon"
+      },
+      {
+        "id": 71,
+        "name": "lettering"
+      },
+      {
+        "id": 93,
+        "name": "floral"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "9765": {
     "id": 9765,
     "created_at": "2025-11-22T17:44:36.000000Z",
@@ -8804,6 +9215,63 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 42598
+  },
+  "16144": {
+    "id": 16144,
+    "created_at": "2026-09-23T07:11:12.000000Z",
+    "name": "Droid OI",
+    "code": "droid-oi",
+    "description": "",
+    "image": "2026/09/74adf5e6cd1c7d5ccde5eef1e58a60cf.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 29353,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T17:35:16.000000Z",
+    "downloads_count": 714,
+    "likes_count": 155,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/09/fc6b577b73e98b324db4cd4de110ff0f.png",
+    "path_draw": "16001-17000/16144",
+    "file_lines": 7103,
+    "file_lines_rectangular": 1165,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "M. Frost",
+    "tags": [
+      {
+        "id": 81,
+        "name": "geometric"
+      },
+      {
+        "id": 79,
+        "name": "abstract"
+      },
+      {
+        "id": 263,
+        "name": "circles"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      },
+      {
+        "id": 85,
+        "name": "lines"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "2118": {
     "id": 2118,
@@ -9629,6 +10097,63 @@
     "author": "mgfxer",
     "reduced_svg_content_new": 39147
   },
+  "35685": {
+    "id": 35685,
+    "created_at": "2026-12-11T04:29:12.000000Z",
+    "name": "Find the Frequency",
+    "code": "find-the-frequency-1",
+    "description": "",
+    "image": "2026/12/e442a4a0f417bb1e769095bc9712e06d.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 178135,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T20:59:55.000000Z",
+    "downloads_count": 358,
+    "likes_count": 53,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/d037d26ad2f43f00152c5a03db4c2e65.png",
+    "path_draw": "35001-36000/35685",
+    "file_lines": 32537,
+    "file_lines_rectangular": 5848,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Sand Side Table",
+    "tags": [
+      {
+        "id": 389,
+        "name": "brain"
+      },
+      {
+        "id": 1093,
+        "name": "lightbulb"
+      },
+      {
+        "id": 1095,
+        "name": "idea"
+      },
+      {
+        "id": 391,
+        "name": "anatomy"
+      },
+      {
+        "id": 81,
+        "name": "geometric"
+      },
+      {
+        "id": 79,
+        "name": "abstract"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "13714": {
     "id": 13714,
     "created_at": "2026-06-01T15:46:59.000000Z",
@@ -9654,6 +10179,63 @@
     "draw_complete": 1,
     "liked": false,
     "author": "jrdavis83",
+    "reduced_svg_content_new": null
+  },
+  "37923": {
+    "id": 37923,
+    "created_at": "2026-12-15T17:35:00.000000Z",
+    "name": "First Contact",
+    "code": "first-contact",
+    "description": "",
+    "image": "2026/12/299ba1121d81ebfb212d7c41ac385c0b.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 180842,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-28T15:09:01.000000Z",
+    "downloads_count": 24,
+    "likes_count": 5,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/fc592f9ce282f90dc991759c325359ac.png",
+    "path_draw": "37001-38000/37923",
+    "file_lines": 3384,
+    "file_lines_rectangular": 315,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Mark",
+    "tags": [
+      {
+        "id": 1170,
+        "name": "alien"
+      },
+      {
+        "id": 123,
+        "name": "space"
+      },
+      {
+        "id": 1157,
+        "name": "symbol"
+      },
+      {
+        "id": 37,
+        "name": "face"
+      },
+      {
+        "id": 969,
+        "name": "creature"
+      },
+      {
+        "id": 81,
+        "name": "geometric"
+      }
+    ],
     "reduced_svg_content_new": null
   },
   "262": {
@@ -9945,6 +10527,71 @@
     "draw_complete": 1,
     "author": "Glenn Uranga",
     "reduced_svg_content_new": 23057
+  },
+  "37857": {
+    "id": 37857,
+    "created_at": "2026-12-15T15:26:14.000000Z",
+    "name": "Flower of Life",
+    "code": "flower-of-life-5",
+    "description": "",
+    "image": "2026/12/1177b66ae8e2bdf0e484c599289e3b7a.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 180842,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-28T15:09:01.000000Z",
+    "downloads_count": 192,
+    "likes_count": 47,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/0a2eccfa9e88ef107ebf3738faa8080f.png",
+    "path_draw": "37001-38000/37857",
+    "file_lines": 6600,
+    "file_lines_rectangular": 836,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Mark",
+    "tags": [
+      {
+        "id": 81,
+        "name": "geometric"
+      },
+      {
+        "id": 91,
+        "name": "mandala"
+      },
+      {
+        "id": 263,
+        "name": "circles"
+      },
+      {
+        "id": 83,
+        "name": "pattern"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      },
+      {
+        "id": 1157,
+        "name": "symbol"
+      },
+      {
+        "id": 599,
+        "name": "meditation"
+      },
+      {
+        "id": 681,
+        "name": "zen"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "10393": {
     "id": 10393,
@@ -10432,6 +11079,59 @@
     "author": "Camila Veiga",
     "reduced_svg_content_new": 3550
   },
+  "35667": {
+    "id": 35667,
+    "created_at": "2026-12-11T03:58:57.000000Z",
+    "name": "Friend symbol",
+    "code": "friend-symbol-1",
+    "description": "",
+    "image": "2026/12/786c6613f0f60c42b1c71a6c576589c5.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 154605,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T20:59:55.000000Z",
+    "downloads_count": 382,
+    "likes_count": 69,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/82d2c306f8fc7e571f9803c5384764ac.png",
+    "path_draw": "35001-36000/35667",
+    "file_lines": 13002,
+    "file_lines_rectangular": 2396,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Amiel Weiner",
+    "tags": [
+      {
+        "id": 507,
+        "name": "eye"
+      },
+      {
+        "id": 529,
+        "name": "hand"
+      },
+      {
+        "id": 1157,
+        "name": "symbol"
+      },
+      {
+        "id": 85,
+        "name": "lines"
+      },
+      {
+        "id": 79,
+        "name": "abstract"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "60": {
     "id": 60,
     "name": "Frog",
@@ -10713,6 +11413,55 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 63685
+  },
+  "16751": {
+    "id": 16751,
+    "created_at": "2026-10-13T07:56:01.000000Z",
+    "name": "Gemini",
+    "code": "gemini",
+    "description": "",
+    "image": "2026/10/9d496eb0d22fdd696972c0432e3ceac2.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 123518,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T20:10:19.000000Z",
+    "downloads_count": 87,
+    "likes_count": 23,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/10/227c18177d8269a6bf7676a66d794d68.png",
+    "path_draw": "16001-17000/16751",
+    "file_lines": 4167,
+    "file_lines_rectangular": 1066,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Amanda Jones",
+    "tags": [
+      {
+        "id": 1151,
+        "name": "gemini"
+      },
+      {
+        "id": 51,
+        "name": "zodiac"
+      },
+      {
+        "id": 71,
+        "name": "lettering"
+      },
+      {
+        "id": 1154,
+        "name": "curious"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "6067": {
     "id": 6067,
@@ -12941,6 +13690,67 @@
     "author": "Will Welch",
     "reduced_svg_content_new": null
   },
+  "37410": {
+    "id": 37410,
+    "created_at": "2026-12-14T18:12:40.000000Z",
+    "name": "Hogwarts_Castle_Oasis",
+    "code": "hogwarts-castle-oasis",
+    "description": "",
+    "image": "2026/12/2cc93ab91dd56859fe0217d01c61c19e.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 180836,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T20:59:55.000000Z",
+    "downloads_count": 1382,
+    "likes_count": 308,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/0db31b17679377fd5edac8c04852ceac.png",
+    "path_draw": "37001-38000/37410",
+    "file_lines": 15886,
+    "file_lines_rectangular": 579,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Gabriel Lenhart",
+    "tags": [
+      {
+        "id": 419,
+        "name": "castle"
+      },
+      {
+        "id": 245,
+        "name": "tower"
+      },
+      {
+        "id": 201,
+        "name": "architecture"
+      },
+      {
+        "id": 199,
+        "name": "bridge"
+      },
+      {
+        "id": 349,
+        "name": "church"
+      },
+      {
+        "id": 537,
+        "name": "landscape"
+      },
+      {
+        "id": 1160,
+        "name": "hill"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "7526": {
     "id": 7526,
     "name": "Hokey",
@@ -14081,6 +14891,59 @@
     "draw_complete": 1,
     "author": "Garrett Dorfman",
     "reduced_svg_content_new": 13080
+  },
+  "35993": {
+    "id": 35993,
+    "created_at": "2026-12-11T23:12:24.000000Z",
+    "name": "Joplin",
+    "code": "joplin",
+    "description": "",
+    "image": "2026/12/c0d7a791d64e9378e90e9e12d5cd27f2.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 178135,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-28T15:09:01.000000Z",
+    "downloads_count": 35,
+    "likes_count": 12,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/85a0084213226e14a87aa048c5c49746.png",
+    "path_draw": "35001-36000/35993",
+    "file_lines": 52134,
+    "file_lines_rectangular": 10486,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Sand Side Table",
+    "tags": [
+      {
+        "id": 3,
+        "name": "dog"
+      },
+      {
+        "id": 195,
+        "name": "portrait"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 103,
+        "name": "pet"
+      },
+      {
+        "id": 37,
+        "name": "face"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "28749": {
     "id": 28749,
@@ -17543,6 +18406,71 @@
     "author": "Danny Corrigan",
     "reduced_svg_content_new": 19653
   },
+  "41574": {
+    "id": 41574,
+    "created_at": "2026-12-20T19:42:44.000000Z",
+    "name": "New Years Eve",
+    "code": "new-years-eve",
+    "description": "",
+    "image": "2026/12/60f0e3f281bbc95a137b6aee785d8863.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 125693,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-28T15:19:27.000000Z",
+    "downloads_count": 249,
+    "likes_count": 22,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/2ce6cb4f72f9cfa416ef77bb4eb8af1f.png",
+    "path_draw": "41001-42000/41574",
+    "file_lines": 58015,
+    "file_lines_rectangular": 6091,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jerry Clause",
+    "tags": [
+      {
+        "id": 119,
+        "name": "newyear"
+      },
+      {
+        "id": 991,
+        "name": "celebration"
+      },
+      {
+        "id": 117,
+        "name": "happy"
+      },
+      {
+        "id": 247,
+        "name": "clock"
+      },
+      {
+        "id": 411,
+        "name": "fireworks"
+      },
+      {
+        "id": 291,
+        "name": "balloon"
+      },
+      {
+        "id": 415,
+        "name": "hat"
+      },
+      {
+        "id": 71,
+        "name": "lettering"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "3294": {
     "id": 3294,
     "name": "Nice Vampire",
@@ -18475,6 +19403,59 @@
     "is_rectangular": false,
     "liked": false,
     "author": "Matt",
+    "reduced_svg_content_new": null
+  },
+  "41915": {
+    "id": 41915,
+    "created_at": "2026-12-21T02:52:23.000000Z",
+    "name": "Peaceful Pup",
+    "code": "charlie-detail-5-s8",
+    "description": "",
+    "image": "2026/12/6c3ae558c2cdf6fbf3d771a8593d09d9.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 170455,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 1,
+    "approval_date": "2026-12-28T15:19:27.000000Z",
+    "downloads_count": 169,
+    "likes_count": 23,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_id",
+    "png_image": "2026/12/e19081becf81512a2b2d2458d093515b.png",
+    "path_draw": "41001-42000/41915",
+    "file_lines": 30371,
+    "file_lines_rectangular": 1595,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Collin Mayfield",
+    "tags": [
+      {
+        "id": 3,
+        "name": "dog"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 103,
+        "name": "pet"
+      },
+      {
+        "id": 195,
+        "name": "portrait"
+      },
+      {
+        "id": 617,
+        "name": "fox"
+      }
+    ],
     "reduced_svg_content_new": null
   },
   "7967": {
@@ -20864,6 +21845,59 @@
     "draw_complete": 1,
     "author": "mgfxer",
     "reduced_svg_content_new": 25930
+  },
+  "37895": {
+    "id": 37895,
+    "created_at": "2026-12-15T16:20:19.000000Z",
+    "name": "Rubin's Vase",
+    "code": "rubins-vase",
+    "description": "",
+    "image": "2026/12/fec07f2d3e644bf3332cc11cb2fb764d.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 180842,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T20:59:55.000000Z",
+    "downloads_count": 170,
+    "likes_count": 35,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/463bffa25542858e24e1e59184dfe025.png",
+    "path_draw": "37001-38000/37895",
+    "file_lines": 1383,
+    "file_lines_rectangular": 180,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Mark",
+    "tags": [
+      {
+        "id": 37,
+        "name": "face"
+      },
+      {
+        "id": 195,
+        "name": "portrait"
+      },
+      {
+        "id": 453,
+        "name": "couple"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      },
+      {
+        "id": 451,
+        "name": "minimalist"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "16893": {
     "id": 16893,
@@ -23571,6 +24605,67 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 53094
+  },
+  "36599": {
+    "id": 36599,
+    "created_at": "2026-12-13T02:02:36.000000Z",
+    "name": "Space Shuttle Endeavor",
+    "code": "space-shuttle-endeavor",
+    "description": "",
+    "image": "2026/12/71e976989f8d508ccbbdcbc2b9b2fc4d.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 163043,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-28T15:09:01.000000Z",
+    "downloads_count": 195,
+    "likes_count": 32,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/77218d5319dcf8443b2262de5b226e00.png",
+    "path_draw": "36001-37000/36599",
+    "file_lines": 17545,
+    "file_lines_rectangular": 16496,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Dyron Mack",
+    "tags": [
+      {
+        "id": 363,
+        "name": "spaceship"
+      },
+      {
+        "id": 123,
+        "name": "space"
+      },
+      {
+        "id": 361,
+        "name": "rocket"
+      },
+      {
+        "id": 1167,
+        "name": "endeavor"
+      },
+      {
+        "id": 245,
+        "name": "tower"
+      },
+      {
+        "id": 313,
+        "name": "cloud"
+      },
+      {
+        "id": 201,
+        "name": "architecture"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "160": {
     "id": 160,
@@ -26548,6 +27643,67 @@
     ],
     "reduced_svg_content_new": null
   },
+  "16750": {
+    "id": 16750,
+    "created_at": "2026-10-13T07:51:12.000000Z",
+    "name": "Taurus",
+    "code": "taurus",
+    "description": "",
+    "image": "2026/10/430dd2cf620d3242a4c12de9d69ed58f.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 123518,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T18:49:21.000000Z",
+    "downloads_count": 183,
+    "likes_count": 54,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/10/21a57a9bb1e15aecb05c6587e096ff66.png",
+    "path_draw": "16001-17000/16750",
+    "file_lines": 4091,
+    "file_lines_rectangular": 1097,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Amanda Jones",
+    "tags": [
+      {
+        "id": 1145,
+        "name": "taurus"
+      },
+      {
+        "id": 51,
+        "name": "zodiac"
+      },
+      {
+        "id": 71,
+        "name": "lettering"
+      },
+      {
+        "id": 1148,
+        "name": "bull"
+      },
+      {
+        "id": 63,
+        "name": "star"
+      },
+      {
+        "id": 263,
+        "name": "circles"
+      },
+      {
+        "id": 913,
+        "name": "symmetrical"
+      }
+    ],
+    "reduced_svg_content_new": null
+  },
   "2756": {
     "id": 2756,
     "name": "TechMaster-Spironifica",
@@ -27351,6 +28507,63 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 40884
+  },
+  "36883": {
+    "id": 36883,
+    "created_at": "2026-12-13T17:32:15.000000Z",
+    "name": "The King and Queen",
+    "code": "the-king-and-queen",
+    "description": "",
+    "image": "2026/12/8a20b54d6ccc48b2eb7a25fc50f7ec7d.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 178253,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T20:48:10.000000Z",
+    "downloads_count": 756,
+    "likes_count": 144,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/33802781999d3dfa34582891baec8ffd.png",
+    "path_draw": "36001-37000/36883",
+    "file_lines": 19372,
+    "file_lines_rectangular": 3265,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Jessenia Valencia",
+    "tags": [
+      {
+        "id": 595,
+        "name": "lion"
+      },
+      {
+        "id": 7,
+        "name": "animal"
+      },
+      {
+        "id": 453,
+        "name": "couple"
+      },
+      {
+        "id": 449,
+        "name": "wildlife"
+      },
+      {
+        "id": 93,
+        "name": "floral"
+      },
+      {
+        "id": 487,
+        "name": "love"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "223": {
     "id": 223,
@@ -29618,6 +30831,67 @@
     "draw_complete": 1,
     "author": "Otávio Bitencourt",
     "reduced_svg_content_new": 35387
+  },
+  "37434": {
+    "id": 37434,
+    "created_at": "2026-12-14T18:16:18.000000Z",
+    "name": "Vivienne_at_Hogwarts",
+    "code": "vivienne-at-hogwarts",
+    "description": "",
+    "image": "2026/12/75d5180e3511fd3157cf5739854c75aa.svg",
+    "category_id": null,
+    "public": 1,
+    "author_id": 180836,
+    "drawn_pattern_id": null,
+    "from_studio": false,
+    "release": 1,
+    "featured": 0,
+    "approval_date": "2026-12-22T20:59:55.000000Z",
+    "downloads_count": 118,
+    "likes_count": 25,
+    "is_cleaner": 0,
+    "pattern_id": null,
+    "clean_type": "clean_out",
+    "png_image": "2026/12/17a04015fd19882a166cff74fe0c930d.png",
+    "path_draw": "37001-38000/37434",
+    "file_lines": 14064,
+    "file_lines_rectangular": 939,
+    "draw_complete": 1,
+    "factory_playlist": 0,
+    "is_rectangular": false,
+    "liked": false,
+    "author": "Gabriel Lenhart",
+    "tags": [
+      {
+        "id": 195,
+        "name": "portrait"
+      },
+      {
+        "id": 419,
+        "name": "castle"
+      },
+      {
+        "id": 455,
+        "name": "glasses"
+      },
+      {
+        "id": 131,
+        "name": "scarf"
+      },
+      {
+        "id": 779,
+        "name": "woman"
+      },
+      {
+        "id": 37,
+        "name": "face"
+      },
+      {
+        "id": 1160,
+        "name": "hill"
+      }
+    ],
+    "reduced_svg_content_new": null
   },
   "13544": {
     "id": 13544,
