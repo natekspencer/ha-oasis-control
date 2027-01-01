@@ -13,5 +13,5 @@ isal
 pip>=26.3.1
 pre-commit
 pytest-homeassistant
-ruff>=0.17.7
+ruff>=0.17.8
 zlib-ng
